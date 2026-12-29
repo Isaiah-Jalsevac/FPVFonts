@@ -56,7 +56,7 @@ newer for the JavaScript tests (no npm packages to install).
 ```sh
 # run the tests
 python3 -m unittest discover -s tests
-node --test tests/
+node --test tests/*.test.mjs
 
 # validate metadata + fonts, regenerate previews and data/fonts.json
 python3 scripts/build_site.py

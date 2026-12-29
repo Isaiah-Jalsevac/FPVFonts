@@ -13,7 +13,7 @@ What does this change and why?
 ## Checklist
 
 - [ ] `python3 -m unittest discover -s tests` passes
-- [ ] `node --test tests/` passes
+- [ ] `node --test tests/*.test.mjs` passes
 - [ ] `python3 scripts/build_site.py --check` passes
 - [ ] For font changes: metadata follows the schema, source is pinned to an exact commit, licence text is in `licenses/`, and licence proof is provided above
 - [ ] For font changes: regenerated previews and `data/fonts.json` are committed (not hand-edited)
