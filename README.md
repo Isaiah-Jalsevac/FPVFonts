@@ -33,12 +33,14 @@ index.html              Analog gallery
 hd.html                 HD gallery
 convert.html            In-browser .mcm / PNG sheet converter
 css/site.css            Site styles
-js/gallery.js           Gallery: loads data/fonts.json, renders cards, search
+js/gallery.js           Gallery: loads data/fonts.json, renders cards, search, preview popup
 js/convert.js           Converter page: file input, warnings, download
 js/png.js               PNG encode/decode helpers (CompressionStream / canvas)
 js/osd/                 Shared OSD glyph model, .mcm and PNG sheet I/O, conversion
 fonts/<collection>/     Font files + one <id>.json metadata file per font
-previews/<collection>/  Generated simulated-OSD preview PNGs
+previews/<collection>/  Generated simulated-OSD preview PNGs (cover + scenes)
+assets/backgrounds/     Optional backdrop images for scene previews
+assets/logos/           Logo SVG options (the header uses the reticle mark)
 data/fonts.json         Generated index (do not edit)
 licenses/               Licence texts
 sources/cc0/            Pinned CC0 source files used to build fonts/cc0/
@@ -72,6 +74,11 @@ python3 scripts/import_cc0.py --check
 # view the site locally
 python3 -m http.server 8000
 ```
+
+Previews are generated for every font: one cover specimen plus three OSD scenes
+(`Cruise`, `Long range`, `Race`), each using the font's own glyphs, colours and
+symbols. Scene previews can use optional backdrops in `assets/backgrounds/`
+(see the README there); without one they use a flat dark panel.
 
 The same tests and `build_site.py --check` run in GitHub Actions on every push
 to `main` and every pull request (`.github/workflows/validate.yml`).

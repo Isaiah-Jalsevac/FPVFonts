@@ -92,20 +92,152 @@ function renderSource(font) {
   return wrap;
 }
 
+function previewButton(font, previews, index, extraClass) {
+  const preview = previews[index];
+  const button = el("button", extraClass ? `preview-open ${extraClass}` : "preview-open");
+  button.type = "button";
+  button.dataset.previewIndex = String(index);
+  button.setAttribute(
+    "aria-label",
+    `Open ${preview.title} preview for ${font.name}`,
+  );
+  const img = el("img", extraClass ? "card-preview" : "");
+  img.src = preview.path;
+  img.width = preview.width;
+  img.height = preview.height;
+  img.alt = `${font.name} — ${preview.title} OSD preview`;
+  img.loading = "lazy";
+  img.decoding = "async";
+  button.append(img);
+  button.addEventListener("click", () => {
+    openPreview(font, previews, index, button);
+  });
+  return button;
+}
+
+const dialogEl = document.getElementById("preview-dialog");
+const dialogTitle = document.getElementById("preview-title");
+const dialogClose = document.getElementById("preview-close");
+const dialogImage = document.getElementById("preview-image");
+const dialogCount = document.getElementById("preview-count");
+const dialogPrev = document.getElementById("preview-prev");
+const dialogNext = document.getElementById("preview-next");
+
+const previewState = { font: null, previews: [], index: 0, trigger: null };
+
+function showPreview(index) {
+  const { font, previews } = previewState;
+  if (!font || !previews.length) return;
+  const count = previews.length;
+  previewState.index = ((index % count) + count) % count;
+  const preview = previews[previewState.index];
+  dialogTitle.textContent = `${font.name} — ${preview.title}`;
+  dialogImage.src = preview.path;
+  dialogImage.width = preview.width;
+  dialogImage.height = preview.height;
+  dialogImage.alt = `${font.name} — ${preview.title} OSD preview`;
+  dialogCount.textContent = `${preview.title} · ${previewState.index + 1} / ${count}`;
+  const multiple = count > 1;
+  dialogPrev.disabled = !multiple;
+  dialogNext.disabled = !multiple;
+}
+
+function openPreview(font, previews, index, trigger) {
+  if (!dialogEl || !dialogTitle || !dialogImage || !dialogCount) return;
+  if (!previews.length) return;
+  previewState.font = font;
+  previewState.previews = previews;
+  previewState.trigger = trigger ?? null;
+  dialogEl.hidden = false;
+  document.body.classList?.add("preview-open");
+  showPreview(index);
+  dialogClose?.focus();
+}
+
+function closePreview() {
+  if (!dialogEl || dialogEl.hidden) return;
+  dialogEl.hidden = true;
+  document.body.classList?.remove("preview-open");
+  dialogImage?.removeAttribute?.("src");
+  const trigger = previewState.trigger;
+  previewState.trigger = null;
+  if (trigger && typeof trigger.focus === "function") trigger.focus();
+}
+
+function dialogFocusables() {
+  if (!dialogEl) return [];
+  if (typeof dialogEl.querySelectorAll === "function") {
+    return Array.from(
+      dialogEl.querySelectorAll(
+        'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
+      ),
+    );
+  }
+  return [dialogClose, dialogPrev, dialogNext].filter(Boolean);
+}
+
+function bindDialog() {
+  if (!dialogEl) return;
+  dialogClose?.addEventListener("click", closePreview);
+  dialogPrev?.addEventListener("click", () => showPreview(previewState.index - 1));
+  dialogNext?.addEventListener("click", () => showPreview(previewState.index + 1));
+  dialogEl.addEventListener("click", (event) => {
+    if (event.target === dialogEl) closePreview();
+  });
+  if (typeof document.addEventListener !== "function") return;
+  document.addEventListener("keydown", (event) => {
+    if (dialogEl.hidden) return;
+    if (event.key === "Escape") {
+      event.preventDefault?.();
+      closePreview();
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault?.();
+      showPreview(previewState.index - 1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault?.();
+      showPreview(previewState.index + 1);
+    } else if (event.key === "Tab") {
+      const focusables = dialogFocusables();
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && (active === first || !dialogEl.contains?.(active))) {
+        event.preventDefault?.();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || !dialogEl.contains?.(active))) {
+        event.preventDefault?.();
+        first.focus();
+      }
+    }
+  });
+}
+
+bindDialog();
+
 function renderCard(font) {
   const card = el("article", "card");
   card.dataset.id = font.id;
 
-  const preview = (font.previews ?? []).find((p) => p.gallery === gallery);
-  if (preview) {
-    const img = el("img", "card-preview");
-    img.src = preview.path;
-    img.width = preview.width;
-    img.height = preview.height;
-    img.alt = `${font.name} OSD preview`;
-    img.loading = "lazy";
-    img.decoding = "async";
-    card.append(img);
+  const previews = (font.previews ?? []).filter((p) => p.gallery === gallery);
+  if (previews.length) {
+    const coverIndex = Math.max(
+      0,
+      previews.findIndex((p) => p.kind === "cover"),
+    );
+    const wrap = el("div", "card-previews");
+    wrap.append(previewButton(font, previews, coverIndex, "card-preview"));
+    const others = previews
+      .map((preview, index) => ({ preview, index }))
+      .filter(({ index }) => index !== coverIndex);
+    if (others.length) {
+      const thumbs = el("div", "card-thumbs");
+      for (const { index } of others) {
+        thumbs.append(previewButton(font, previews, index));
+      }
+      wrap.append(thumbs);
+    }
+    card.append(wrap);
   }
 
   const body = el("div", "card-body");
