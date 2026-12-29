@@ -6,9 +6,9 @@ no framework, no build step, no server, no tracking.
 
 Live site: <https://isaiah-jalsevac.github.io/FPVFonts/>
 
-The Analog and HD galleries (`index.html`, `hd.html`) and the in-browser
-converter (`convert.html`) are live. Contribution docs are planned in
-[PLAN.md](PLAN.md).
+The analog gallery (`index.html`), HD gallery (`hd.html`) and in-browser
+converter (`convert.html`) are live. See [CONTRIBUTING.md](CONTRIBUTING.md) to
+add a font or improve the site.
 
 ## Fonts and licences
 
@@ -42,14 +42,16 @@ licenses/               Licence texts
 sources/cc0/            Pinned CC0 source files used to build fonts/cc0/
 scripts/                Offline Python tools (Pillow required)
 tests/                  Python and Node tests
+.github/                CI workflow (validate.yml) and PR template
+CONTRIBUTING.md         How to contribute fonts and code
 ```
 
 All paths are relative, so the site works under the `/FPVFonts/` subpath.
 
 ## Local development
 
-Requirements: Python 3 with Pillow for the scripts; Node (no npm packages) for
-the JavaScript tests.
+Requirements: Python 3.10 or newer with Pillow for the scripts; Node 20 or
+newer for the JavaScript tests (no npm packages to install).
 
 ```sh
 # run the tests
@@ -68,13 +70,18 @@ python3 scripts/import_cc0.py --check
 python3 -m http.server 8000
 ```
 
+The same tests and `build_site.py --check` run in GitHub Actions on every push
+to `main` and every pull request (`.github/workflows/validate.yml`).
+
 ## Adding a font
 
-1. Put the font file in `fonts/<collection>/` and the licence text in `licenses/`.
+1. Put the font file(s) directly in `fonts/<collection>/` and the licence text
+   in `licenses/`.
 2. Add `fonts/<collection>/<id>.json` following the schema in
    [PLAN.md](PLAN.md#2-font-metadata-format). Record the exact source URL and
-   commit, and licence proof (original page or upstream licence file).
+   pinned commit, and licence proof (original page or upstream licence file).
 3. Run `python3 scripts/build_site.py` to validate and regenerate previews and
-   `data/fonts.json`, then the tests.
+   `data/fonts.json`, then run the tests.
 
-Full contribution guidance is planned for a later milestone.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full metadata rules, licence
+proof requirements, local checks and review process.
