@@ -194,7 +194,9 @@ function init(fonts) {
 
 async function main() {
   try {
-    const response = await fetch(new URL("data/fonts.json", document.baseURI));
+    const response = await fetch(new URL("data/fonts.json", document.baseURI), {
+      cache: "no-cache",
+    });
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
