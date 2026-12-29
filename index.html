@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analog OSD fonts — FPVFonts</title>
+  <meta name="description" content="Browse, preview and download free Betaflight MAX7456 analog OSD fonts.">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body data-gallery="analog">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="index.html">FPVFonts</a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="index.html" aria-current="page">Analog</a></li>
+          <li><a href="https://github.com/Isaiah-Jalsevac/FPVFonts">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">MAX7456 · 12×18 · Betaflight layout</p>
+      <h1 id="page-title">Analog OSD fonts</h1>
+      <p>Free OSD fonts for analog FPV. Each preview draws the font's own glyphs on a simulated 30×16 OSD screen.</p>
+    </section>
+
+    <section class="controls" aria-label="Search">
+      <label for="search">Search fonts</label>
+      <input id="search" type="search" placeholder="Name, author, licence, firmware…" autocomplete="off" spellcheck="false">
+      <p id="result-count" class="count" role="status" aria-live="polite">Loading…</p>
+    </section>
+
+    <p id="gallery-error" class="alert" role="alert" hidden></p>
+    <noscript>
+      <p class="alert">This gallery needs JavaScript to load the font index and filter fonts.</p>
+    </noscript>
+
+    <section aria-label="Fonts">
+      <div id="font-grid" class="grid"></div>
+      <p id="empty-state" class="empty" hidden>No fonts match your search.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Site code is MIT licensed; fonts keep their own licences. <a href="https://github.com/Isaiah-Jalsevac/FPVFonts">Source on GitHub</a>.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/gallery.js"></script>
+</body>
+</html>

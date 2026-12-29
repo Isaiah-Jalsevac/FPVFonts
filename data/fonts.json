@@ -1,0 +1,863 @@
+{
+  "schema": 1,
+  "fonts": [
+    {
+      "id": "betaflight-betaflight",
+      "name": "Betaflight",
+      "collection": "betaflight",
+      "author": "Betaflight",
+      "firmware": [
+        "betaflight"
+      ],
+      "layout": "betaflight",
+      "source": {
+        "label": "betaflight/betaflight-app",
+        "url": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/resources/osd/1/betaflight.mcm",
+        "commit": "1e9958d4c72f6388ea7745d6d1488caac2b75f2b"
+      },
+      "licenses": [
+        {
+          "part": "whole",
+          "spdx": "GPL-3.0-or-later",
+          "name": "GNU General Public License v3.0 or later",
+          "file": "licenses/GPL-3.0.txt",
+          "source": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/LICENSE"
+        }
+      ],
+      "files": [
+        {
+          "path": "fonts/betaflight/betaflight.mcm",
+          "format": "mcm",
+          "bytes": 147463,
+          "sha256": "3d39665c7552db6c708b6dadf72341a7797b546ccaaa316abecb79d033ab7e34",
+          "encoding": {
+            "kind": "mcm",
+            "cell": [
+              12,
+              18
+            ],
+            "pages": 1
+          }
+        }
+      ],
+      "galleries": [
+        "analog"
+      ],
+      "previews": [
+        {
+          "gallery": "analog",
+          "path": "previews/betaflight/betaflight-analog.png",
+          "width": 720,
+          "height": 576
+        }
+      ]
+    },
+    {
+      "id": "betaflight-bold",
+      "name": "Bold",
+      "collection": "betaflight",
+      "author": "Betaflight",
+      "firmware": [
+        "betaflight"
+      ],
+      "layout": "betaflight",
+      "source": {
+        "label": "betaflight/betaflight-app",
+        "url": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/resources/osd/1/bold.mcm",
+        "commit": "1e9958d4c72f6388ea7745d6d1488caac2b75f2b"
+      },
+      "licenses": [
+        {
+          "part": "whole",
+          "spdx": "GPL-3.0-or-later",
+          "name": "GNU General Public License v3.0 or later",
+          "file": "licenses/GPL-3.0.txt",
+          "source": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/LICENSE"
+        }
+      ],
+      "files": [
+        {
+          "path": "fonts/betaflight/bold.mcm",
+          "format": "mcm",
+          "bytes": 147463,
+          "sha256": "977cd0dfefd20f03740bbff1fb5377118b731a9877e6e6a646292ea98d4491bd",
+          "encoding": {
+            "kind": "mcm",
+            "cell": [
+              12,
+              18
+            ],
+            "pages": 1
+          }
+        }
+      ],
+      "galleries": [
+        "analog"
+      ],
+      "previews": [
+        {
+          "gallery": "analog",
+          "path": "previews/betaflight/bold-analog.png",
+          "width": 720,
+          "height": 576
+        }
+      ]
+    },
+    {
+      "id": "betaflight-clarity",
+      "name": "Clarity",
+      "collection": "betaflight",
+      "author": "Betaflight",
+      "firmware": [
+        "betaflight"
+      ],
+      "layout": "betaflight",
+      "source": {
+        "label": "betaflight/betaflight-app",
+        "url": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/resources/osd/1/clarity.mcm",
+        "commit": "1e9958d4c72f6388ea7745d6d1488caac2b75f2b"
+      },
+      "licenses": [
+        {
+          "part": "whole",
+          "spdx": "GPL-3.0-or-later",
+          "name": "GNU General Public License v3.0 or later",
+          "file": "licenses/GPL-3.0.txt",
+          "source": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/LICENSE"
+        }
+      ],
+      "files": [
+        {
+          "path": "fonts/betaflight/clarity.mcm",
+          "format": "mcm",
+          "bytes": 147463,
+          "sha256": "33c8b8c0cd10d3f0cc442de74bd2920703fc9a7c83814c913b73c134fb623a5a",
+          "encoding": {
+            "kind": "mcm",
+            "cell": [
+              12,
+              18
+            ],
+            "pages": 1
+          }
+        }
+      ],
+      "galleries": [
+        "analog"
+      ],
+      "previews": [
+        {
+          "gallery": "analog",
+          "path": "previews/betaflight/clarity-analog.png",
+          "width": 720,
+          "height": 576
+        }
+      ]
+    },
+    {
+      "id": "betaflight-default",
+      "name": "Default",
+      "collection": "betaflight",
+      "author": "Betaflight",
+      "firmware": [
+        "betaflight"
+      ],
+      "layout": "betaflight",
+      "source": {
+        "label": "betaflight/betaflight-app",
+        "url": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/resources/osd/1/default.mcm",
+        "commit": "1e9958d4c72f6388ea7745d6d1488caac2b75f2b"
+      },
+      "licenses": [
+        {
+          "part": "whole",
+          "spdx": "GPL-3.0-or-later",
+          "name": "GNU General Public License v3.0 or later",
+          "file": "licenses/GPL-3.0.txt",
+          "source": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/LICENSE"
+        }
+      ],
+      "files": [
+        {
+          "path": "fonts/betaflight/default.mcm",
+          "format": "mcm",
+          "bytes": 147463,
+          "sha256": "e5ab46c3da7d57274ee1344256c8e5ee36781f6fee95e1e0880ef8f88f1f5df8",
+          "encoding": {
+            "kind": "mcm",
+            "cell": [
+              12,
+              18
+            ],
+            "pages": 1
+          }
+        }
+      ],
+      "galleries": [
+        "analog"
+      ],
+      "previews": [
+        {
+          "gallery": "analog",
+          "path": "previews/betaflight/default-analog.png",
+          "width": 720,
+          "height": 576
+        }
+      ]
+    },
+    {
+      "id": "betaflight-digital",
+      "name": "Digital",
+      "collection": "betaflight",
+      "author": "Betaflight",
+      "firmware": [
+        "betaflight"
+      ],
+      "layout": "betaflight",
+      "source": {
+        "label": "betaflight/betaflight-app",
+        "url": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/resources/osd/1/digital.mcm",
+        "commit": "1e9958d4c72f6388ea7745d6d1488caac2b75f2b"
+      },
+      "licenses": [
+        {
+          "part": "whole",
+          "spdx": "GPL-3.0-or-later",
+          "name": "GNU General Public License v3.0 or later",
+          "file": "licenses/GPL-3.0.txt",
+          "source": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/LICENSE"
+        }
+      ],
+      "files": [
+        {
+          "path": "fonts/betaflight/digital.mcm",
+          "format": "mcm",
+          "bytes": 147463,
+          "sha256": "8f68716b5267283a87612191fe8da6c4aad39bcf1cf72926a0487bb7590c880c",
+          "encoding": {
+            "kind": "mcm",
+            "cell": [
+              12,
+              18
+            ],
+            "pages": 1
+          }
+        }
+      ],
+      "galleries": [
+        "analog"
+      ],
+      "previews": [
+        {
+          "gallery": "analog",
+          "path": "previews/betaflight/digital-analog.png",
+          "width": 720,
+          "height": 576
+        }
+      ]
+    },
+    {
+      "id": "betaflight-extra-large",
+      "name": "Extra Large",
+      "collection": "betaflight",
+      "author": "Betaflight",
+      "firmware": [
+        "betaflight"
+      ],
+      "layout": "betaflight",
+      "source": {
+        "label": "betaflight/betaflight-app",
+        "url": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/resources/osd/1/extra_large.mcm",
+        "commit": "1e9958d4c72f6388ea7745d6d1488caac2b75f2b"
+      },
+      "licenses": [
+        {
+          "part": "whole",
+          "spdx": "GPL-3.0-or-later",
+          "name": "GNU General Public License v3.0 or later",
+          "file": "licenses/GPL-3.0.txt",
+          "source": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/LICENSE"
+        }
+      ],
+      "files": [
+        {
+          "path": "fonts/betaflight/extra_large.mcm",
+          "format": "mcm",
+          "bytes": 147463,
+          "sha256": "f8c64d5512f016cc255c8f7fa690f40ebdbc280a007532fd7cfdb0fdb2a3713b",
+          "encoding": {
+            "kind": "mcm",
+            "cell": [
+              12,
+              18
+            ],
+            "pages": 1
+          }
+        }
+      ],
+      "galleries": [
+        "analog"
+      ],
+      "previews": [
+        {
+          "gallery": "analog",
+          "path": "previews/betaflight/extra_large-analog.png",
+          "width": 720,
+          "height": 576
+        }
+      ]
+    },
+    {
+      "id": "betaflight-impact",
+      "name": "Impact",
+      "collection": "betaflight",
+      "author": "Betaflight",
+      "firmware": [
+        "betaflight"
+      ],
+      "layout": "betaflight",
+      "source": {
+        "label": "betaflight/betaflight-app",
+        "url": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/resources/osd/1/impact.mcm",
+        "commit": "1e9958d4c72f6388ea7745d6d1488caac2b75f2b"
+      },
+      "licenses": [
+        {
+          "part": "whole",
+          "spdx": "GPL-3.0-or-later",
+          "name": "GNU General Public License v3.0 or later",
+          "file": "licenses/GPL-3.0.txt",
+          "source": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/LICENSE"
+        }
+      ],
+      "files": [
+        {
+          "path": "fonts/betaflight/impact.mcm",
+          "format": "mcm",
+          "bytes": 147463,
+          "sha256": "058fbea5f83f429cb0d95824b7beab1b97f6344b2fa287067763381621dc2895",
+          "encoding": {
+            "kind": "mcm",
+            "cell": [
+              12,
+              18
+            ],
+            "pages": 1
+          }
+        }
+      ],
+      "galleries": [
+        "analog"
+      ],
+      "previews": [
+        {
+          "gallery": "analog",
+          "path": "previews/betaflight/impact-analog.png",
+          "width": 720,
+          "height": 576
+        }
+      ]
+    },
+    {
+      "id": "betaflight-impact-mini",
+      "name": "Impact Mini",
+      "collection": "betaflight",
+      "author": "Betaflight",
+      "firmware": [
+        "betaflight"
+      ],
+      "layout": "betaflight",
+      "source": {
+        "label": "betaflight/betaflight-app",
+        "url": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/resources/osd/1/impact_mini.mcm",
+        "commit": "1e9958d4c72f6388ea7745d6d1488caac2b75f2b"
+      },
+      "licenses": [
+        {
+          "part": "whole",
+          "spdx": "GPL-3.0-or-later",
+          "name": "GNU General Public License v3.0 or later",
+          "file": "licenses/GPL-3.0.txt",
+          "source": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/LICENSE"
+        }
+      ],
+      "files": [
+        {
+          "path": "fonts/betaflight/impact_mini.mcm",
+          "format": "mcm",
+          "bytes": 147463,
+          "sha256": "b57bda28ea94a802410961513b16d7837fe24848dd89277345851944103383dc",
+          "encoding": {
+            "kind": "mcm",
+            "cell": [
+              12,
+              18
+            ],
+            "pages": 1
+          }
+        }
+      ],
+      "galleries": [
+        "analog"
+      ],
+      "previews": [
+        {
+          "gallery": "analog",
+          "path": "previews/betaflight/impact_mini-analog.png",
+          "width": 720,
+          "height": 576
+        }
+      ]
+    },
+    {
+      "id": "betaflight-large",
+      "name": "Large",
+      "collection": "betaflight",
+      "author": "Betaflight",
+      "firmware": [
+        "betaflight"
+      ],
+      "layout": "betaflight",
+      "source": {
+        "label": "betaflight/betaflight-app",
+        "url": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/resources/osd/1/large.mcm",
+        "commit": "1e9958d4c72f6388ea7745d6d1488caac2b75f2b"
+      },
+      "licenses": [
+        {
+          "part": "whole",
+          "spdx": "GPL-3.0-or-later",
+          "name": "GNU General Public License v3.0 or later",
+          "file": "licenses/GPL-3.0.txt",
+          "source": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/LICENSE"
+        }
+      ],
+      "files": [
+        {
+          "path": "fonts/betaflight/large.mcm",
+          "format": "mcm",
+          "bytes": 147463,
+          "sha256": "65c5939e8d7b93ff24372a09b93268cf2522b361d0a4f518fff328f27d61615a",
+          "encoding": {
+            "kind": "mcm",
+            "cell": [
+              12,
+              18
+            ],
+            "pages": 1
+          }
+        }
+      ],
+      "galleries": [
+        "analog"
+      ],
+      "previews": [
+        {
+          "gallery": "analog",
+          "path": "previews/betaflight/large-analog.png",
+          "width": 720,
+          "height": 576
+        }
+      ]
+    },
+    {
+      "id": "betaflight-vision",
+      "name": "Vision",
+      "collection": "betaflight",
+      "author": "Betaflight",
+      "firmware": [
+        "betaflight"
+      ],
+      "layout": "betaflight",
+      "source": {
+        "label": "betaflight/betaflight-app",
+        "url": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/resources/osd/1/vision.mcm",
+        "commit": "1e9958d4c72f6388ea7745d6d1488caac2b75f2b"
+      },
+      "licenses": [
+        {
+          "part": "whole",
+          "spdx": "GPL-3.0-or-later",
+          "name": "GNU General Public License v3.0 or later",
+          "file": "licenses/GPL-3.0.txt",
+          "source": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/LICENSE"
+        }
+      ],
+      "files": [
+        {
+          "path": "fonts/betaflight/vision.mcm",
+          "format": "mcm",
+          "bytes": 147463,
+          "sha256": "a866cac44c343eb510042f88c6f1668c7a4183fd49a40aae3298b10a21b09d29",
+          "encoding": {
+            "kind": "mcm",
+            "cell": [
+              12,
+              18
+            ],
+            "pages": 1
+          }
+        }
+      ],
+      "galleries": [
+        "analog"
+      ],
+      "previews": [
+        {
+          "gallery": "analog",
+          "path": "previews/betaflight/vision-analog.png",
+          "width": 720,
+          "height": 576
+        }
+      ]
+    },
+    {
+      "id": "cc0-boxy-bold",
+      "name": "Boxy Bold",
+      "collection": "cc0",
+      "author": "Clint Bellanger",
+      "firmware": [
+        "betaflight"
+      ],
+      "layout": "betaflight",
+      "source": {
+        "label": "rotordeck/osd-fonts",
+        "url": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/fonts/cc0/boxy-bold/boxy_bold_sheet.png",
+        "commit": "1a4353c5713b44ccd8ab9eef319545e943bb8497"
+      },
+      "licenses": [
+        {
+          "part": "letters",
+          "spdx": "CC0-1.0",
+          "name": "CC0 1.0 Universal",
+          "file": "licenses/CC0-1.0.txt",
+          "source": "https://opengameart.org/content/boxy-bold-font-split"
+        },
+        {
+          "part": "icons",
+          "spdx": "CC0-1.0",
+          "name": "CC0 1.0 Universal",
+          "file": "licenses/CC0-1.0.txt",
+          "source": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/iconsets/README.md"
+        }
+      ],
+      "files": [
+        {
+          "path": "fonts/cc0/boxy-bold.mcm",
+          "format": "mcm",
+          "bytes": 147463,
+          "sha256": "93a15f036800de46fd961a1de46db1b2741558a2103e4d0d75c15a61a3e21772",
+          "encoding": {
+            "kind": "mcm",
+            "cell": [
+              12,
+              18
+            ],
+            "pages": 1
+          }
+        }
+      ],
+      "galleries": [
+        "analog"
+      ],
+      "previews": [
+        {
+          "gallery": "analog",
+          "path": "previews/cc0/boxy-bold-analog.png",
+          "width": 720,
+          "height": 576
+        }
+      ]
+    },
+    {
+      "id": "cc0-hoshi",
+      "name": "Hoshi",
+      "collection": "cc0",
+      "author": "devurandom",
+      "firmware": [
+        "betaflight"
+      ],
+      "layout": "betaflight",
+      "source": {
+        "label": "rotordeck/osd-fonts",
+        "url": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/fonts/cc0/grafx2-r2/Hoshi.png",
+        "commit": "1a4353c5713b44ccd8ab9eef319545e943bb8497"
+      },
+      "licenses": [
+        {
+          "part": "letters",
+          "spdx": "CC0-1.0",
+          "name": "CC0 1.0 Universal",
+          "file": "licenses/CC0-1.0.txt",
+          "source": "https://opengameart.org/content/the-collection-of-8-bit-fonts-for-grafx2-r2"
+        },
+        {
+          "part": "icons",
+          "spdx": "CC0-1.0",
+          "name": "CC0 1.0 Universal",
+          "file": "licenses/CC0-1.0.txt",
+          "source": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/iconsets/README.md"
+        }
+      ],
+      "files": [
+        {
+          "path": "fonts/cc0/hoshi.mcm",
+          "format": "mcm",
+          "bytes": 147463,
+          "sha256": "5bba09df9b17298bfd96cb48752d6b84cbccb2801c1cfce0b5ab0355cdb82152",
+          "encoding": {
+            "kind": "mcm",
+            "cell": [
+              12,
+              18
+            ],
+            "pages": 1
+          }
+        }
+      ],
+      "galleries": [
+        "analog"
+      ],
+      "previews": [
+        {
+          "gallery": "analog",
+          "path": "previews/cc0/hoshi-analog.png",
+          "width": 720,
+          "height": 576
+        }
+      ]
+    },
+    {
+      "id": "cc0-kagesans",
+      "name": "KageSans",
+      "collection": "cc0",
+      "author": "devurandom",
+      "firmware": [
+        "betaflight"
+      ],
+      "layout": "betaflight",
+      "source": {
+        "label": "rotordeck/osd-fonts",
+        "url": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/fonts/cc0/grafx2-r2/KageSans.png",
+        "commit": "1a4353c5713b44ccd8ab9eef319545e943bb8497"
+      },
+      "licenses": [
+        {
+          "part": "letters",
+          "spdx": "CC0-1.0",
+          "name": "CC0 1.0 Universal",
+          "file": "licenses/CC0-1.0.txt",
+          "source": "https://opengameart.org/content/the-collection-of-8-bit-fonts-for-grafx2-r2"
+        },
+        {
+          "part": "icons",
+          "spdx": "CC0-1.0",
+          "name": "CC0 1.0 Universal",
+          "file": "licenses/CC0-1.0.txt",
+          "source": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/iconsets/README.md"
+        }
+      ],
+      "files": [
+        {
+          "path": "fonts/cc0/kagesans.mcm",
+          "format": "mcm",
+          "bytes": 147463,
+          "sha256": "620e4371cab4847f1cb39629b7e59e4001e6a70167a4a772c4799441c0e79646",
+          "encoding": {
+            "kind": "mcm",
+            "cell": [
+              12,
+              18
+            ],
+            "pages": 1
+          }
+        }
+      ],
+      "galleries": [
+        "analog"
+      ],
+      "previews": [
+        {
+          "gallery": "analog",
+          "path": "previews/cc0/kagesans-analog.png",
+          "width": 720,
+          "height": 576
+        }
+      ]
+    },
+    {
+      "id": "cc0-m5x7",
+      "name": "m5x7",
+      "collection": "cc0",
+      "author": "Daniel Linssen",
+      "firmware": [
+        "betaflight"
+      ],
+      "layout": "betaflight",
+      "source": {
+        "label": "rotordeck/osd-fonts",
+        "url": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/fonts/cc0/m5x7/m5x7.ttf",
+        "commit": "1a4353c5713b44ccd8ab9eef319545e943bb8497"
+      },
+      "licenses": [
+        {
+          "part": "letters",
+          "spdx": "CC0-1.0",
+          "name": "CC0 1.0 Universal",
+          "file": "licenses/CC0-1.0.txt",
+          "source": "https://managore.itch.io/m5x7"
+        },
+        {
+          "part": "icons",
+          "spdx": "CC0-1.0",
+          "name": "CC0 1.0 Universal",
+          "file": "licenses/CC0-1.0.txt",
+          "source": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/iconsets/README.md"
+        }
+      ],
+      "files": [
+        {
+          "path": "fonts/cc0/m5x7.mcm",
+          "format": "mcm",
+          "bytes": 147463,
+          "sha256": "db60204afc4734f2c974a804d660999d98eaed8847fecbc618e94359a508c9cb",
+          "encoding": {
+            "kind": "mcm",
+            "cell": [
+              12,
+              18
+            ],
+            "pages": 1
+          }
+        }
+      ],
+      "galleries": [
+        "analog"
+      ],
+      "previews": [
+        {
+          "gallery": "analog",
+          "path": "previews/cc0/m5x7-analog.png",
+          "width": 720,
+          "height": 576
+        }
+      ]
+    },
+    {
+      "id": "cc0-pixel-operator-mono",
+      "name": "Pixel Operator Mono",
+      "collection": "cc0",
+      "author": "Jayvee Enaguas",
+      "firmware": [
+        "betaflight"
+      ],
+      "layout": "betaflight",
+      "source": {
+        "label": "rotordeck/osd-fonts",
+        "url": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/fonts/cc0/pixel-operator/PixelOperatorMono.ttf",
+        "commit": "1a4353c5713b44ccd8ab9eef319545e943bb8497"
+      },
+      "licenses": [
+        {
+          "part": "letters",
+          "spdx": "CC0-1.0",
+          "name": "CC0 1.0 Universal",
+          "file": "licenses/CC0-1.0.txt",
+          "source": "https://fontlibrary.org/en/font/pixel-operator"
+        },
+        {
+          "part": "icons",
+          "spdx": "CC0-1.0",
+          "name": "CC0 1.0 Universal",
+          "file": "licenses/CC0-1.0.txt",
+          "source": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/iconsets/README.md"
+        }
+      ],
+      "files": [
+        {
+          "path": "fonts/cc0/pixel-operator-mono.mcm",
+          "format": "mcm",
+          "bytes": 147463,
+          "sha256": "15f38228e92a71c556d20a0b0e52844ddf87ff6e0f124a7e3d6cf18f4b1396f4",
+          "encoding": {
+            "kind": "mcm",
+            "cell": [
+              12,
+              18
+            ],
+            "pages": 1
+          }
+        }
+      ],
+      "galleries": [
+        "analog"
+      ],
+      "previews": [
+        {
+          "gallery": "analog",
+          "path": "previews/cc0/pixel-operator-mono-analog.png",
+          "width": 720,
+          "height": 576
+        }
+      ]
+    },
+    {
+      "id": "cc0-public-pixel",
+      "name": "Public Pixel",
+      "collection": "cc0",
+      "author": "GGBotNet",
+      "firmware": [
+        "betaflight"
+      ],
+      "layout": "betaflight",
+      "source": {
+        "label": "rotordeck/osd-fonts",
+        "url": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/fonts/cc0/public-pixel/PublicPixel.ttf",
+        "commit": "1a4353c5713b44ccd8ab9eef319545e943bb8497"
+      },
+      "licenses": [
+        {
+          "part": "letters",
+          "spdx": "CC0-1.0",
+          "name": "CC0 1.0 Universal",
+          "file": "licenses/CC0-1.0.txt",
+          "source": "https://ggbot.itch.io/public-pixel-font"
+        },
+        {
+          "part": "icons",
+          "spdx": "CC0-1.0",
+          "name": "CC0 1.0 Universal",
+          "file": "licenses/CC0-1.0.txt",
+          "source": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/iconsets/README.md"
+        }
+      ],
+      "files": [
+        {
+          "path": "fonts/cc0/public-pixel.mcm",
+          "format": "mcm",
+          "bytes": 147463,
+          "sha256": "8a400122ab4fbe42e78bad31c8bc85e89c2b89e1a97bfbb8dbe3d6900e9b54c9",
+          "encoding": {
+            "kind": "mcm",
+            "cell": [
+              12,
+              18
+            ],
+            "pages": 1
+          }
+        }
+      ],
+      "galleries": [
+        "analog"
+      ],
+      "previews": [
+        {
+          "gallery": "analog",
+          "path": "previews/cc0/public-pixel-analog.png",
+          "width": 720,
+          "height": 576
+        }
+      ]
+    }
+  ]
+}
