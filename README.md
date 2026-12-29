@@ -6,8 +6,9 @@ no framework, no build step, no server, no tracking.
 
 Live site: <https://isaiah-jalsevac.github.io/FPVFonts/>
 
-The Analog and HD galleries (`index.html`, `hd.html`) are live. The
-converter and contribution docs are planned in [PLAN.md](PLAN.md).
+The Analog and HD galleries (`index.html`, `hd.html`) and the in-browser
+converter (`convert.html`) are live. Contribution docs are planned in
+[PLAN.md](PLAN.md).
 
 ## Fonts and licences
 
@@ -28,10 +29,12 @@ Fonts keep their own licences; the site code is [MIT licensed](LICENSE).
 ```
 index.html              Analog gallery
 hd.html                 HD gallery
+convert.html            In-browser .mcm / PNG sheet converter
 css/site.css            Site styles
 js/gallery.js           Gallery: loads data/fonts.json, renders cards, search
+js/convert.js           Converter page: file input, warnings, download
 js/png.js               PNG encode/decode helpers (CompressionStream / canvas)
-js/osd/                 Shared OSD glyph model, .mcm and PNG sheet I/O
+js/osd/                 Shared OSD glyph model, .mcm and PNG sheet I/O, conversion
 fonts/<collection>/     Font files + one <id>.json metadata file per font
 previews/<collection>/  Generated simulated-OSD preview PNGs
 data/fonts.json         Generated index (do not edit)
