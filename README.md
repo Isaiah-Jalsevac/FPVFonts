@@ -6,14 +6,15 @@ no framework, no build step, no server, no tracking.
 
 Live site: <https://isaiah-jalsevac.github.io/FPVFonts/>
 
-The Analog gallery (`index.html`) is live. The HD gallery, converter and
-contribution docs are planned in [PLAN.md](PLAN.md).
+The Analog and HD galleries (`index.html`, `hd.html`) are live. The
+converter and contribution docs are planned in [PLAN.md](PLAN.md).
 
 ## Fonts and licences
 
 | Collection | Fonts | Licence | Source |
 |---|---|---|---|
 | `betaflight` | 10 stock MAX7456 `.mcm` fonts | GPL-3.0-or-later | `betaflight/betaflight-app` at commit `1e9958d` |
+| `betaflight` | Unify Europa HD (36×54 and 24×36 PNG sheets, 4 pages) | GPL-3.0-only | `fpv-wtf/msp-osd` at commit `ef9d906` |
 | `cc0` | 6 curated analog fonts | CC0 1.0 (letters + icons) | CC0 fonts from `rotordeck/osd-fonts` at commit `1a4353c` |
 
 Each font's metadata (`fonts/<collection>/<id>.json`) records its exact source
@@ -26,9 +27,11 @@ Fonts keep their own licences; the site code is [MIT licensed](LICENSE).
 
 ```
 index.html              Analog gallery
+hd.html                 HD gallery
 css/site.css            Site styles
 js/gallery.js           Gallery: loads data/fonts.json, renders cards, search
-js/osd/                 Shared OSD glyph model, .mcm reader/writer
+js/png.js               PNG encode/decode helpers (CompressionStream / canvas)
+js/osd/                 Shared OSD glyph model, .mcm and PNG sheet I/O
 fonts/<collection>/     Font files + one <id>.json metadata file per font
 previews/<collection>/  Generated simulated-OSD preview PNGs
 data/fonts.json         Generated index (do not edit)
