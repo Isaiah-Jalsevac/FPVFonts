@@ -1,0 +1,30 @@
+{
+  "id": "betaflight-vision",
+  "name": "Vision",
+  "collection": "betaflight",
+  "author": "Betaflight",
+  "firmware": [
+    "betaflight"
+  ],
+  "layout": "betaflight",
+  "source": {
+    "label": "betaflight/betaflight-app",
+    "url": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/resources/osd/1/vision.mcm",
+    "commit": "1e9958d4c72f6388ea7745d6d1488caac2b75f2b"
+  },
+  "licenses": [
+    {
+      "part": "whole",
+      "spdx": "GPL-3.0-or-later",
+      "name": "GNU General Public License v3.0 or later",
+      "file": "licenses/GPL-3.0.txt",
+      "source": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/LICENSE"
+    }
+  ],
+  "files": [
+    {
+      "path": "fonts/betaflight/vision.mcm",
+      "format": "mcm"
+    }
+  ]
+}
