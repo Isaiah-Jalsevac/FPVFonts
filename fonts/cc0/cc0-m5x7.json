@@ -1,0 +1,37 @@
+{
+  "id": "cc0-m5x7",
+  "name": "m5x7",
+  "collection": "cc0",
+  "author": "Daniel Linssen",
+  "firmware": [
+    "betaflight"
+  ],
+  "layout": "betaflight",
+  "source": {
+    "label": "rotordeck/osd-fonts",
+    "url": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/fonts/cc0/m5x7/m5x7.ttf",
+    "commit": "1a4353c5713b44ccd8ab9eef319545e943bb8497"
+  },
+  "licenses": [
+    {
+      "part": "letters",
+      "spdx": "CC0-1.0",
+      "name": "CC0 1.0 Universal",
+      "file": "licenses/CC0-1.0.txt",
+      "source": "https://managore.itch.io/m5x7"
+    },
+    {
+      "part": "icons",
+      "spdx": "CC0-1.0",
+      "name": "CC0 1.0 Universal",
+      "file": "licenses/CC0-1.0.txt",
+      "source": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/iconsets/README.md"
+    }
+  ],
+  "files": [
+    {
+      "path": "fonts/cc0/m5x7.mcm",
+      "format": "mcm"
+    }
+  ]
+}

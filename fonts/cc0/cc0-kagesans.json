@@ -1,0 +1,37 @@
+{
+  "id": "cc0-kagesans",
+  "name": "KageSans",
+  "collection": "cc0",
+  "author": "devurandom",
+  "firmware": [
+    "betaflight"
+  ],
+  "layout": "betaflight",
+  "source": {
+    "label": "rotordeck/osd-fonts",
+    "url": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/fonts/cc0/grafx2-r2/KageSans.png",
+    "commit": "1a4353c5713b44ccd8ab9eef319545e943bb8497"
+  },
+  "licenses": [
+    {
+      "part": "letters",
+      "spdx": "CC0-1.0",
+      "name": "CC0 1.0 Universal",
+      "file": "licenses/CC0-1.0.txt",
+      "source": "https://opengameart.org/content/the-collection-of-8-bit-fonts-for-grafx2-r2"
+    },
+    {
+      "part": "icons",
+      "spdx": "CC0-1.0",
+      "name": "CC0 1.0 Universal",
+      "file": "licenses/CC0-1.0.txt",
+      "source": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/iconsets/README.md"
+    }
+  ],
+  "files": [
+    {
+      "path": "fonts/cc0/kagesans.mcm",
+      "format": "mcm"
+    }
+  ]
+}
