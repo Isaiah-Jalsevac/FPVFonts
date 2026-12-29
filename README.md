@@ -17,10 +17,12 @@ add a font or improve the site.
 | `betaflight` | 10 stock MAX7456 `.mcm` fonts | GPL-3.0-or-later | `betaflight/betaflight-app` at commit `1e9958d` |
 | `betaflight` | Unify Europa HD (36×54 and 24×36 PNG sheets, 4 pages) | GPL-3.0-only | `fpv-wtf/msp-osd` at commit `ef9d906` |
 | `cc0` | 6 curated analog fonts | CC0 1.0 (letters + icons) | CC0 fonts from `rotordeck/osd-fonts` at commit `1a4353c` |
+| `vanta` | Vanta and Vanta Cyan (36×54 PNG sheets) | GPL-3.0-or-later | Isaiah Jalsevac (in this repo) |
 
 Each font's metadata (`fonts/<collection>/<id>.json`) records its exact source
 commit, licence parts and source pages. Licence texts live in `licenses/`.
-The CC0 source files and provenance notes are in `sources/cc0/`.
+The CC0 source files and provenance notes are in `sources/cc0/`; Vanta's
+supplied generator scripts and provenance notes are in `sources/vanta/`.
 
 Fonts keep their own licences; the site code is [MIT licensed](LICENSE).
 
@@ -40,6 +42,7 @@ previews/<collection>/  Generated simulated-OSD preview PNGs
 data/fonts.json         Generated index (do not edit)
 licenses/               Licence texts
 sources/cc0/            Pinned CC0 source files used to build fonts/cc0/
+sources/vanta/          Vanta source scripts and provenance notes
 scripts/                Offline Python tools (Pillow required)
 tests/                  Python and Node tests
 .github/                CI workflow (validate.yml) and PR template

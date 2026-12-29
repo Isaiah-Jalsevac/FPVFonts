@@ -1,0 +1,30 @@
+{
+  "id": "vanta",
+  "name": "Vanta",
+  "collection": "vanta",
+  "author": "Isaiah Jalsevac",
+  "firmware": [
+    "betaflight"
+  ],
+  "layout": "betaflight",
+  "source": {
+    "label": "Isaiah-Jalsevac/FPVFonts",
+    "url": "https://github.com/Isaiah-Jalsevac/FPVFonts/tree/91b19544edc698dcf0effd842a4d60619e86b45f/fonts/vanta",
+    "commit": "91b19544edc698dcf0effd842a4d60619e86b45f"
+  },
+  "licenses": [
+    {
+      "part": "whole",
+      "spdx": "GPL-3.0-or-later",
+      "name": "GNU General Public License v3.0 or later",
+      "file": "licenses/GPL-3.0.txt",
+      "source": "https://github.com/Isaiah-Jalsevac/FPVFonts/blob/91b19544edc698dcf0effd842a4d60619e86b45f/licenses/GPL-3.0.txt"
+    }
+  ],
+  "files": [
+    {
+      "path": "fonts/vanta/vanta-36x54.png",
+      "format": "png"
+    }
+  ]
+}

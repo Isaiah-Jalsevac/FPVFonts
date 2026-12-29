@@ -923,6 +923,108 @@
           "height": 576
         }
       ]
+    },
+    {
+      "id": "vanta",
+      "name": "Vanta",
+      "collection": "vanta",
+      "author": "Isaiah Jalsevac",
+      "firmware": [
+        "betaflight"
+      ],
+      "layout": "betaflight",
+      "source": {
+        "label": "Isaiah-Jalsevac/FPVFonts",
+        "url": "https://github.com/Isaiah-Jalsevac/FPVFonts/tree/91b19544edc698dcf0effd842a4d60619e86b45f/fonts/vanta",
+        "commit": "91b19544edc698dcf0effd842a4d60619e86b45f"
+      },
+      "licenses": [
+        {
+          "part": "whole",
+          "spdx": "GPL-3.0-or-later",
+          "name": "GNU General Public License v3.0 or later",
+          "file": "licenses/GPL-3.0.txt",
+          "source": "https://github.com/Isaiah-Jalsevac/FPVFonts/blob/91b19544edc698dcf0effd842a4d60619e86b45f/licenses/GPL-3.0.txt"
+        }
+      ],
+      "files": [
+        {
+          "path": "fonts/vanta/vanta-36x54.png",
+          "format": "png",
+          "bytes": 69300,
+          "sha256": "aa5bb8f85af8d5f82217ca1c517bad7351eb5f2ac0e96bb7e25ee269471e4429",
+          "encoding": {
+            "kind": "png",
+            "cell": [
+              36,
+              54
+            ],
+            "pages": 1
+          }
+        }
+      ],
+      "galleries": [
+        "hd"
+      ],
+      "previews": [
+        {
+          "gallery": "hd",
+          "path": "previews/vanta/vanta-36x54-hd.png",
+          "width": 1908,
+          "height": 1080
+        }
+      ]
+    },
+    {
+      "id": "vanta-cyan",
+      "name": "Vanta Cyan",
+      "collection": "vanta",
+      "author": "Isaiah Jalsevac",
+      "firmware": [
+        "betaflight"
+      ],
+      "layout": "betaflight",
+      "source": {
+        "label": "Isaiah-Jalsevac/FPVFonts",
+        "url": "https://github.com/Isaiah-Jalsevac/FPVFonts/tree/91b19544edc698dcf0effd842a4d60619e86b45f/fonts/vanta",
+        "commit": "91b19544edc698dcf0effd842a4d60619e86b45f"
+      },
+      "licenses": [
+        {
+          "part": "whole",
+          "spdx": "GPL-3.0-or-later",
+          "name": "GNU General Public License v3.0 or later",
+          "file": "licenses/GPL-3.0.txt",
+          "source": "https://github.com/Isaiah-Jalsevac/FPVFonts/blob/91b19544edc698dcf0effd842a4d60619e86b45f/licenses/GPL-3.0.txt"
+        }
+      ],
+      "files": [
+        {
+          "path": "fonts/vanta/vanta-cyan-36x54.png",
+          "format": "png",
+          "bytes": 74092,
+          "sha256": "a555bc314d35becf49d318ae211f9d0d2159c6fd89bec21ccbe71885652ab4ac",
+          "encoding": {
+            "kind": "png",
+            "cell": [
+              36,
+              54
+            ],
+            "pages": 1
+          }
+        }
+      ],
+      "galleries": [
+        "hd"
+      ],
+      "previews": [
+        {
+          "gallery": "hd",
+          "path": "previews/vanta/vanta-cyan-36x54-hd.png",
+          "width": 1908,
+          "height": 1080
+        }
+      ]
     }
   ]
 }

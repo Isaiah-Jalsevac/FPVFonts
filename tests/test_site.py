@@ -42,14 +42,14 @@ class RepoSiteTests(unittest.TestCase):
         index, previews = build_index(ROOT)
         self.assertEqual(index["schema"], 1)
         fonts = index["fonts"]
-        self.assertEqual(len(fonts), 17)
+        self.assertEqual(len(fonts), 19)
         ids = [font["id"] for font in fonts]
         self.assertEqual(ids, sorted(ids))
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(check_outputs(ROOT, index, previews), [])
 
         collections = {font["collection"] for font in fonts}
-        self.assertEqual(collections, {"betaflight", "cc0"})
+        self.assertEqual(collections, {"betaflight", "cc0", "vanta"})
         for font in fonts:
             with self.subTest(font=font["id"]):
                 self.assertEqual(font["firmware"], ["betaflight"])
@@ -113,6 +113,27 @@ class RepoSiteTests(unittest.TestCase):
         self.assertEqual(encodings, [[24, 36], [36, 54]])
         for entry in unify["files"]:
             self.assertEqual(entry["encoding"]["pages"], 4)
+
+        vanta = [f for f in fonts if f["collection"] == "vanta"]
+        self.assertEqual([f["id"] for f in vanta], ["vanta", "vanta-cyan"])
+        self.assertEqual([f["name"] for f in vanta], ["Vanta", "Vanta Cyan"])
+        for font in vanta:
+            self.assertEqual(font["author"], "Isaiah Jalsevac")
+            self.assertEqual(font["firmware"], ["betaflight"])
+            self.assertEqual(font["layout"], "betaflight")
+            self.assertEqual(font["galleries"], ["hd"])
+            self.assertEqual(len(font["files"]), 1)
+            self.assertEqual(font["files"][0]["format"], "png")
+            self.assertEqual(font["files"][0]["encoding"], {"kind": "png", "cell": [36, 54], "pages": 1})
+            self.assertEqual(len(font["previews"]), 1)
+            preview = font["previews"][0]
+            self.assertEqual(preview["gallery"], "hd")
+            self.assertEqual((preview["width"], preview["height"]), (1908, 1080))
+            licences = font["licenses"]
+            self.assertEqual(len(licences), 1)
+            self.assertEqual(licences[0]["part"], "whole")
+            self.assertEqual(licences[0]["spdx"], "GPL-3.0-or-later")
+            self.assertIn(font["source"]["commit"], font["source"]["url"])
 
         cc0 = [f for f in fonts if f["collection"] == "cc0"]
         self.assertEqual(len(cc0), 6)
