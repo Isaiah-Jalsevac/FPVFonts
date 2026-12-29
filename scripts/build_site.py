@@ -19,8 +19,8 @@ from pathlib import Path
 
 from PIL import Image
 
-from osdlib import FontFormatError, MCM_CELL, OsdFont, parse_mcm
-from previews import render_analog_preview
+from osdlib import FontFormatError, MCM_CELL, OsdFont, parse_mcm, parse_png_sheet
+from previews import render_analog_preview, render_hd_preview
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -139,10 +139,6 @@ def _validate_files(files: object, where: str, collection: str, root: Path) -> l
         fmt = _check_text(entry["format"], f"{entry_where}.format")
         if fmt not in ALLOWED_FORMATS:
             raise ValidationError(f"{entry_where}.format: expected 'mcm' or 'png'.")
-        if fmt == "png":
-            raise ValidationError(
-                f"{entry_where}.format: PNG sheet fonts are not supported yet (HD milestone)."
-            )
         if not (root / path).is_file():
             raise ValidationError(f"{entry_where}.path: font file not found: {path}.")
         result.append(entry)
@@ -243,6 +239,11 @@ def _preview_path(file_path: str) -> str:
     return f"previews/{path.parent.name}/{path.stem}-analog.png"
 
 
+def _preview_path_hd(file_path: str) -> str:
+    path = Path(file_path)
+    return f"previews/{path.parent.name}/{path.stem}-hd.png"
+
+
 def build_index(root: Path) -> tuple[dict, dict[str, Image.Image]]:
     """Validate fonts and build the generated index plus rendered previews."""
     metas = load_fonts(root)
@@ -254,6 +255,7 @@ def build_index(root: Path) -> tuple[dict, dict[str, Image.Image]]:
         files = []
         galleries: list[str] = []
         font_previews: list[dict] = []
+        hd_candidates: list[tuple[int, int, str, OsdFont]] = []
         for entry in meta["files"]:
             rel = entry["path"]
             raw = (root / rel).read_bytes()
@@ -277,8 +279,21 @@ def build_index(root: Path) -> tuple[dict, dict[str, Image.Image]]:
                             "height": image.height,
                         }
                     )
-            else:  # pragma: no cover - rejected during validation
-                raise ValidationError(f"{rel}: unsupported format.")
+            else:
+                try:
+                    parsed = parse_png_sheet(raw)
+                except FontFormatError as exc:
+                    raise ValidationError(f"{rel}: invalid PNG font sheet: {exc}") from None
+                cell_w = parsed.pages[0][0].width
+                cell_h = parsed.pages[0][0].height
+                encoding = {
+                    "kind": "png",
+                    "cell": [cell_w, cell_h],
+                    "pages": len(parsed.pages),
+                }
+                if "hd" not in galleries:
+                    galleries.append("hd")
+                hd_candidates.append((cell_w, cell_h, rel, parsed))
             files.append(
                 {
                     "path": rel,
@@ -288,6 +303,22 @@ def build_index(root: Path) -> tuple[dict, dict[str, Image.Image]]:
                     "encoding": encoding,
                 }
             )
+
+        if hd_candidates:
+            # Use the largest cell size available for the gallery preview.
+            cell_w, cell_h, rel, parsed = max(hd_candidates, key=lambda item: item[0])
+            preview_path = _preview_path_hd(rel)
+            if preview_path not in previews:
+                image = render_hd_preview(parsed)
+                previews[preview_path] = image
+                font_previews.append(
+                    {
+                        "gallery": "hd",
+                        "path": preview_path,
+                        "width": image.width,
+                        "height": image.height,
+                    }
+                )
         fonts.append(
             {
                 "id": meta["id"],

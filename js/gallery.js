@@ -31,7 +31,8 @@ function fileFormatLabel(file) {
   }
   const [w, h] = file.encoding?.cell ?? [];
   if (w && h) {
-    return `PNG sheet, ${w}×${h}`;
+    const pages = file.encoding?.pages ?? 1;
+    return `PNG sheet, ${w}×${h}${pages > 1 ? `, ${pages} pages` : ""}`;
   }
   return "PNG sheet";
 }

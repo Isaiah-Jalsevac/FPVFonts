@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_site  # noqa: E402
 import import_cc0  # noqa: E402
 from build_site import ValidationError, build_index, check_outputs, write_outputs  # noqa: E402
-from osdlib import parse_mcm  # noqa: E402
+from osdlib import parse_mcm, parse_png_sheet  # noqa: E402
 
 
 def make_site(root: Path) -> dict:
@@ -42,7 +42,7 @@ class RepoSiteTests(unittest.TestCase):
         index, previews = build_index(ROOT)
         self.assertEqual(index["schema"], 1)
         fonts = index["fonts"]
-        self.assertEqual(len(fonts), 16)
+        self.assertEqual(len(fonts), 17)
         ids = [font["id"] for font in fonts]
         self.assertEqual(ids, sorted(ids))
         self.assertEqual(len(ids), len(set(ids)))
@@ -52,34 +52,67 @@ class RepoSiteTests(unittest.TestCase):
         self.assertEqual(collections, {"betaflight", "cc0"})
         for font in fonts:
             with self.subTest(font=font["id"]):
-                self.assertEqual(font["galleries"], ["analog"])
                 self.assertEqual(font["firmware"], ["betaflight"])
                 self.assertEqual(font["layout"], "betaflight")
-                self.assertEqual(len(font["files"]), 1)
-                file_entry = font["files"][0]
-                self.assertEqual(file_entry["encoding"], {"kind": "mcm", "cell": [12, 18], "pages": 1})
-                raw = (ROOT / file_entry["path"]).read_bytes()
-                self.assertEqual(file_entry["bytes"], len(raw))
-                self.assertEqual(file_entry["sha256"], hashlib.sha256(raw).hexdigest())
-                parse_mcm(raw)
-                self.assertEqual(len(font["previews"]), 1)
-                preview = font["previews"][0]
-                self.assertEqual(preview["gallery"], "analog")
-                self.assertEqual((preview["width"], preview["height"]), (720, 576))
-                with Image.open(ROOT / preview["path"]) as image:
-                    self.assertEqual(image.size, (720, 576))
+                kinds = [entry["format"] for entry in font["files"]]
+                expected_galleries = []
+                if "mcm" in kinds:
+                    expected_galleries.append("analog")
+                if "png" in kinds:
+                    expected_galleries.append("hd")
+                self.assertEqual(font["galleries"], expected_galleries)
+                for file_entry in font["files"]:
+                    raw = (ROOT / file_entry["path"]).read_bytes()
+                    self.assertEqual(file_entry["bytes"], len(raw))
+                    self.assertEqual(file_entry["sha256"], hashlib.sha256(raw).hexdigest())
+                    if file_entry["format"] == "mcm":
+                        parse_mcm(raw)
+                        self.assertEqual(
+                            file_entry["encoding"],
+                            {"kind": "mcm", "cell": [12, 18], "pages": 1},
+                        )
+                    else:
+                        parsed = parse_png_sheet(raw)
+                        cell = [parsed.pages[0][0].width, parsed.pages[0][0].height]
+                        self.assertIn(tuple(cell), ((24, 36), (36, 54)))
+                        self.assertEqual(
+                            file_entry["encoding"],
+                            {"kind": "png", "cell": cell, "pages": len(parsed.pages)},
+                        )
+                self.assertEqual([p["gallery"] for p in font["previews"]], expected_galleries)
+                for preview in font["previews"]:
+                    with Image.open(ROOT / preview["path"]) as image:
+                        self.assertEqual(image.size, (preview["width"], preview["height"]))
+                    if preview["gallery"] == "analog":
+                        self.assertEqual((preview["width"], preview["height"]), (720, 576))
+                    else:
+                        self.assertIn(
+                            (preview["width"], preview["height"]),
+                            ((1908, 1080), (1272, 720)),
+                        )
                 for licence in font["licenses"]:
                     self.assertTrue((ROOT / licence["file"]).is_file())
                     self.assertTrue(licence["source"].startswith("https://"))
                 self.assertIn(font["source"]["commit"], font["source"]["url"])
 
         betaflight = [f for f in fonts if f["collection"] == "betaflight"]
-        self.assertEqual(len(betaflight), 10)
-        for font in betaflight:
+        self.assertEqual(len(betaflight), 11)
+        analog = [f for f in betaflight if "analog" in f["galleries"]]
+        self.assertEqual(len(analog), 10)
+        for font in analog:
             licences = font["licenses"]
             self.assertEqual(len(licences), 1)
             self.assertEqual(licences[0]["part"], "whole")
             self.assertEqual(licences[0]["spdx"], "GPL-3.0-or-later")
+
+        hd = [f for f in betaflight if "hd" in f["galleries"]]
+        self.assertEqual([f["id"] for f in hd], ["betaflight-unify-europa"])
+        unify = hd[0]
+        self.assertEqual(unify["licenses"][0]["spdx"], "GPL-3.0-only")
+        encodings = sorted(entry["encoding"]["cell"] for entry in unify["files"])
+        self.assertEqual(encodings, [[24, 36], [36, 54]])
+        for entry in unify["files"]:
+            self.assertEqual(entry["encoding"]["pages"], 4)
 
         cc0 = [f for f in fonts if f["collection"] == "cc0"]
         self.assertEqual(len(cc0), 6)
