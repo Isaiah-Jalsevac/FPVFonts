@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Convert OSD fonts — FPVFonts</title>
+  <meta name="description" content="Convert MAX7456 .mcm and msp-osd/Walksnail PNG font sheets locally in your browser.">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="convert">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="index.html">FPVFonts</a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="index.html">Analog</a></li>
+          <li><a href="hd.html">HD</a></li>
+          <li><a href="convert.html" aria-current="page">Convert</a></li>
+          <li><a href="https://github.com/Isaiah-Jalsevac/FPVFonts">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">.mcm ↔ PNG sheets · runs in your browser</p>
+      <h1 id="page-title">Convert OSD fonts</h1>
+      <p>Convert between MAX7456 .mcm fonts and msp-osd/Walksnail PNG sheets (36×54 and 24×36). Files stay on your device and are never uploaded.</p>
+    </section>
+
+    <p id="convert-error" class="alert" role="alert" hidden></p>
+
+    <form id="convert-form" class="panel convert-form" novalidate>
+      <div class="field">
+        <label class="field-label" for="font-file">Font file (.mcm or .png)</label>
+        <input id="font-file" type="file" accept=".mcm,.png,image/png" aria-describedby="file-hint">
+        <p id="file-hint" class="hint">Format is detected from the file contents, not the extension.</p>
+      </div>
+
+      <section id="source-section" class="field" aria-labelledby="source-heading" hidden>
+        <h2 id="source-heading" class="field-heading">Source</h2>
+        <dl class="source-meta">
+          <dt>Format</dt>
+          <dd id="source-format"></dd>
+          <dt>Cell</dt>
+          <dd id="source-cell"></dd>
+          <dt>Pages</dt>
+          <dd id="source-pages"></dd>
+        </dl>
+      </section>
+
+      <fieldset class="field">
+        <legend>Output</legend>
+        <div class="choice-list">
+          <label class="choice"><input type="radio" name="output" value="mcm" checked> <span>MAX7456 .mcm (12×18)</span></label>
+          <label class="choice"><input type="radio" name="output" value="png-36x54"> <span>PNG 36×54</span></label>
+          <label class="choice"><input type="radio" name="output" value="png-24x36"> <span>PNG 24×36</span></label>
+        </div>
+      </fieldset>
+
+      <div id="notices" class="notices" role="status" aria-live="polite">
+        <div id="warnings-block" class="notice-block warning" hidden>
+          <h2 class="field-heading">Warnings</h2>
+          <ul id="warning-list" class="notice-list"></ul>
+        </div>
+        <div id="pre-notes-block" class="notice-block" hidden>
+          <h2 class="field-heading">Notes</h2>
+          <ul id="pre-note-list" class="notice-list"></ul>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="convert-button" class="button" type="submit" disabled>Convert</button>
+      </div>
+    </form>
+
+    <section id="result-section" class="panel result" aria-labelledby="result-heading" hidden>
+      <h2 id="result-heading" class="field-heading">Result</h2>
+      <p id="result-summary" role="status" aria-live="polite"></p>
+      <p class="result-download"><a id="download-link" class="download" download></a></p>
+      <div id="result-notes-block" hidden>
+        <h3 class="field-heading">Notes</h3>
+        <ul id="result-note-list" class="notice-list"></ul>
+      </div>
+    </section>
+
+    <noscript>
+      <p class="alert">The converter needs JavaScript to read and convert font files in your browser.</p>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Site code is MIT licensed; fonts keep their own licences. <a href="https://github.com/Isaiah-Jalsevac/FPVFonts">Source on GitHub</a>.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/convert.js"></script>
+</body>
+</html>
