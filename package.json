@@ -1,0 +1,6 @@
+{
+  "name": "fpvfonts",
+  "private": true,
+  "type": "module",
+  "description": "Static site for browsing, previewing, downloading and converting FPV OSD fonts"
+}
