@@ -79,8 +79,16 @@ class RepoSiteTests(unittest.TestCase):
                             file_entry["encoding"],
                             {"kind": "png", "cell": cell, "pages": len(parsed.pages)},
                         )
-                self.assertEqual([p["gallery"] for p in font["previews"]], expected_galleries)
+                self.assertEqual(len(font["previews"]), 4 * len(expected_galleries))
+                self.assertEqual({p["gallery"] for p in font["previews"]}, set(expected_galleries))
+                self.assertEqual(
+                    [p["id"] for p in font["previews"]],
+                    ["cover", "cruise", "long-range", "race"] * len(expected_galleries),
+                )
                 for preview in font["previews"]:
+                    self.assertEqual(preview["kind"], "cover" if preview["id"] == "cover" else "scene")
+                    self.assertTrue(preview["title"])
+                    self.assertTrue((ROOT / preview["path"]).is_file())
                     with Image.open(ROOT / preview["path"]) as image:
                         self.assertEqual(image.size, (preview["width"], preview["height"]))
                     if preview["gallery"] == "analog":
@@ -113,6 +121,15 @@ class RepoSiteTests(unittest.TestCase):
         self.assertEqual(encodings, [[24, 36], [36, 54]])
         for entry in unify["files"]:
             self.assertEqual(entry["encoding"]["pages"], 4)
+        self.assertEqual(
+            [p["path"] for p in unify["previews"]],
+            [
+                "previews/betaflight/unify-europa-36x54-hd-cover.png",
+                "previews/betaflight/unify-europa-36x54-hd-cruise.png",
+                "previews/betaflight/unify-europa-36x54-hd-long-range.png",
+                "previews/betaflight/unify-europa-36x54-hd-race.png",
+            ],
+        )
 
         vanta = [f for f in fonts if f["collection"] == "vanta"]
         self.assertEqual([f["id"] for f in vanta], ["vanta", "vanta-cyan"])
@@ -125,9 +142,11 @@ class RepoSiteTests(unittest.TestCase):
             self.assertEqual(len(font["files"]), 1)
             self.assertEqual(font["files"][0]["format"], "png")
             self.assertEqual(font["files"][0]["encoding"], {"kind": "png", "cell": [36, 54], "pages": 1})
-            self.assertEqual(len(font["previews"]), 1)
+            self.assertEqual(len(font["previews"]), 4)
+            self.assertEqual([p["id"] for p in font["previews"]], ["cover", "cruise", "long-range", "race"])
             preview = font["previews"][0]
             self.assertEqual(preview["gallery"], "hd")
+            self.assertEqual(preview["kind"], "cover")
             self.assertEqual((preview["width"], preview["height"]), (1908, 1080))
             licences = font["licenses"]
             self.assertEqual(len(licences), 1)
@@ -171,9 +190,25 @@ class TempSiteTests(unittest.TestCase):
         index, previews = build_index(self.root)
         changed = write_outputs(self.root, index, previews)
         self.assertIn("data/fonts.json", changed)
-        self.assertIn("previews/betaflight/bold-analog.png", changed)
+        self.assertIn("previews/betaflight/bold-analog-cover.png", changed)
+        self.assertIn("previews/betaflight/bold-analog-cruise.png", changed)
         self.assertEqual(check_outputs(self.root, index, previews), [])
         self.assertEqual(write_outputs(self.root, index, previews), [])
+
+    def test_background_changes_generated_scene_preview(self):
+        index, previews = build_index(self.root)
+        write_outputs(self.root, index, previews)
+        preview_path = self.root / "previews" / "betaflight" / "bold-analog-cruise.png"
+        before = preview_path.read_bytes()
+        backgrounds = self.root / "assets" / "backgrounds"
+        backgrounds.mkdir(parents=True)
+        Image.new("RGB", (64, 64), (1, 2, 3)).save(backgrounds / "cruise.png")
+        index2, previews2 = build_index(self.root)
+        problems = check_outputs(self.root, index2, previews2)
+        self.assertTrue(any("bold-analog-cruise.png" in p and "stale" in p for p in problems))
+        write_outputs(self.root, index2, previews2)
+        self.assertNotEqual(before, preview_path.read_bytes())
+        self.assertEqual(check_outputs(self.root, index2, previews2), [])
 
     def test_check_detects_stale_index(self):
         index, previews = build_index(self.root)
@@ -186,7 +221,7 @@ class TempSiteTests(unittest.TestCase):
     def test_check_detects_missing_and_altered_preview(self):
         index, previews = build_index(self.root)
         write_outputs(self.root, index, previews)
-        preview_path = self.root / "previews" / "betaflight" / "bold-analog.png"
+        preview_path = self.root / "previews" / "betaflight" / "bold-analog-cover.png"
         with Image.open(preview_path) as image:
             changed = image.copy()
         changed.putpixel((0, 0), (1, 2, 3))
@@ -201,7 +236,7 @@ class TempSiteTests(unittest.TestCase):
         index, previews = build_index(self.root)
         write_outputs(self.root, index, previews)
         extra = self.root / "previews" / "betaflight" / "old-analog.png"
-        extra.write_bytes((self.root / "previews" / "betaflight" / "bold-analog.png").read_bytes())
+        extra.write_bytes((self.root / "previews" / "betaflight" / "bold-analog-cover.png").read_bytes())
         problems = check_outputs(self.root, index, previews)
         self.assertTrue(any("old-analog.png" in p and "not generated" in p for p in problems))
 

@@ -20,7 +20,7 @@ from pathlib import Path
 from PIL import Image
 
 from osdlib import FontFormatError, MCM_CELL, OsdFont, parse_mcm, parse_png_sheet
-from previews import render_analog_preview, render_hd_preview
+from previews import render_previews
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -234,14 +234,9 @@ def load_fonts(root: Path) -> list[dict]:
     return metas
 
 
-def _preview_path(file_path: str) -> str:
+def _preview_path(file_path: str, gallery: str, scene_id: str) -> str:
     path = Path(file_path)
-    return f"previews/{path.parent.name}/{path.stem}-analog.png"
-
-
-def _preview_path_hd(file_path: str) -> str:
-    path = Path(file_path)
-    return f"previews/{path.parent.name}/{path.stem}-hd.png"
+    return f"previews/{path.parent.name}/{path.stem}-{gallery}-{scene_id}.png"
 
 
 def build_index(root: Path) -> tuple[dict, dict[str, Image.Image]]:
@@ -249,12 +244,32 @@ def build_index(root: Path) -> tuple[dict, dict[str, Image.Image]]:
     metas = load_fonts(root)
     fonts: list[dict] = []
     previews: dict[str, Image.Image] = {}
+    background_dir = root / "assets" / "backgrounds"
+
+    def add_previews(rel: str, parsed: OsdFont, gallery: str) -> list[dict]:
+        entries = []
+        for scene, image in render_previews(parsed, gallery, background_dir):
+            preview_path = _preview_path(rel, gallery, scene["id"])
+            previews[preview_path] = image
+            entries.append(
+                {
+                    "id": scene["id"],
+                    "title": scene["title"],
+                    "kind": scene["kind"],
+                    "gallery": gallery,
+                    "path": preview_path,
+                    "width": image.width,
+                    "height": image.height,
+                }
+            )
+        return entries
 
     for meta in metas:
         collection = meta["collection"]
         files = []
         galleries: list[str] = []
         font_previews: list[dict] = []
+        analog_candidate: tuple[str, OsdFont] | None = None
         hd_candidates: list[tuple[int, int, str, OsdFont]] = []
         for entry in meta["files"]:
             rel = entry["path"]
@@ -267,18 +282,8 @@ def build_index(root: Path) -> tuple[dict, dict[str, Image.Image]]:
                 encoding = {"kind": "mcm", "cell": list(MCM_CELL), "pages": 1}
                 if "analog" not in galleries:
                     galleries.append("analog")
-                preview_path = _preview_path(rel)
-                if preview_path not in previews:
-                    image = render_analog_preview(parsed)
-                    previews[preview_path] = image
-                    font_previews.append(
-                        {
-                            "gallery": "analog",
-                            "path": preview_path,
-                            "width": image.width,
-                            "height": image.height,
-                        }
-                    )
+                if analog_candidate is None:
+                    analog_candidate = (rel, parsed)
             else:
                 try:
                     parsed = parse_png_sheet(raw)
@@ -304,21 +309,14 @@ def build_index(root: Path) -> tuple[dict, dict[str, Image.Image]]:
                 }
             )
 
+        if analog_candidate is not None:
+            rel, parsed = analog_candidate
+            font_previews.extend(add_previews(rel, parsed, "analog"))
+
         if hd_candidates:
-            # Use the largest cell size available for the gallery preview.
+            # Use the largest cell size available for the gallery previews.
             cell_w, cell_h, rel, parsed = max(hd_candidates, key=lambda item: item[0])
-            preview_path = _preview_path_hd(rel)
-            if preview_path not in previews:
-                image = render_hd_preview(parsed)
-                previews[preview_path] = image
-                font_previews.append(
-                    {
-                        "gallery": "hd",
-                        "path": preview_path,
-                        "width": image.width,
-                        "height": image.height,
-                    }
-                )
+            font_previews.extend(add_previews(rel, parsed, "hd"))
         fonts.append(
             {
                 "id": meta["id"],

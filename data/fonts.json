@@ -45,8 +45,38 @@
       ],
       "previews": [
         {
+          "id": "cover",
+          "title": "Cover",
+          "kind": "cover",
           "gallery": "analog",
-          "path": "previews/betaflight/betaflight-analog.png",
+          "path": "previews/betaflight/betaflight-analog-cover.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "cruise",
+          "title": "Cruise",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/betaflight-analog-cruise.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "long-range",
+          "title": "Long range",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/betaflight-analog-long-range.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "race",
+          "title": "Race",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/betaflight-analog-race.png",
           "width": 720,
           "height": 576
         }
@@ -96,8 +126,38 @@
       ],
       "previews": [
         {
+          "id": "cover",
+          "title": "Cover",
+          "kind": "cover",
           "gallery": "analog",
-          "path": "previews/betaflight/bold-analog.png",
+          "path": "previews/betaflight/bold-analog-cover.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "cruise",
+          "title": "Cruise",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/bold-analog-cruise.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "long-range",
+          "title": "Long range",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/bold-analog-long-range.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "race",
+          "title": "Race",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/bold-analog-race.png",
           "width": 720,
           "height": 576
         }
@@ -147,8 +207,38 @@
       ],
       "previews": [
         {
+          "id": "cover",
+          "title": "Cover",
+          "kind": "cover",
           "gallery": "analog",
-          "path": "previews/betaflight/clarity-analog.png",
+          "path": "previews/betaflight/clarity-analog-cover.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "cruise",
+          "title": "Cruise",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/clarity-analog-cruise.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "long-range",
+          "title": "Long range",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/clarity-analog-long-range.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "race",
+          "title": "Race",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/clarity-analog-race.png",
           "width": 720,
           "height": 576
         }
@@ -198,8 +288,38 @@
       ],
       "previews": [
         {
+          "id": "cover",
+          "title": "Cover",
+          "kind": "cover",
           "gallery": "analog",
-          "path": "previews/betaflight/default-analog.png",
+          "path": "previews/betaflight/default-analog-cover.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "cruise",
+          "title": "Cruise",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/default-analog-cruise.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "long-range",
+          "title": "Long range",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/default-analog-long-range.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "race",
+          "title": "Race",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/default-analog-race.png",
           "width": 720,
           "height": 576
         }
@@ -249,8 +369,38 @@
       ],
       "previews": [
         {
+          "id": "cover",
+          "title": "Cover",
+          "kind": "cover",
           "gallery": "analog",
-          "path": "previews/betaflight/digital-analog.png",
+          "path": "previews/betaflight/digital-analog-cover.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "cruise",
+          "title": "Cruise",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/digital-analog-cruise.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "long-range",
+          "title": "Long range",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/digital-analog-long-range.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "race",
+          "title": "Race",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/digital-analog-race.png",
           "width": 720,
           "height": 576
         }
@@ -300,8 +450,38 @@
       ],
       "previews": [
         {
+          "id": "cover",
+          "title": "Cover",
+          "kind": "cover",
           "gallery": "analog",
-          "path": "previews/betaflight/extra_large-analog.png",
+          "path": "previews/betaflight/extra_large-analog-cover.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "cruise",
+          "title": "Cruise",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/extra_large-analog-cruise.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "long-range",
+          "title": "Long range",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/extra_large-analog-long-range.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "race",
+          "title": "Race",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/extra_large-analog-race.png",
           "width": 720,
           "height": 576
         }
@@ -351,8 +531,38 @@
       ],
       "previews": [
         {
+          "id": "cover",
+          "title": "Cover",
+          "kind": "cover",
           "gallery": "analog",
-          "path": "previews/betaflight/impact-analog.png",
+          "path": "previews/betaflight/impact-analog-cover.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "cruise",
+          "title": "Cruise",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/impact-analog-cruise.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "long-range",
+          "title": "Long range",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/impact-analog-long-range.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "race",
+          "title": "Race",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/impact-analog-race.png",
           "width": 720,
           "height": 576
         }
@@ -402,8 +612,38 @@
       ],
       "previews": [
         {
+          "id": "cover",
+          "title": "Cover",
+          "kind": "cover",
           "gallery": "analog",
-          "path": "previews/betaflight/impact_mini-analog.png",
+          "path": "previews/betaflight/impact_mini-analog-cover.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "cruise",
+          "title": "Cruise",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/impact_mini-analog-cruise.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "long-range",
+          "title": "Long range",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/impact_mini-analog-long-range.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "race",
+          "title": "Race",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/impact_mini-analog-race.png",
           "width": 720,
           "height": 576
         }
@@ -453,8 +693,38 @@
       ],
       "previews": [
         {
+          "id": "cover",
+          "title": "Cover",
+          "kind": "cover",
           "gallery": "analog",
-          "path": "previews/betaflight/large-analog.png",
+          "path": "previews/betaflight/large-analog-cover.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "cruise",
+          "title": "Cruise",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/large-analog-cruise.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "long-range",
+          "title": "Long range",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/large-analog-long-range.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "race",
+          "title": "Race",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/large-analog-race.png",
           "width": 720,
           "height": 576
         }
@@ -518,8 +788,38 @@
       ],
       "previews": [
         {
+          "id": "cover",
+          "title": "Cover",
+          "kind": "cover",
           "gallery": "hd",
-          "path": "previews/betaflight/unify-europa-36x54-hd.png",
+          "path": "previews/betaflight/unify-europa-36x54-hd-cover.png",
+          "width": 1908,
+          "height": 1080
+        },
+        {
+          "id": "cruise",
+          "title": "Cruise",
+          "kind": "scene",
+          "gallery": "hd",
+          "path": "previews/betaflight/unify-europa-36x54-hd-cruise.png",
+          "width": 1908,
+          "height": 1080
+        },
+        {
+          "id": "long-range",
+          "title": "Long range",
+          "kind": "scene",
+          "gallery": "hd",
+          "path": "previews/betaflight/unify-europa-36x54-hd-long-range.png",
+          "width": 1908,
+          "height": 1080
+        },
+        {
+          "id": "race",
+          "title": "Race",
+          "kind": "scene",
+          "gallery": "hd",
+          "path": "previews/betaflight/unify-europa-36x54-hd-race.png",
           "width": 1908,
           "height": 1080
         }
@@ -569,8 +869,38 @@
       ],
       "previews": [
         {
+          "id": "cover",
+          "title": "Cover",
+          "kind": "cover",
           "gallery": "analog",
-          "path": "previews/betaflight/vision-analog.png",
+          "path": "previews/betaflight/vision-analog-cover.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "cruise",
+          "title": "Cruise",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/vision-analog-cruise.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "long-range",
+          "title": "Long range",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/vision-analog-long-range.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "race",
+          "title": "Race",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/betaflight/vision-analog-race.png",
           "width": 720,
           "height": 576
         }
@@ -627,8 +957,38 @@
       ],
       "previews": [
         {
+          "id": "cover",
+          "title": "Cover",
+          "kind": "cover",
           "gallery": "analog",
-          "path": "previews/cc0/boxy-bold-analog.png",
+          "path": "previews/cc0/boxy-bold-analog-cover.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "cruise",
+          "title": "Cruise",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/cc0/boxy-bold-analog-cruise.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "long-range",
+          "title": "Long range",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/cc0/boxy-bold-analog-long-range.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "race",
+          "title": "Race",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/cc0/boxy-bold-analog-race.png",
           "width": 720,
           "height": 576
         }
@@ -685,8 +1045,38 @@
       ],
       "previews": [
         {
+          "id": "cover",
+          "title": "Cover",
+          "kind": "cover",
           "gallery": "analog",
-          "path": "previews/cc0/hoshi-analog.png",
+          "path": "previews/cc0/hoshi-analog-cover.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "cruise",
+          "title": "Cruise",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/cc0/hoshi-analog-cruise.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "long-range",
+          "title": "Long range",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/cc0/hoshi-analog-long-range.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "race",
+          "title": "Race",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/cc0/hoshi-analog-race.png",
           "width": 720,
           "height": 576
         }
@@ -743,8 +1133,38 @@
       ],
       "previews": [
         {
+          "id": "cover",
+          "title": "Cover",
+          "kind": "cover",
           "gallery": "analog",
-          "path": "previews/cc0/kagesans-analog.png",
+          "path": "previews/cc0/kagesans-analog-cover.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "cruise",
+          "title": "Cruise",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/cc0/kagesans-analog-cruise.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "long-range",
+          "title": "Long range",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/cc0/kagesans-analog-long-range.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "race",
+          "title": "Race",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/cc0/kagesans-analog-race.png",
           "width": 720,
           "height": 576
         }
@@ -801,8 +1221,38 @@
       ],
       "previews": [
         {
+          "id": "cover",
+          "title": "Cover",
+          "kind": "cover",
           "gallery": "analog",
-          "path": "previews/cc0/m5x7-analog.png",
+          "path": "previews/cc0/m5x7-analog-cover.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "cruise",
+          "title": "Cruise",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/cc0/m5x7-analog-cruise.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "long-range",
+          "title": "Long range",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/cc0/m5x7-analog-long-range.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "race",
+          "title": "Race",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/cc0/m5x7-analog-race.png",
           "width": 720,
           "height": 576
         }
@@ -859,8 +1309,38 @@
       ],
       "previews": [
         {
+          "id": "cover",
+          "title": "Cover",
+          "kind": "cover",
           "gallery": "analog",
-          "path": "previews/cc0/pixel-operator-mono-analog.png",
+          "path": "previews/cc0/pixel-operator-mono-analog-cover.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "cruise",
+          "title": "Cruise",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/cc0/pixel-operator-mono-analog-cruise.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "long-range",
+          "title": "Long range",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/cc0/pixel-operator-mono-analog-long-range.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "race",
+          "title": "Race",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/cc0/pixel-operator-mono-analog-race.png",
           "width": 720,
           "height": 576
         }
@@ -917,8 +1397,38 @@
       ],
       "previews": [
         {
+          "id": "cover",
+          "title": "Cover",
+          "kind": "cover",
           "gallery": "analog",
-          "path": "previews/cc0/public-pixel-analog.png",
+          "path": "previews/cc0/public-pixel-analog-cover.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "cruise",
+          "title": "Cruise",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/cc0/public-pixel-analog-cruise.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "long-range",
+          "title": "Long range",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/cc0/public-pixel-analog-long-range.png",
+          "width": 720,
+          "height": 576
+        },
+        {
+          "id": "race",
+          "title": "Race",
+          "kind": "scene",
+          "gallery": "analog",
+          "path": "previews/cc0/public-pixel-analog-race.png",
           "width": 720,
           "height": 576
         }
@@ -968,8 +1478,38 @@
       ],
       "previews": [
         {
+          "id": "cover",
+          "title": "Cover",
+          "kind": "cover",
           "gallery": "hd",
-          "path": "previews/vanta/vanta-36x54-hd.png",
+          "path": "previews/vanta/vanta-36x54-hd-cover.png",
+          "width": 1908,
+          "height": 1080
+        },
+        {
+          "id": "cruise",
+          "title": "Cruise",
+          "kind": "scene",
+          "gallery": "hd",
+          "path": "previews/vanta/vanta-36x54-hd-cruise.png",
+          "width": 1908,
+          "height": 1080
+        },
+        {
+          "id": "long-range",
+          "title": "Long range",
+          "kind": "scene",
+          "gallery": "hd",
+          "path": "previews/vanta/vanta-36x54-hd-long-range.png",
+          "width": 1908,
+          "height": 1080
+        },
+        {
+          "id": "race",
+          "title": "Race",
+          "kind": "scene",
+          "gallery": "hd",
+          "path": "previews/vanta/vanta-36x54-hd-race.png",
           "width": 1908,
           "height": 1080
         }
@@ -1019,8 +1559,38 @@
       ],
       "previews": [
         {
+          "id": "cover",
+          "title": "Cover",
+          "kind": "cover",
           "gallery": "hd",
-          "path": "previews/vanta/vanta-cyan-36x54-hd.png",
+          "path": "previews/vanta/vanta-cyan-36x54-hd-cover.png",
+          "width": 1908,
+          "height": 1080
+        },
+        {
+          "id": "cruise",
+          "title": "Cruise",
+          "kind": "scene",
+          "gallery": "hd",
+          "path": "previews/vanta/vanta-cyan-36x54-hd-cruise.png",
+          "width": 1908,
+          "height": 1080
+        },
+        {
+          "id": "long-range",
+          "title": "Long range",
+          "kind": "scene",
+          "gallery": "hd",
+          "path": "previews/vanta/vanta-cyan-36x54-hd-long-range.png",
+          "width": 1908,
+          "height": 1080
+        },
+        {
+          "id": "race",
+          "title": "Race",
+          "kind": "scene",
+          "gallery": "hd",
+          "path": "previews/vanta/vanta-cyan-36x54-hd-race.png",
           "width": 1908,
           "height": 1080
         }

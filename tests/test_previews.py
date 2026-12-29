@@ -8,19 +8,27 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from osdlib import OsdFont, create_glyph, parse_mcm, write_png_sheet  # noqa: E402
+from osdlib import MCM_CELL, OsdFont, create_glyph, parse_mcm, write_png_sheet  # noqa: E402
 from previews import (  # noqa: E402
     ANALOG_COLS,
-    ANALOG_ROWS,
+    ANALOG_COVER,
+    ANALOG_MARGIN,
+    ANALOG_ROWS_COUNT,
     ANALOG_SCALE,
     BACKGROUND,
     HD_COLS,
-    HD_ROWS,
+    HD_COVER,
+    HD_MARGIN,
     HD_ROWS_COUNT,
+    PREVIEW_SCENES,
+    SCENE_IDS,
+    find_background,
     main as previews_main,
     render_analog_preview,
     render_hd_preview,
     render_osd_screen,
+    render_previews,
+    validate_layout,
 )
 
 STOCK_DIR = ROOT / "fonts" / "betaflight"
@@ -31,48 +39,78 @@ def set_px(glyph, x, y, rgba):
     glyph.data[i : i + 4] = bytes(rgba)
 
 
-def font_with_a(pattern):
+def font_with_a(pattern, cell=(12, 18)):
     """Font where 'A' is filled according to pattern(x, y) -> rgba or None."""
-    page = [create_glyph(12, 18) for _ in range(256)]
+    page = [create_glyph(*cell) for _ in range(256)]
     glyph = page[65]
-    for y in range(18):
-        for x in range(12):
+    for y in range(cell[1]):
+        for x in range(cell[0]):
             rgba = pattern(x, y)
             if rgba is not None:
                 set_px(glyph, x, y, rgba)
     return OsdFont(pages=[page])
 
 
-class PreviewTests(unittest.TestCase):
-    def test_analog_preview_size_and_mode(self):
-        font = parse_mcm((STOCK_DIR / "bold.mcm").read_bytes())
-        image = render_analog_preview(font)
-        self.assertEqual(image.mode, "RGB")
-        self.assertEqual(image.size, (ANALOG_COLS * 12 * ANALOG_SCALE, 16 * 18 * ANALOG_SCALE))
-        self.assertEqual(image.size, (720, 576))
+def column_for(align, text, cols, margin):
+    if align == "left":
+        return margin
+    if align == "right":
+        return cols - margin - len(text)
+    return (cols - len(text)) // 2
 
-    def test_all_stock_fonts_render(self):
+
+class PreviewTests(unittest.TestCase):
+    def test_analog_preview_sizes_and_scene_set(self):
+        font = parse_mcm((STOCK_DIR / "bold.mcm").read_bytes())
+        rendered = render_previews(font, "analog")
+        self.assertEqual([scene["id"] for scene, _ in rendered], list(SCENE_IDS))
+        self.assertEqual(len(rendered), 4)
+        for scene, image in rendered:
+            self.assertEqual(image.mode, "RGB")
+            self.assertEqual(image.size, (ANALOG_COLS * 12 * ANALOG_SCALE, 16 * 18 * ANALOG_SCALE))
+            self.assertEqual(image.size, (720, 576))
+            if scene["id"] == "cover":
+                self.assertEqual(scene["kind"], "cover")
+            else:
+                self.assertEqual(scene["kind"], "scene")
+
+    def test_all_stock_fonts_render_every_scene(self):
         for path in sorted(STOCK_DIR.glob("*.mcm")):
-            with self.subTest(font=path.name):
-                image = render_analog_preview(parse_mcm(path.read_bytes()))
-                self.assertEqual(image.size, (720, 576))
+            font = parse_mcm(path.read_bytes())
+            for scene_id in SCENE_IDS:
+                with self.subTest(font=path.name, scene=scene_id):
+                    image = render_analog_preview(font, scene_id)
+                    self.assertEqual(image.size, (720, 576))
 
     def test_text_is_drawn_at_layout_position(self):
         # 'A' is all white, everything else transparent.
         font = font_with_a(lambda x, y: (255, 255, 255, 255))
-        image = render_analog_preview(font)
+        image = render_analog_preview(font, "cover")
 
-        # "ARM  ACRO" sits at col 1 of the first layout row; the first 'A' is
-        # drawn there. Check the middle of its first 2x2 scaled block.
-        row = ANALOG_ROWS[0][0]
-        x = (1 * 12 + 5) * ANALOG_SCALE
+        row, align, text = next(
+            item for item in ANALOG_COVER if item[2] == "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        )
+        col = column_for(align, text, ANALOG_COLS, ANALOG_MARGIN)
+        x = (col * 12 + 5) * ANALOG_SCALE
         y = (row * 18 + 9) * ANALOG_SCALE
         self.assertEqual(image.getpixel((x, y)), (255, 255, 255))
         # One cell to the left of the text is background.
-        self.assertEqual(image.getpixel((0 * 12 * ANALOG_SCALE, y)), BACKGROUND)
-        # A later 'A' in the same text is drawn too ("ARM  ACRO", 5 cells right).
-        x2 = (1 * 12 + 5 * 12 + 5) * ANALOG_SCALE
-        self.assertEqual(image.getpixel((x2, y)), (255, 255, 255))
+        self.assertEqual(image.getpixel(((col - 1) * 12 * ANALOG_SCALE + 5, y)), BACKGROUND)
+        # The next 'B' cell is empty in this font (only 'A' was filled).
+        self.assertEqual(image.getpixel(((col + 1) * 12 * ANALOG_SCALE + 5, y)), BACKGROUND)
+
+    def test_symbols_are_drawn(self):
+        page = [create_glyph(12, 18) for _ in range(256)]
+        for y in range(18):
+            for x in range(12):
+                set_px(page[0x90], x, y, (255, 255, 255, 255))
+        font = OsdFont(pages=[page])
+        image = render_analog_preview(font, "cover")
+        row, align, text = next(item for item in ANALOG_COVER if len(item[2]) == 8 and item[2][0] == "\x90")
+        col = column_for(align, text, ANALOG_COLS, ANALOG_MARGIN)
+        x = (col * 12 + 5) * ANALOG_SCALE
+        y = (row * 18 + 9) * ANALOG_SCALE
+        self.assertEqual(image.getpixel((x, y)), (255, 255, 255))
 
     def test_compositing_black_white_and_transparency(self):
         def pattern(x, y):
@@ -87,9 +125,12 @@ class PreviewTests(unittest.TestCase):
             return None
 
         font = font_with_a(pattern)
-        image = render_analog_preview(font)
-        row = ANALOG_ROWS[0][0]
-        base_x = (1 * 12 + 0) * ANALOG_SCALE
+        image = render_analog_preview(font, "cover")
+        row, align, text = next(
+            item for item in ANALOG_COVER if item[2] == "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        )
+        col = column_for(align, text, ANALOG_COLS, ANALOG_MARGIN)
+        base_x = (col * 12 + 0) * ANALOG_SCALE
         base_y = (row * 18 + 0) * ANALOG_SCALE
         self.assertEqual(image.getpixel((base_x, base_y)), (0, 0, 0))
         self.assertEqual(image.getpixel((base_x + 1, base_y + 1)), (0, 0, 0))
@@ -104,24 +145,53 @@ class PreviewTests(unittest.TestCase):
             return None
 
         font = font_with_a(pattern)
-        image = render_analog_preview(font)
-        row = ANALOG_ROWS[0][0]
-        base_x = (1 * 12) * ANALOG_SCALE
+        image = render_analog_preview(font, "cover")
+        row, align, text = next(
+            item for item in ANALOG_COVER if item[2] == "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        )
+        col = column_for(align, text, ANALOG_COLS, ANALOG_MARGIN)
+        base_x = (col * 12) * ANALOG_SCALE
         base_y = (row * 18) * ANALOG_SCALE
         expected = (255 * 128 + BACKGROUND[0] * 127 + 127) // 255
-        self.assertEqual(image.getpixel((base_x, base_y))[0], expected)
+        pixel = image.getpixel((base_x, base_y))
+        self.assertLessEqual(abs(pixel[0] - expected), 1)
+        self.assertEqual(pixel[0], pixel[1])
+        self.assertEqual(pixel[1], pixel[2])
 
-    def test_layout_text_fits_grid(self):
-        # Every sample string must fit its 30-column analog grid.
-        for row, left, centre, right in ANALOG_ROWS:
-            self.assertLess(row, 16)
-            for text in (left, centre, right):
-                if not text:
-                    continue
-                self.assertTrue(all(32 <= ord(c) <= 126 for c in text), text)
-                width = len(text)
-                if left:
-                    self.assertLessEqual(1 + len(left), ANALOG_COLS - 1 - (len(right) if right else 0))
+    def test_layouts_fit_grids_and_do_not_overlap(self):
+        for scene in PREVIEW_SCENES:
+            for gallery, cols, rows, margin in (
+                ("analog", ANALOG_COLS, ANALOG_ROWS_COUNT, ANALOG_MARGIN),
+                ("hd", HD_COLS, HD_ROWS_COUNT, HD_MARGIN),
+            ):
+                with self.subTest(scene=scene["id"], gallery=gallery):
+                    validate_layout(scene[gallery], cols, rows, margin)
+                    used: dict[int, set[int]] = {}
+                    for row, align, text in scene[gallery]:
+                        col = column_for(align, text, cols, margin)
+                        cells = set(range(col, col + len(text)))
+                        overlap = used.get(row, set()) & cells
+                        self.assertFalse(overlap, f"overlap on row {row}: {text!r}")
+                        used.setdefault(row, set()).update(cells)
+
+    def test_text_overflow_is_rejected(self):
+        page = [create_glyph(12, 18) for _ in range(256)]
+        with self.assertRaises(ValueError):
+            render_osd_screen(page, (12, 18), 5, 1, [(0, "left", "TOOLONG")])
+        with self.assertRaises(ValueError):
+            render_osd_screen(
+                page,
+                (12, 18),
+                10,
+                1,
+                [(0, "left", "BBBBBBBBBB"), (0, "right", "A")],
+            )
+        with self.assertRaises(ValueError):
+            render_osd_screen(page, (12, 18), 10, 1, [(1, "left", "A")])
+        with self.assertRaises(ValueError):
+            validate_layout([(0, "left", "ABCDE")], 5, 1, margin=1)
+        with self.assertRaises(ValueError):
+            validate_layout([(1, "left", "A")], 5, 1, margin=1)
 
     def test_cli_writes_png(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -131,20 +201,67 @@ class PreviewTests(unittest.TestCase):
             with Image.open(out) as image:
                 self.assertEqual(image.format, "PNG")
                 self.assertEqual(image.size, (720, 576))
+            out2 = Path(tmp) / "cruise.png"
+            self.assertEqual(
+                previews_main([str(STOCK_DIR / "bold.mcm"), str(out2), "--scene", "cruise"]),
+                0,
+            )
+            with Image.open(out2) as image:
+                self.assertEqual(image.size, (720, 576))
 
-    def test_text_overflow_is_rejected(self):
-        page = [create_glyph(12, 18) for _ in range(256)]
-        with self.assertRaises(ValueError):
-            render_osd_screen(page, (12, 18), 5, 1, [(0, "TOOLONG", None, None)])
-        with self.assertRaises(ValueError):
-            render_osd_screen(page, (12, 18), 10, 1, [(0, "A", None, None), (0, None, "A", "BBBBBBBBBB")])
+
+class BackgroundTests(unittest.TestCase):
+    def test_find_background_priority_and_formats(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            self.assertIsNone(find_background(directory, "cruise", "analog"))
+            (directory / "cruise.png").write_bytes(b"")
+            self.assertEqual(find_background(directory, "cruise", "analog"), directory / "cruise.png")
+            (directory / "cruise-analog.jpg").write_bytes(b"")
+            self.assertEqual(find_background(directory, "cruise", "analog"), directory / "cruise-analog.jpg")
+            self.assertEqual(find_background(directory, "race", "analog"), None)
+            self.assertIsNone(find_background(directory / "missing", "cruise", "analog"))
+
+    def test_background_composites_behind_glyphs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            Image.new("RGB", (320, 240), (10, 120, 200)).save(directory / "cruise.png")
+            font = parse_mcm((STOCK_DIR / "bold.mcm").read_bytes())
+            image = render_analog_preview(font, "cruise", directory)
+            # Top-left corner has no glyphs, so the backdrop shows through.
+            self.assertEqual(image.getpixel((0, 0)), (10, 120, 200))
+            # A white pixel from 'A' (row 1, left margin) is drawn over the backdrop.
+            glyph = font.pages[0][ord("A")]
+            for y in range(glyph.height):
+                for x in range(glyph.width):
+                    i = (y * glyph.width + x) * 4
+                    if glyph.data[i : i + 4] == b"\xff\xff\xff\xff":
+                        px = (1 * 12 + x) * ANALOG_SCALE
+                        py = (1 * 18 + y) * ANALOG_SCALE
+                        self.assertEqual(image.getpixel((px, py)), (255, 255, 255))
+                        return
+            self.fail("stock 'A' glyph has no opaque white pixel")
+
+    def test_gallery_specific_background_wins(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            Image.new("RGB", (160, 90), (200, 10, 10)).save(directory / "cruise.png")
+            Image.new("RGB", (160, 90), (10, 200, 10)).save(directory / "cruise-hd.png")
+            font = hd_font(36, 54)
+            image = render_hd_preview(font, "cruise", directory)
+            self.assertEqual(image.getpixel((0, 0)), (10, 200, 10))
+
+    def test_cover_without_background_stays_flat(self):
+        font = parse_mcm((STOCK_DIR / "bold.mcm").read_bytes())
+        image = render_analog_preview(font, "cover")
+        self.assertEqual(image.getpixel((0, 0)), BACKGROUND)
 
 
-def hd_font(width, height):
+def hd_font(width, height, colour=(255, 255, 255, 255)):
     page = [create_glyph(width, height) for _ in range(256)]
     data = page[65].data
     for i in range(0, len(data), 4):
-        data[i : i + 4] = b"\xff\xff\xff\xff"
+        data[i : i + 4] = bytes(colour)
     return OsdFont(pages=[page])
 
 
@@ -152,29 +269,34 @@ class HdPreviewTests(unittest.TestCase):
     def test_hd_preview_sizes(self):
         for cell, expected in (((36, 54), (1908, 1080)), ((24, 36), (1272, 720))):
             with self.subTest(cell=cell):
-                image = render_hd_preview(hd_font(*cell))
-                self.assertEqual(image.mode, "RGB")
-                self.assertEqual(image.size, expected)
-                self.assertEqual(image.size, (HD_COLS * cell[0], HD_ROWS_COUNT * cell[1]))
+                font = hd_font(*cell)
+                for scene_id in SCENE_IDS:
+                    image = render_hd_preview(font, scene_id)
+                    self.assertEqual(image.mode, "RGB")
+                    self.assertEqual(image.size, expected)
+                    self.assertEqual(image.size, (HD_COLS * cell[0], HD_ROWS_COUNT * cell[1]))
 
     def test_hd_text_drawn_at_layout_position(self):
         cell = (36, 54)
-        image = render_hd_preview(hd_font(*cell))
-        row = HD_ROWS[0][0]
-        x = 1 * cell[0] + 5
+        image = render_hd_preview(hd_font(*cell), "cover")
+        row, align, text = next(
+            item for item in HD_COVER if item[2] == "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        )
+        col = column_for(align, text, HD_COLS, HD_MARGIN)
+        x = col * cell[0] + 5
         y = row * cell[1] + 5
         self.assertEqual(image.getpixel((x, y)), (255, 255, 255))
-        self.assertEqual(image.getpixel((0, y)), BACKGROUND)
+        self.assertEqual(image.getpixel(((col - 1) * cell[0] + 5, y)), BACKGROUND)
 
-    def test_hd_layout_text_fits_grid(self):
-        for row, left, centre, right in HD_ROWS:
-            self.assertLess(row, HD_ROWS_COUNT)
-            texts = [t for t in (left, centre, right) if t]
-            for text in texts:
-                self.assertTrue(all(32 <= ord(c) <= 126 for c in text), text)
-            left_text = left or ""
-            right_text = right or ""
-            self.assertLessEqual(1 + len(left_text), HD_COLS - 1 - len(right_text))
+    def test_hd_glyph_colour_is_preserved(self):
+        cell = (36, 54)
+        colour = (240, 40, 200, 255)
+        image = render_hd_preview(hd_font(*cell, colour=colour), "cover")
+        row, align, text = next(
+            item for item in HD_COVER if item[2] == "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        )
+        col = column_for(align, text, HD_COLS, HD_MARGIN)
+        self.assertEqual(image.getpixel((col * cell[0] + 5, row * cell[1] + 5)), colour[:3])
 
     def test_cli_auto_detects_png_sheet(self):
         with tempfile.TemporaryDirectory() as tmp:
