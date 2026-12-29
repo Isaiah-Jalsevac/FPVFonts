@@ -8,14 +8,18 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from osdlib import OsdFont, create_glyph, parse_mcm  # noqa: E402
+from osdlib import OsdFont, create_glyph, parse_mcm, write_png_sheet  # noqa: E402
 from previews import (  # noqa: E402
     ANALOG_COLS,
     ANALOG_ROWS,
     ANALOG_SCALE,
     BACKGROUND,
+    HD_COLS,
+    HD_ROWS,
+    HD_ROWS_COUNT,
     main as previews_main,
     render_analog_preview,
+    render_hd_preview,
     render_osd_screen,
 )
 
@@ -134,6 +138,52 @@ class PreviewTests(unittest.TestCase):
             render_osd_screen(page, (12, 18), 5, 1, [(0, "TOOLONG", None, None)])
         with self.assertRaises(ValueError):
             render_osd_screen(page, (12, 18), 10, 1, [(0, "A", None, None), (0, None, "A", "BBBBBBBBBB")])
+
+
+def hd_font(width, height):
+    page = [create_glyph(width, height) for _ in range(256)]
+    data = page[65].data
+    for i in range(0, len(data), 4):
+        data[i : i + 4] = b"\xff\xff\xff\xff"
+    return OsdFont(pages=[page])
+
+
+class HdPreviewTests(unittest.TestCase):
+    def test_hd_preview_sizes(self):
+        for cell, expected in (((36, 54), (1908, 1080)), ((24, 36), (1272, 720))):
+            with self.subTest(cell=cell):
+                image = render_hd_preview(hd_font(*cell))
+                self.assertEqual(image.mode, "RGB")
+                self.assertEqual(image.size, expected)
+                self.assertEqual(image.size, (HD_COLS * cell[0], HD_ROWS_COUNT * cell[1]))
+
+    def test_hd_text_drawn_at_layout_position(self):
+        cell = (36, 54)
+        image = render_hd_preview(hd_font(*cell))
+        row = HD_ROWS[0][0]
+        x = 1 * cell[0] + 5
+        y = row * cell[1] + 5
+        self.assertEqual(image.getpixel((x, y)), (255, 255, 255))
+        self.assertEqual(image.getpixel((0, y)), BACKGROUND)
+
+    def test_hd_layout_text_fits_grid(self):
+        for row, left, centre, right in HD_ROWS:
+            self.assertLess(row, HD_ROWS_COUNT)
+            texts = [t for t in (left, centre, right) if t]
+            for text in texts:
+                self.assertTrue(all(32 <= ord(c) <= 126 for c in text), text)
+            left_text = left or ""
+            right_text = right or ""
+            self.assertLessEqual(1 + len(left_text), HD_COLS - 1 - len(right_text))
+
+    def test_cli_auto_detects_png_sheet(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "sheet.png"
+            source.write_bytes(write_png_sheet(hd_font(36, 54), (36, 54)))
+            out = Path(tmp) / "preview.png"
+            self.assertEqual(previews_main([str(source), str(out)]), 0)
+            with Image.open(out) as image:
+                self.assertEqual(image.size, (1908, 1080))
 
 
 if __name__ == "__main__":

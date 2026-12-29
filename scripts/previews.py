@@ -1,8 +1,8 @@
 """Simulated OSD screen previews rendered from the internal font model.
 
 Analog previews use a 30x16 Betaflight SD grid, scaled 2x with nearest
-neighbour to 720x576. HD previews (added with PNG sheet support) use a 53x20
-grid at native cell size.
+neighbour to 720x576. HD previews use a 53x20 grid at native cell size
+(36x54 cells -> 1908x1080, 24x36 cells -> 1272x720).
 """
 
 from __future__ import annotations
@@ -12,7 +12,15 @@ from pathlib import Path
 
 from PIL import Image
 
-from osdlib import MCM_CELL, Glyph, OsdFont, parse_mcm, resample_glyph
+from osdlib import (
+    MCM_CELL,
+    PNG_CELL_SIZES,
+    Glyph,
+    OsdFont,
+    parse_mcm,
+    parse_png_sheet,
+    resample_glyph,
+)
 
 BACKGROUND = (32, 32, 32)
 
@@ -30,6 +38,19 @@ ANALOG_ROWS = [
 ANALOG_COLS = 30
 ANALOG_ROWS_COUNT = 16
 ANALOG_SCALE = 2
+
+HD_ROWS = [
+    (2, "ARM  ACRO", None, "LQ 100"),
+    (3, "BAT 15.8V", None, "MAH 1240"),
+    (6, "RSSI 98", None, "ALT 42M"),
+    (7, "SPD 68KPH", None, "HOME 120M"),
+    (10, "GPS 12 SAT", None, "DIS 310M"),
+    (11, "FLY 04:32", None, "THR 62%"),
+    (14, "MODE ANGLE", None, "TEMP 31C"),
+    (15, "POWER 420W", None, "AMP 26A"),
+]
+HD_COLS = 53
+HD_ROWS_COUNT = 20
 
 
 def _text_columns(text: str, align: str, cols: int) -> int:
@@ -123,15 +144,27 @@ def render_analog_preview(font: OsdFont) -> Image.Image:
     )
 
 
+def render_hd_preview(font: OsdFont) -> Image.Image:
+    if not font.pages:
+        raise ValueError("Font has no pages.")
+    page = font.pages[0]
+    cell = (page[0].width, page[0].height)
+    if cell not in PNG_CELL_SIZES:
+        raise ValueError(f"Unsupported HD preview cell size {cell[0]}x{cell[1]}.")
+    return render_osd_screen(page, cell, HD_COLS, HD_ROWS_COUNT, HD_ROWS, scale=1)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Render a simulated OSD preview from a font file.")
-    parser.add_argument("input", help="path to a font file")
+    parser.add_argument("input", help="path to a .mcm or PNG sheet font file")
     parser.add_argument("output", help="path of the PNG preview to write")
     args = parser.parse_args(argv)
 
     data = Path(args.input).read_bytes()
-    font = parse_mcm(data)
-    image = render_analog_preview(font)
+    if data.startswith(b"MAX7456"):
+        image = render_analog_preview(parse_mcm(data))
+    else:
+        image = render_hd_preview(parse_png_sheet(data))
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
     image.save(out, format="PNG", optimize=True)

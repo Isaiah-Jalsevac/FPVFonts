@@ -4,13 +4,17 @@ Internal model:
   Glyph: width, height and a row-major RGBA bytearray (straight alpha).
   OsdFont: pages, each a list of 256 Glyph objects (glyph code = list index).
 
-MAX7456 .mcm (analog, 12x18) lives here. PNG sheet support is added separately.
+Formats: MAX7456 .mcm (analog, 12x18) and msp-osd/Walksnail PNG sheets
+(24x36 or 36x54 cells, 256 glyphs per page, extra pages as columns).
 """
 
 from __future__ import annotations
 
+import io
 import math
 from dataclasses import dataclass, field
+
+from PIL import Image
 
 GLYPH_COUNT = 256
 
@@ -29,6 +33,11 @@ PIX_TRANSPARENT = 1
 PIX_WHITE = 2
 
 _MCM_CODE_PAIRS = {PIX_BLACK: "00", PIX_TRANSPARENT: "01", PIX_WHITE: "10"}
+
+# PNG font sheets (msp-osd / Walksnail): 256 glyphs stacked vertically per page.
+PNG_CELL_SIZES = ((24, 36), (36, 54))
+PNG_MAX_PAGES = 8
+PNG_MAX_BYTES = 16 * 1024 * 1024
 
 
 class FontFormatError(ValueError):
@@ -193,3 +202,90 @@ def write_mcm(font: OsdFont) -> bytes:
         out.extend([MCM_PAD_LINE] * (MCM_LINES_PER_GLYPH - MCM_GLYPH_LINES))
 
     return "\n".join(out).encode("ascii")
+
+
+def png_sheet_layout(width: int, height: int) -> tuple[int, int, int]:
+    """Validate PNG sheet dimensions and return (cell_width, cell_height, pages)."""
+    if height == GLYPH_COUNT * 36:
+        cell_w, cell_h = 24, 36
+    elif height == GLYPH_COUNT * 54:
+        cell_w, cell_h = 36, 54
+    else:
+        raise FontFormatError(
+            f"PNG sheet height {height} is not valid; expected "
+            f"{GLYPH_COUNT * 36} (24x36 cells) or {GLYPH_COUNT * 54} (36x54 cells)."
+        )
+    if width < cell_w or width % cell_w:
+        raise FontFormatError(
+            f"PNG sheet width {width} must be a multiple of {cell_w} for {cell_w}x{cell_h} cells."
+        )
+    pages = width // cell_w
+    if pages > PNG_MAX_PAGES:
+        raise FontFormatError(
+            f"PNG sheet has {pages} pages; at most {PNG_MAX_PAGES} are supported."
+        )
+    return cell_w, cell_h, pages
+
+
+def parse_png_sheet(data: bytes) -> OsdFont:
+    """Parse an msp-osd/Walksnail PNG sheet into the internal model."""
+    if len(data) > PNG_MAX_BYTES:
+        raise FontFormatError("File is too large to be a PNG font sheet.")
+    try:
+        with Image.open(io.BytesIO(data)) as image:
+            if image.format != "PNG":
+                raise FontFormatError("File is not a valid PNG image.")
+            width, height = image.size
+            cell_w, cell_h, pages = png_sheet_layout(width, height)
+            rgba = image.convert("RGBA").tobytes()
+    except FontFormatError:
+        raise
+    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError):
+        raise FontFormatError("File is not a valid PNG image.") from None
+
+    row_bytes = cell_w * 4
+    result_pages: list[list[Glyph]] = []
+    for page_index in range(pages):
+        x0 = page_index * cell_w
+        glyphs: list[Glyph] = []
+        for code in range(GLYPH_COUNT):
+            glyph_data = bytearray(cell_w * cell_h * 4)
+            for y in range(cell_h):
+                src = ((code * cell_h + y) * width + x0) * 4
+                dst = y * row_bytes
+                glyph_data[dst : dst + row_bytes] = rgba[src : src + row_bytes]
+            glyphs.append(Glyph(cell_w, cell_h, glyph_data))
+        result_pages.append(glyphs)
+    return OsdFont(pages=result_pages)
+
+
+def write_png_sheet(font: OsdFont, cell: tuple[int, int] = (36, 54)) -> bytes:
+    """Write a font as an 8-bit RGBA PNG sheet (pages side by side, glyphs top to bottom)."""
+    if cell not in PNG_CELL_SIZES:
+        raise ValueError("PNG sheet cell size must be 24x36 or 36x54.")
+    if not font.pages:
+        raise ValueError("Font has no pages.")
+    if len(font.pages) > PNG_MAX_PAGES:
+        raise ValueError(f"A PNG font sheet supports at most {PNG_MAX_PAGES} pages.")
+    cell_w, cell_h = cell
+    width = len(font.pages) * cell_w
+    height = GLYPH_COUNT * cell_h
+    row_bytes = cell_w * 4
+    canvas = bytearray(width * height * 4)
+
+    for page_index, page in enumerate(font.pages):
+        if len(page) != GLYPH_COUNT:
+            raise ValueError(f"A PNG font sheet needs {GLYPH_COUNT} glyphs per page.")
+        x0 = page_index * cell_w
+        for code, glyph in enumerate(page):
+            src = glyph if (glyph.width, glyph.height) == (cell_w, cell_h) else resample_glyph(glyph, cell_w, cell_h)
+            data = src.data
+            for y in range(cell_h):
+                di = ((code * cell_h + y) * width + x0) * 4
+                si = y * row_bytes
+                canvas[di : di + row_bytes] = data[si : si + row_bytes]
+
+    image = Image.frombytes("RGBA", (width, height), bytes(canvas))
+    out = io.BytesIO()
+    image.save(out, format="PNG", optimize=True)
+    return out.getvalue()
