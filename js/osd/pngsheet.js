@@ -131,7 +131,7 @@ export async function writePngSheet(font, cellWidth = 36, cellHeight = 54) {
   return encodePngRgba(encodePngSheet(font, cellWidth, cellHeight));
 }
 
-export async function readPngSheet(input) {
+export async function readPngSheet(input, decode = decodePngRgba) {
   const bytes = toBytes(input);
   if (bytes.length > PNG_MAX_BYTES) {
     throw new FontFormatError("File is too large to be a PNG font sheet.");
@@ -139,7 +139,7 @@ export async function readPngSheet(input) {
   const header = pngDimensions(bytes);
   // Validate dimensions before decoding any pixels.
   pngSheetLayout(header.width, header.height);
-  const decoded = await decodePngRgba(bytes);
+  const decoded = await decode(bytes);
   if (decoded.width !== header.width || decoded.height !== header.height) {
     throw new FontFormatError("File is not a valid PNG image.");
   }
