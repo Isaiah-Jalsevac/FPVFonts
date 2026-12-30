@@ -303,6 +303,8 @@ function searchText(font) {
 function init(fonts) {
   const galleryFonts = fonts.filter((font) => (font.galleries ?? []).includes(gallery));
   const entries = [];
+  // Drop the static list that build_site.py writes into the page.
+  grid.textContent = "";
 
   for (const font of galleryFonts) {
     const card = renderCard(font);
