@@ -1,0 +1,1029 @@
+{
+  "schemaVersion": 2,
+  "firmwareProfiles": [
+    {
+      "id": "firmware-betaflight",
+      "name": "Betaflight",
+      "status": "active",
+      "verificationLevel": "format-verified",
+      "versionSupport": {
+        "state": "not-version-qualified",
+        "testedVersions": [],
+        "details": "Legacy records explicitly target Betaflight; no version-specific support claim is made by this registry."
+      },
+      "displayProfileIds": [
+        "display-max7456-analog"
+      ],
+      "receiverProfileIds": [
+        "receiver-betaflight-font-manager"
+      ],
+      "evidence": [
+        "Legacy font metadata records firmware betaflight.",
+        "PLAN.md documents the MAX7456 MCM layout and Betaflight byte-code layout."
+      ]
+    },
+    {
+      "id": "firmware-inav",
+      "name": "INAV",
+      "status": "provisional",
+      "verificationLevel": "unverified",
+      "versionSupport": {
+        "state": "unknown",
+        "testedVersions": [],
+        "details": "The family is registered for future records; this repository has no verified INAV font installation or compatibility evidence."
+      },
+      "displayProfileIds": [],
+      "receiverProfileIds": [],
+      "evidence": [
+        "Requested v2 firmware family; no compatible artifact or receiver workflow is verified in this repository."
+      ]
+    },
+    {
+      "id": "firmware-ardupilot",
+      "name": "ArduPilot",
+      "status": "provisional",
+      "verificationLevel": "unverified",
+      "versionSupport": {
+        "state": "unknown",
+        "testedVersions": [],
+        "details": "The family is registered for future records; this repository has no verified ArduPilot font installation or compatibility evidence."
+      },
+      "displayProfileIds": [],
+      "receiverProfileIds": [],
+      "evidence": [
+        "Requested v2 firmware family; no compatible artifact or receiver workflow is verified in this repository."
+      ]
+    }
+  ],
+  "displayProfiles": [
+    {
+      "id": "display-max7456-analog",
+      "name": "Analog MAX7456",
+      "system": "analog-max7456",
+      "status": "active",
+      "verificationLevel": "format-verified",
+      "geometry": {
+        "cellSizes": [
+          [
+            12,
+            18
+          ]
+        ],
+        "canvasSize": null,
+        "orderingState": "verified",
+        "details": "One 256-glyph page; each glyph is 12 by 18 pixels. This describes file format and glyph indexing, not hardware installation testing."
+      },
+      "formatProfileIds": [
+        "format-max7456-mcm"
+      ],
+      "glyphMapIds": [
+        "glyphmap-betaflight-byte-index"
+      ],
+      "firmwareProfileIds": [
+        "firmware-betaflight"
+      ],
+      "evidence": [
+        "MCM source header is MAX7456.",
+        "Legacy records explicitly declare Betaflight firmware and Betaflight layout."
+      ]
+    },
+    {
+      "id": "display-hdzero-compact",
+      "name": "HDZero compact layout (provisional)",
+      "system": "hdzero",
+      "status": "provisional",
+      "verificationLevel": "unverified",
+      "geometry": {
+        "cellSizes": [],
+        "canvasSize": null,
+        "orderingState": "unknown",
+        "details": "Cell geometry, canvas geometry and glyph ordering are intentionally unknown. This profile is separate from the spaced layout."
+      },
+      "formatProfileIds": [
+        "format-hdzero-bmp-compact"
+      ],
+      "glyphMapIds": [
+        "glyphmap-hdzero-compact-provisional"
+      ],
+      "firmwareProfileIds": [],
+      "evidence": [
+        "HDZero is listed by the existing installation page as using BMP fonts, but no BMP artifact or verified layout is present."
+      ]
+    },
+    {
+      "id": "display-hdzero-spaced",
+      "name": "HDZero spaced layout (provisional)",
+      "system": "hdzero",
+      "status": "provisional",
+      "verificationLevel": "unverified",
+      "geometry": {
+        "cellSizes": [],
+        "canvasSize": null,
+        "orderingState": "unknown",
+        "details": "Cell geometry, canvas geometry and glyph ordering are intentionally unknown. This profile is separate from the compact layout."
+      },
+      "formatProfileIds": [
+        "format-hdzero-bmp-spaced"
+      ],
+      "glyphMapIds": [
+        "glyphmap-hdzero-spaced-provisional"
+      ],
+      "firmwareProfileIds": [],
+      "evidence": [
+        "HDZero is listed by the existing installation page as using BMP fonts, but no BMP artifact or verified layout is present."
+      ]
+    },
+    {
+      "id": "display-walksnail-avatar",
+      "name": "Walksnail / Avatar",
+      "system": "walksnail-avatar",
+      "status": "provisional",
+      "verificationLevel": "documented",
+      "geometry": {
+        "cellSizes": [
+          [
+            24,
+            36
+          ],
+          [
+            36,
+            54
+          ]
+        ],
+        "canvasSize": null,
+        "orderingState": "unknown",
+        "details": "Sheet dimensions are known for the file format; glyph semantics and Walksnail display compatibility are not verified."
+      },
+      "formatProfileIds": [
+        "format-pngsheet-24x36",
+        "format-pngsheet-36x54"
+      ],
+      "glyphMapIds": [
+        "glyphmap-walksnail-avatar-unverified"
+      ],
+      "firmwareProfileIds": [],
+      "evidence": [
+        "sources/material-osd/README.md documents the two msp-osd/Walksnail PNG sheet cell sizes.",
+        "install.html documents the Walksnail userfont workflow, marked not yet tested."
+      ]
+    },
+    {
+      "id": "display-dji-wtfos",
+      "name": "DJI goggles / WTFOS msp-osd",
+      "system": "dji-wtfos",
+      "status": "provisional",
+      "verificationLevel": "documented",
+      "geometry": {
+        "cellSizes": [
+          [
+            24,
+            36
+          ],
+          [
+            36,
+            54
+          ]
+        ],
+        "canvasSize": null,
+        "orderingState": "unknown",
+        "details": "The install naming convention is documented; a matching cell size does not establish glyph mapping."
+      },
+      "formatProfileIds": [
+        "format-pngsheet-24x36",
+        "format-pngsheet-36x54"
+      ],
+      "glyphMapIds": [
+        "glyphmap-dji-wtfos-unverified"
+      ],
+      "firmwareProfileIds": [],
+      "evidence": [
+        "install.html documents distinct 36x54 and 24x36 msp-osd filenames.",
+        "No repository font has a verified WTFOS glyph-map assignment."
+      ]
+    },
+    {
+      "id": "display-dji-tinkerglass",
+      "name": "DJI goggles / TinkerGlass",
+      "system": "dji-tinkerglass",
+      "status": "provisional",
+      "verificationLevel": "documented",
+      "geometry": {
+        "cellSizes": [],
+        "canvasSize": null,
+        "orderingState": "unknown",
+        "details": "Upload support is documented; display geometry and glyph-order behavior remain unverified."
+      },
+      "formatProfileIds": [
+        "format-max7456-mcm",
+        "format-pngsheet-24x36",
+        "format-pngsheet-36x54"
+      ],
+      "glyphMapIds": [
+        "glyphmap-dji-tinkerglass-unverified"
+      ],
+      "firmwareProfileIds": [],
+      "evidence": [
+        "install.html documents uploading PNG or MCM files through the TinkerGlass font list.",
+        "No format-specific geometry or glyph mapping is verified by the current repository."
+      ]
+    }
+  ],
+  "receiverProfiles": [
+    {
+      "id": "receiver-betaflight-font-manager",
+      "name": "Betaflight Configurator / App Font Manager",
+      "status": "active",
+      "enabled": true,
+      "verificationLevel": "documented",
+      "firmwareProfileIds": [
+        "firmware-betaflight"
+      ],
+      "displayProfileIds": [
+        "display-max7456-analog"
+      ],
+      "formatProfileIds": [
+        "format-max7456-mcm"
+      ],
+      "filenameRule": {
+        "kind": "regex",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,63}\\.mcm",
+        "exactNames": [],
+        "caseSensitive": false,
+        "details": "The upload flow uses an MCM file; no filename-specific hardware constraint is documented."
+      },
+      "installMethod": "Load the MCM file in the OSD tab Font Manager and upload it to the flight controller.",
+      "evidence": [
+        "install.html documents this workflow and labels hardware installation as not yet tested."
+      ]
+    },
+    {
+      "id": "receiver-walksnail-userfont",
+      "name": "Walksnail Avatar userfont SD-card install",
+      "status": "provisional",
+      "enabled": true,
+      "verificationLevel": "documented",
+      "firmwareProfileIds": [],
+      "displayProfileIds": [
+        "display-walksnail-avatar"
+      ],
+      "formatProfileIds": [
+        "format-pngsheet-24x36",
+        "format-pngsheet-36x54"
+      ],
+      "filenameRule": {
+        "kind": "regex",
+        "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,63}_(?:24|36)\\.png",
+        "exactNames": [],
+        "caseSensitive": false,
+        "details": "The documented workflow uses matching _24.png and _36.png names in userfont, plus font_update.ini."
+      },
+      "installMethod": "Copy correctly named PNG sheets to the userfont folder, provide a matching font_update.ini, then select Font Update in the goggles.",
+      "evidence": [
+        "install.html documents the filename suffixes and userfont workflow, marked not yet tested."
+      ]
+    },
+    {
+      "id": "receiver-dji-wtfos-msp-osd",
+      "name": "DJI goggles / WTFOS msp-osd SD-card install",
+      "status": "provisional",
+      "enabled": true,
+      "verificationLevel": "documented",
+      "firmwareProfileIds": [],
+      "displayProfileIds": [
+        "display-dji-wtfos"
+      ],
+      "formatProfileIds": [
+        "format-pngsheet-24x36",
+        "format-pngsheet-36x54"
+      ],
+      "filenameRule": {
+        "kind": "exact",
+        "pattern": null,
+        "exactNames": [
+          "font_btfl.png",
+          "font_btfl_hd.png"
+        ],
+        "caseSensitive": true,
+        "details": "The install guide assigns font_btfl.png to 36x54 and font_btfl_hd.png to 24x36."
+      },
+      "installMethod": "Place the correctly named PNG sheet at the root of the goggles SD card and reboot.",
+      "evidence": [
+        "install.html documents the two exact filenames and marks the workflow not yet tested."
+      ]
+    },
+    {
+      "id": "receiver-dji-tinkerglass",
+      "name": "DJI goggles / TinkerGlass OSD Fonts upload",
+      "status": "provisional",
+      "enabled": true,
+      "verificationLevel": "documented",
+      "firmwareProfileIds": [],
+      "displayProfileIds": [
+        "display-dji-tinkerglass"
+      ],
+      "formatProfileIds": [
+        "format-max7456-mcm",
+        "format-pngsheet-24x36",
+        "format-pngsheet-36x54"
+      ],
+      "filenameRule": {
+        "kind": "unknown",
+        "pattern": null,
+        "exactNames": [],
+        "caseSensitive": true,
+        "details": "The upload flow is documented, but the repository gives no receiver-specific output filename rule."
+      },
+      "installMethod": "Use the OSD Fonts mod in TinkerGlass and upload a selected font file.",
+      "evidence": [
+        "install.html documents upload of PNG or MCM and records author testing for Vanta, without format-specific filename constraints."
+      ]
+    },
+    {
+      "id": "receiver-hdzero-bmp",
+      "name": "HDZero BMP font installation",
+      "status": "provisional",
+      "enabled": false,
+      "verificationLevel": "unverified",
+      "firmwareProfileIds": [],
+      "displayProfileIds": [
+        "display-hdzero-compact",
+        "display-hdzero-spaced"
+      ],
+      "formatProfileIds": [
+        "format-hdzero-bmp-compact",
+        "format-hdzero-bmp-spaced"
+      ],
+      "filenameRule": {
+        "kind": "unknown",
+        "pattern": null,
+        "exactNames": [],
+        "caseSensitive": true,
+        "details": "Filename and install behavior are not verified; this receiver profile is disabled."
+      },
+      "installMethod": "Unverified. Do not generate or publish an HDZero file from this profile.",
+      "evidence": [
+        "install.html states that HDZero BMP fonts are not supported by this site."
+      ]
+    }
+  ],
+  "formatProfiles": [
+    {
+      "id": "format-max7456-mcm",
+      "name": "MAX7456 MCM",
+      "status": "active",
+      "verificationLevel": "format-verified",
+      "extensions": [
+        ".mcm"
+      ],
+      "mediaType": "text/plain",
+      "cellSize": [
+        12,
+        18
+      ],
+      "pageCountRule": "exactly-one",
+      "pageAxis": "none",
+      "storageOrder": "ascending-byte-code",
+      "details": "MAX7456 header, 256 glyphs, 64 scan lines per glyph; glyph codes are serialized in ascending byte-code order.",
+      "evidence": [
+        "PLAN.md documents the MCM header, glyph dimensions and byte layout.",
+        "scripts/osdlib.py strictly parses this MCM structure."
+      ]
+    },
+    {
+      "id": "format-pngsheet-24x36",
+      "name": "RGBA PNG glyph sheet, 24x36 cells",
+      "status": "active",
+      "verificationLevel": "format-verified",
+      "extensions": [
+        ".png"
+      ],
+      "mediaType": "image/png",
+      "cellSize": [
+        24,
+        36
+      ],
+      "pageCountRule": "one-or-more",
+      "pageAxis": "horizontal",
+      "storageOrder": "rows-top-to-bottom",
+      "details": "Each page contains 256 cells top-to-bottom; additional pages are columns to the right. This format definition does not declare a glyph map.",
+      "evidence": [
+        "PLAN.md and scripts/osdlib.py document and validate the 24x36 sheet geometry."
+      ]
+    },
+    {
+      "id": "format-pngsheet-36x54",
+      "name": "RGBA PNG glyph sheet, 36x54 cells",
+      "status": "active",
+      "verificationLevel": "format-verified",
+      "extensions": [
+        ".png"
+      ],
+      "mediaType": "image/png",
+      "cellSize": [
+        36,
+        54
+      ],
+      "pageCountRule": "one-or-more",
+      "pageAxis": "horizontal",
+      "storageOrder": "rows-top-to-bottom",
+      "details": "Each page contains 256 cells top-to-bottom; additional pages are columns to the right. This format definition does not declare a glyph map.",
+      "evidence": [
+        "PLAN.md and scripts/osdlib.py document and validate the 36x54 sheet geometry."
+      ]
+    },
+    {
+      "id": "format-hdzero-bmp-compact",
+      "name": "HDZero compact BMP layout (provisional)",
+      "status": "provisional",
+      "verificationLevel": "unverified",
+      "extensions": [
+        ".bmp"
+      ],
+      "mediaType": "image/bmp",
+      "cellSize": null,
+      "pageCountRule": "unknown",
+      "pageAxis": "unknown",
+      "storageOrder": "unknown",
+      "details": "The format identity is not decoded here. Geometry, page arrangement and glyph ordering remain unknown pending an authoritative sample and parser-level verification.",
+      "evidence": [
+        "install.html identifies HDZero font assets as BMP, but gives no sample or layout specification."
+      ]
+    },
+    {
+      "id": "format-hdzero-bmp-spaced",
+      "name": "HDZero spaced BMP layout (provisional)",
+      "status": "provisional",
+      "verificationLevel": "unverified",
+      "extensions": [
+        ".bmp"
+      ],
+      "mediaType": "image/bmp",
+      "cellSize": null,
+      "pageCountRule": "unknown",
+      "pageAxis": "unknown",
+      "storageOrder": "unknown",
+      "details": "The format identity is not decoded here. Geometry, page arrangement and glyph ordering remain unknown pending an authoritative sample and parser-level verification.",
+      "evidence": [
+        "install.html identifies HDZero font assets as BMP, but gives no sample or layout specification."
+      ]
+    }
+  ],
+  "glyphMaps": [
+    {
+      "id": "glyphmap-betaflight-byte-index",
+      "name": "Betaflight 256-byte glyph index",
+      "status": "active",
+      "verificationLevel": "format-verified",
+      "glyphCount": 256,
+      "codeRange": [
+        0,
+        255
+      ],
+      "codeToGlyphIndex": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255
+      ],
+      "orderingState": "verified",
+      "semanticMappingState": "provisional",
+      "details": "The file glyph at index n is stored at Betaflight byte code n. This records slot identity; individual semantic labels and per-font icon content are not asserted.",
+      "evidence": [
+        "Legacy records declare layout betaflight.",
+        "MCM source bytes declare the MAX7456 format.",
+        "PLAN.md documents glyph codes 0 through 255."
+      ]
+    },
+    {
+      "id": "glyphmap-walksnail-avatar-unverified",
+      "name": "Walksnail / Avatar glyph index (unverified)",
+      "status": "provisional",
+      "verificationLevel": "unverified",
+      "glyphCount": 256,
+      "codeRange": [
+        0,
+        255
+      ],
+      "codeToGlyphIndex": null,
+      "orderingState": "unknown",
+      "semanticMappingState": "unknown",
+      "details": "No code-to-cell ordering is declared. The separate map identity prevents a PNG cell-size match from being treated as mapping evidence.",
+      "evidence": [
+        "No repository Walksnail sample has an independently verified glyph map."
+      ]
+    },
+    {
+      "id": "glyphmap-dji-wtfos-unverified",
+      "name": "DJI / WTFOS glyph index (unverified)",
+      "status": "provisional",
+      "verificationLevel": "unverified",
+      "glyphCount": 256,
+      "codeRange": [
+        0,
+        255
+      ],
+      "codeToGlyphIndex": null,
+      "orderingState": "unknown",
+      "semanticMappingState": "unknown",
+      "details": "No code-to-cell ordering is declared. This is distinct from TinkerGlass and Walksnail even when cell dimensions match.",
+      "evidence": [
+        "The current repository documents a filename workflow but no independently verified WTFOS glyph map."
+      ]
+    },
+    {
+      "id": "glyphmap-dji-tinkerglass-unverified",
+      "name": "DJI / TinkerGlass glyph index (unverified)",
+      "status": "provisional",
+      "verificationLevel": "unverified",
+      "glyphCount": 256,
+      "codeRange": [
+        0,
+        255
+      ],
+      "codeToGlyphIndex": null,
+      "orderingState": "unknown",
+      "semanticMappingState": "unknown",
+      "details": "No code-to-cell ordering is declared. This is distinct from WTFOS even if an upload accepts the same container format.",
+      "evidence": [
+        "The current repository documents upload behavior but no independently verified TinkerGlass glyph map."
+      ]
+    },
+    {
+      "id": "glyphmap-hdzero-compact-provisional",
+      "name": "HDZero compact glyph index (provisional)",
+      "status": "provisional",
+      "verificationLevel": "unverified",
+      "glyphCount": 256,
+      "codeRange": [
+        0,
+        255
+      ],
+      "codeToGlyphIndex": null,
+      "orderingState": "unknown",
+      "semanticMappingState": "unknown",
+      "details": "Compact layout ordering and geometry have not been verified; no code-to-cell mapping is asserted.",
+      "evidence": [
+        "No authoritative HDZero compact-layout sample or ordering specification is present in the repository."
+      ]
+    },
+    {
+      "id": "glyphmap-hdzero-spaced-provisional",
+      "name": "HDZero spaced glyph index (provisional)",
+      "status": "provisional",
+      "verificationLevel": "unverified",
+      "glyphCount": 256,
+      "codeRange": [
+        0,
+        255
+      ],
+      "codeToGlyphIndex": null,
+      "orderingState": "unknown",
+      "semanticMappingState": "unknown",
+      "details": "Spaced layout ordering and geometry have not been verified; no code-to-cell mapping is asserted.",
+      "evidence": [
+        "No authoritative HDZero spaced-layout sample or ordering specification is present in the repository."
+      ]
+    }
+  ],
+  "compatibilityProfiles": [
+    {
+      "id": "compat-betaflight-max7456",
+      "name": "Betaflight with analog MAX7456 MCM",
+      "status": "active",
+      "enabled": true,
+      "verificationLevel": "format-verified",
+      "firmwareProfileId": "firmware-betaflight",
+      "displayProfileId": "display-max7456-analog",
+      "receiverProfileIds": [
+        "receiver-betaflight-font-manager"
+      ],
+      "formatProfileIds": [
+        "format-max7456-mcm"
+      ],
+      "glyphMapId": "glyphmap-betaflight-byte-index",
+      "evidence": [
+        "The source MCM bytes have the MAX7456 header.",
+        "Migrated legacy metadata explicitly identifies Betaflight firmware and layout.",
+        "This record verifies file format and indexing, not hardware installation."
+      ]
+    }
+  ],
+  "conversionRules": [
+    {
+      "id": "convert-mcm-to-png-24x36",
+      "name": "MAX7456 MCM to 24x36 PNG sheet",
+      "enabled": false,
+      "verificationLevel": "unverified",
+      "requiredVerificationLevel": "format-verified",
+      "sourceFormatProfileIds": [
+        "format-max7456-mcm"
+      ],
+      "targetFormatProfileId": "format-pngsheet-24x36",
+      "lossiness": [
+        "The target display glyph mapping is not verified.",
+        "Resampling and target ordering need dedicated review."
+      ],
+      "implementationState": "present-unreviewed",
+      "evidence": [
+        "Existing v1 codec code is not reviewed or approved as a v2 conversion rule.",
+        "No conversion is enabled in the schema foundation stage."
+      ]
+    },
+    {
+      "id": "convert-mcm-to-png-36x54",
+      "name": "MAX7456 MCM to 36x54 PNG sheet",
+      "enabled": false,
+      "verificationLevel": "unverified",
+      "requiredVerificationLevel": "format-verified",
+      "sourceFormatProfileIds": [
+        "format-max7456-mcm"
+      ],
+      "targetFormatProfileId": "format-pngsheet-36x54",
+      "lossiness": [
+        "The target display glyph mapping is not verified.",
+        "Resampling and target ordering need dedicated review."
+      ],
+      "implementationState": "present-unreviewed",
+      "evidence": [
+        "Existing v1 codec code is not reviewed or approved as a v2 conversion rule.",
+        "No conversion is enabled in the schema foundation stage."
+      ]
+    },
+    {
+      "id": "convert-png-24x36-to-mcm",
+      "name": "24x36 PNG sheet to MAX7456 MCM",
+      "enabled": false,
+      "verificationLevel": "unverified",
+      "requiredVerificationLevel": "format-verified",
+      "sourceFormatProfileIds": [
+        "format-pngsheet-24x36"
+      ],
+      "targetFormatProfileId": "format-max7456-mcm",
+      "lossiness": [
+        "Colour and alpha must be quantized to MCM states.",
+        "Target glyph mapping must be verified."
+      ],
+      "implementationState": "present-unreviewed",
+      "evidence": [
+        "Existing v1 codec code is not reviewed or approved as a v2 conversion rule.",
+        "No conversion is enabled in the schema foundation stage."
+      ]
+    },
+    {
+      "id": "convert-png-36x54-to-mcm",
+      "name": "36x54 PNG sheet to MAX7456 MCM",
+      "enabled": false,
+      "verificationLevel": "unverified",
+      "requiredVerificationLevel": "format-verified",
+      "sourceFormatProfileIds": [
+        "format-pngsheet-36x54"
+      ],
+      "targetFormatProfileId": "format-max7456-mcm",
+      "lossiness": [
+        "Colour and alpha must be quantized to MCM states.",
+        "Target glyph mapping must be verified."
+      ],
+      "implementationState": "present-unreviewed",
+      "evidence": [
+        "Existing v1 codec code is not reviewed or approved as a v2 conversion rule.",
+        "No conversion is enabled in the schema foundation stage."
+      ]
+    },
+    {
+      "id": "convert-png-24x36-to-36x54",
+      "name": "24x36 PNG sheet to 36x54 PNG sheet",
+      "enabled": false,
+      "verificationLevel": "unverified",
+      "requiredVerificationLevel": "format-verified",
+      "sourceFormatProfileIds": [
+        "format-pngsheet-24x36"
+      ],
+      "targetFormatProfileId": "format-pngsheet-36x54",
+      "lossiness": [
+        "Resampling may alter visual detail.",
+        "Target glyph mapping must be verified."
+      ],
+      "implementationState": "present-unreviewed",
+      "evidence": [
+        "Existing v1 codec code is not reviewed or approved as a v2 conversion rule.",
+        "No conversion is enabled in the schema foundation stage."
+      ]
+    },
+    {
+      "id": "convert-png-36x54-to-24x36",
+      "name": "36x54 PNG sheet to 24x36 PNG sheet",
+      "enabled": false,
+      "verificationLevel": "unverified",
+      "requiredVerificationLevel": "format-verified",
+      "sourceFormatProfileIds": [
+        "format-pngsheet-36x54"
+      ],
+      "targetFormatProfileId": "format-pngsheet-24x36",
+      "lossiness": [
+        "Resampling may alter visual detail.",
+        "Target glyph mapping must be verified."
+      ],
+      "implementationState": "present-unreviewed",
+      "evidence": [
+        "Existing v1 codec code is not reviewed or approved as a v2 conversion rule.",
+        "No conversion is enabled in the schema foundation stage."
+      ]
+    }
+  ],
+  "licenses": [
+    {
+      "id": "license-gpl-3-0-or-later",
+      "spdxId": "GPL-3.0-or-later",
+      "name": "GNU General Public License v3.0 or later",
+      "licenseTextPath": "licenses/GPL-3.0.txt",
+      "sourceUrl": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "redistribution": {
+        "permission": "allowed-with-conditions",
+        "conditions": [
+          "Preserve applicable copyright, source and licence notices.",
+          "Redistributed derivative works must comply with the applicable GPL terms."
+        ],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "license-cc0-1-0",
+      "spdxId": "CC0-1.0",
+      "name": "Creative Commons Zero v1.0 Universal",
+      "licenseTextPath": "licenses/CC0-1.0.txt",
+      "sourceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "redistribution": {
+        "permission": "allowed",
+        "conditions": [],
+        "reviewed": true
+      }
+    },
+    {
+      "id": "license-cc-by-sa-4-0",
+      "spdxId": "CC-BY-SA-4.0",
+      "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "licenseTextPath": "licenses/CC-BY-SA-4.0.txt",
+      "sourceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "redistribution": {
+        "permission": "allowed-with-conditions",
+        "conditions": [
+          "Provide appropriate attribution and indicate changes.",
+          "Distribute adaptations under compatible share-alike terms."
+        ],
+        "reviewed": true
+      }
+    }
+  ]
+}

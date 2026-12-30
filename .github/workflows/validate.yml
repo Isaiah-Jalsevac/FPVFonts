@@ -24,6 +24,12 @@ jobs:
       - name: Python tests
         run: python -m unittest discover -s tests
 
+      - name: Validate v2 records
+        run: python scripts/validate_v2.py
+
+      - name: Check generated v2 index
+        run: python scripts/build_v2_index.py --check
+
       - uses: actions/setup-node@v4
         with:
           node-version: "22"

@@ -1,0 +1,421 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FPVFonts v2 database documents",
+  "description": "Strict schemas for the profile registry and proposed v2 font records.",
+  "oneOf": [
+    { "$ref": "#/$defs/profileRegistry" },
+    { "$ref": "#/$defs/fontDocument" },
+    { "$ref": "#/$defs/frontendIndex" }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "text": { "type": "string", "minLength": 1, "maxLength": 2048 },
+    "httpsUrl": { "type": "string", "minLength": 9, "pattern": "^https://[^\\s]+$" },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$"
+    },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "verificationLevel": {
+      "type": "string",
+      "enum": ["unverified", "documented", "format-verified", "hardware-tested"]
+    },
+    "profileStatus": { "type": "string", "enum": ["active", "provisional", "retired"] },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "url", "commit"],
+      "properties": {
+        "label": { "$ref": "#/$defs/text" },
+        "url": { "$ref": "#/$defs/httpsUrl" },
+        "commit": {
+          "type": ["string", "null"],
+          "pattern": "^[a-f0-9]{40}$"
+        }
+      }
+    },
+    "attribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primaryName", "additionalNames", "additionalCreditSources"],
+      "properties": {
+        "primaryName": { "$ref": "#/$defs/text" },
+        "additionalNames": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/text" },
+          "uniqueItems": true
+        },
+        "additionalCreditSources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "url", "details"],
+            "properties": {
+              "name": { "$ref": "#/$defs/text" },
+              "url": { "$ref": "#/$defs/httpsUrl" },
+              "details": { "$ref": "#/$defs/text" }
+            }
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "publicationReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "notes"],
+      "properties": {
+        "status": { "type": "string", "enum": ["cleared", "review-required", "blocked"] },
+        "notes": { "type": "array", "items": { "$ref": "#/$defs/text" }, "uniqueItems": true }
+      }
+    },
+    "licenseRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "spdxId", "name", "licenseTextPath", "sourceUrl", "redistribution"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "spdxId": { "$ref": "#/$defs/text" },
+        "name": { "$ref": "#/$defs/text" },
+        "licenseTextPath": { "$ref": "#/$defs/relativePath" },
+        "sourceUrl": { "$ref": "#/$defs/httpsUrl" },
+        "redistribution": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["permission", "conditions", "reviewed"],
+          "properties": {
+            "permission": {
+              "type": "string",
+              "enum": ["allowed", "allowed-with-conditions", "unknown", "prohibited"]
+            },
+            "conditions": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/text" },
+              "uniqueItems": true
+            },
+            "reviewed": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "firmwareProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "status", "verificationLevel", "versionSupport", "displayProfileIds", "receiverProfileIds", "evidence"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/text" },
+        "status": { "$ref": "#/$defs/profileStatus" },
+        "verificationLevel": { "$ref": "#/$defs/verificationLevel" },
+        "versionSupport": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["state", "testedVersions", "details"],
+          "properties": {
+            "state": { "type": "string", "enum": ["known", "not-version-qualified", "unknown"] },
+            "testedVersions": { "type": "array", "items": { "$ref": "#/$defs/text" }, "uniqueItems": true },
+            "details": { "$ref": "#/$defs/text" }
+          }
+        },
+        "displayProfileIds": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "receiverProfileIds": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/text" }, "minItems": 1 }
+      }
+    },
+    "displayProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "system", "status", "verificationLevel", "geometry", "formatProfileIds", "glyphMapIds", "firmwareProfileIds", "evidence"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/text" },
+        "system": { "type": "string", "enum": ["analog-max7456", "hdzero", "walksnail-avatar", "dji-wtfos", "dji-tinkerglass"] },
+        "status": { "$ref": "#/$defs/profileStatus" },
+        "verificationLevel": { "$ref": "#/$defs/verificationLevel" },
+        "geometry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cellSizes", "canvasSize", "orderingState", "details"],
+          "properties": {
+            "cellSizes": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": { "type": "integer", "minimum": 1, "maximum": 4096 },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "uniqueItems": true
+            },
+            "canvasSize": {
+              "type": ["array", "null"],
+              "items": { "type": "integer", "minimum": 1, "maximum": 32768 },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "orderingState": { "type": "string", "enum": ["verified", "provisional", "unknown"] },
+            "details": { "$ref": "#/$defs/text" }
+          }
+        },
+        "formatProfileIds": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "glyphMapIds": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "firmwareProfileIds": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/text" }, "minItems": 1 }
+      }
+    },
+    "receiverProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "status", "enabled", "verificationLevel", "firmwareProfileIds", "displayProfileIds", "formatProfileIds", "filenameRule", "installMethod", "evidence"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/text" },
+        "status": { "$ref": "#/$defs/profileStatus" },
+        "enabled": { "type": "boolean" },
+        "verificationLevel": { "$ref": "#/$defs/verificationLevel" },
+        "firmwareProfileIds": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "displayProfileIds": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "formatProfileIds": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "filenameRule": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "pattern", "exactNames", "caseSensitive", "details"],
+          "properties": {
+            "kind": { "type": "string", "enum": ["regex", "exact", "unknown"] },
+            "pattern": { "type": ["string", "null"] },
+            "exactNames": { "type": "array", "items": { "$ref": "#/$defs/text" }, "uniqueItems": true },
+            "caseSensitive": { "type": "boolean" },
+            "details": { "$ref": "#/$defs/text" }
+          }
+        },
+        "installMethod": { "$ref": "#/$defs/text" },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/text" }, "minItems": 1 }
+      }
+    },
+    "formatProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "status", "verificationLevel", "extensions", "mediaType", "cellSize", "pageCountRule", "pageAxis", "storageOrder", "details", "evidence"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/text" },
+        "status": { "$ref": "#/$defs/profileStatus" },
+        "verificationLevel": { "$ref": "#/$defs/verificationLevel" },
+        "extensions": { "type": "array", "items": { "type": "string", "pattern": "^\\.[a-z0-9]+$" }, "minItems": 1, "uniqueItems": true },
+        "mediaType": { "$ref": "#/$defs/text" },
+        "cellSize": {
+          "type": ["array", "null"],
+          "items": { "type": "integer", "minimum": 1, "maximum": 4096 },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "pageCountRule": { "type": "string", "enum": ["exactly-one", "one-or-more", "unknown"] },
+        "pageAxis": { "type": "string", "enum": ["none", "horizontal", "vertical", "unknown"] },
+        "storageOrder": { "type": "string", "enum": ["ascending-byte-code", "rows-top-to-bottom", "unknown"] },
+        "details": { "$ref": "#/$defs/text" },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/text" }, "minItems": 1 }
+      }
+    },
+    "glyphMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "status", "verificationLevel", "glyphCount", "codeRange", "codeToGlyphIndex", "orderingState", "semanticMappingState", "details", "evidence"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/text" },
+        "status": { "$ref": "#/$defs/profileStatus" },
+        "verificationLevel": { "$ref": "#/$defs/verificationLevel" },
+        "glyphCount": { "type": "integer", "const": 256 },
+        "codeRange": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0, "maximum": 255 },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "codeToGlyphIndex": {
+          "type": ["array", "null"],
+          "items": { "type": "integer", "minimum": 0, "maximum": 255 },
+          "minItems": 256,
+          "maxItems": 256
+        },
+        "orderingState": { "type": "string", "enum": ["verified", "provisional", "unknown"] },
+        "semanticMappingState": { "type": "string", "enum": ["verified", "provisional", "unknown"] },
+        "details": { "$ref": "#/$defs/text" },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/text" }, "minItems": 1 }
+      }
+    },
+    "compatibilityProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "status", "enabled", "verificationLevel", "firmwareProfileId", "displayProfileId", "receiverProfileIds", "formatProfileIds", "glyphMapId", "evidence"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/text" },
+        "status": { "$ref": "#/$defs/profileStatus" },
+        "enabled": { "type": "boolean" },
+        "verificationLevel": { "$ref": "#/$defs/verificationLevel" },
+        "firmwareProfileId": { "$ref": "#/$defs/id" },
+        "displayProfileId": { "$ref": "#/$defs/id" },
+        "receiverProfileIds": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "formatProfileIds": { "type": "array", "items": { "$ref": "#/$defs/id" }, "minItems": 1, "uniqueItems": true },
+        "glyphMapId": { "$ref": "#/$defs/id" },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/text" }, "minItems": 1 }
+      }
+    },
+    "conversionRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "enabled", "verificationLevel", "requiredVerificationLevel", "sourceFormatProfileIds", "targetFormatProfileId", "lossiness", "implementationState", "evidence"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/text" },
+        "enabled": { "type": "boolean" },
+        "verificationLevel": { "$ref": "#/$defs/verificationLevel" },
+        "requiredVerificationLevel": { "$ref": "#/$defs/verificationLevel" },
+        "sourceFormatProfileIds": { "type": "array", "items": { "$ref": "#/$defs/id" }, "minItems": 1, "uniqueItems": true },
+        "targetFormatProfileId": { "$ref": "#/$defs/id" },
+        "lossiness": { "type": "array", "items": { "$ref": "#/$defs/text" }, "minItems": 1, "uniqueItems": true },
+        "implementationState": { "type": "string", "enum": ["not-implemented", "present-unreviewed", "reviewed"] },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/text" }, "minItems": 1 }
+      }
+    },
+    "licenseRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["licenseId", "part", "name", "licenseTextPath", "evidenceSourceUrl"],
+      "properties": {
+        "licenseId": { "$ref": "#/$defs/id" },
+        "part": { "type": "string", "enum": ["whole", "letters", "icons"] },
+        "name": { "$ref": "#/$defs/text" },
+        "licenseTextPath": { "$ref": "#/$defs/relativePath" },
+        "evidenceSourceUrl": { "$ref": "#/$defs/httpsUrl" }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "availability", "path", "externalUrl", "externalLabel", "role", "formatProfileId", "glyphMapId", "bytes", "sha256", "derivedFromArtifactId", "conversionRuleId", "licenseIds", "published"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "availability": { "type": "string", "enum": ["local", "external"] },
+        "path": { "type": ["string", "null"], "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$" },
+        "externalUrl": { "type": ["string", "null"], "minLength": 9, "pattern": "^https://[^\\s]+$" },
+        "externalLabel": { "type": ["string", "null"], "minLength": 1, "maxLength": 2048 },
+        "role": { "type": "string", "enum": ["source", "generated"] },
+        "formatProfileId": { "$ref": "#/$defs/id" },
+        "glyphMapId": { "type": ["string", "null"], "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "bytes": { "type": ["integer", "null"], "minimum": 1 },
+        "sha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+        "derivedFromArtifactId": { "type": ["string", "null"], "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "conversionRuleId": { "type": ["string", "null"], "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "licenseIds": { "type": "array", "items": { "$ref": "#/$defs/id" }, "minItems": 1, "uniqueItems": true },
+        "published": { "type": "boolean" }
+      }
+    },
+    "preview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "fontId", "artifactIds", "displayProfileIds", "compatibilityProfileIds", "title", "kind", "gallery", "path", "width", "height"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "fontId": { "$ref": "#/$defs/id" },
+        "artifactIds": { "type": "array", "items": { "$ref": "#/$defs/id" }, "minItems": 1, "uniqueItems": true },
+        "displayProfileIds": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "compatibilityProfileIds": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "title": { "$ref": "#/$defs/text" },
+        "kind": { "type": "string", "enum": ["cover", "scene"] },
+        "gallery": { "type": "string", "enum": ["analog", "hd"], "description": "Legacy renderer category only; not a display or compatibility claim." },
+        "path": { "$ref": "#/$defs/relativePath" },
+        "width": { "type": "integer", "minimum": 1, "maximum": 32768 },
+        "height": { "type": "integer", "minimum": 1, "maximum": 32768 }
+      }
+    },
+    "buildVariant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "outputArtifactId", "conversionRuleId", "compatibilityProfileId", "receiverProfileId", "enabled", "published", "verificationLevel"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "outputArtifactId": { "$ref": "#/$defs/id" },
+        "conversionRuleId": { "$ref": "#/$defs/id" },
+        "compatibilityProfileId": { "$ref": "#/$defs/id" },
+        "receiverProfileId": { "$ref": "#/$defs/id" },
+        "enabled": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "verificationLevel": { "$ref": "#/$defs/verificationLevel" }
+      }
+    },
+    "fontRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "collection", "attribution", "source", "legacyMetadata", "firmwareProfileIds", "compatibilityProfileIds", "publicationReview", "licenseRefs", "artifacts", "previews", "variants"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/text" },
+        "collection": { "$ref": "#/$defs/id" },
+        "attribution": { "$ref": "#/$defs/attribution" },
+        "source": { "$ref": "#/$defs/source" },
+        "legacyMetadata": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["metadataPath", "firmwareIds", "layout"],
+          "properties": {
+            "metadataPath": { "$ref": "#/$defs/relativePath" },
+            "firmwareIds": { "type": "array", "items": { "$ref": "#/$defs/id" }, "minItems": 1, "uniqueItems": true },
+            "layout": { "$ref": "#/$defs/text" }
+          }
+        },
+        "firmwareProfileIds": { "type": "array", "items": { "$ref": "#/$defs/id" }, "minItems": 1, "uniqueItems": true },
+        "compatibilityProfileIds": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "publicationReview": { "$ref": "#/$defs/publicationReview" },
+        "licenseRefs": { "type": "array", "items": { "$ref": "#/$defs/licenseRef" }, "minItems": 1 },
+        "artifacts": { "type": "array", "items": { "$ref": "#/$defs/artifact" }, "minItems": 1 },
+        "previews": { "type": "array", "items": { "$ref": "#/$defs/preview" } },
+        "variants": { "type": "array", "items": { "$ref": "#/$defs/buildVariant" } }
+      }
+    },
+    "profileRegistry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "firmwareProfiles", "displayProfiles", "receiverProfiles", "formatProfiles", "glyphMaps", "compatibilityProfiles", "conversionRules", "licenses"],
+      "properties": {
+        "schemaVersion": { "type": "integer", "const": 2 },
+        "firmwareProfiles": { "type": "array", "items": { "$ref": "#/$defs/firmwareProfile" }, "minItems": 1 },
+        "displayProfiles": { "type": "array", "items": { "$ref": "#/$defs/displayProfile" }, "minItems": 1 },
+        "receiverProfiles": { "type": "array", "items": { "$ref": "#/$defs/receiverProfile" }, "minItems": 1 },
+        "formatProfiles": { "type": "array", "items": { "$ref": "#/$defs/formatProfile" }, "minItems": 1 },
+        "glyphMaps": { "type": "array", "items": { "$ref": "#/$defs/glyphMap" }, "minItems": 1 },
+        "compatibilityProfiles": { "type": "array", "items": { "$ref": "#/$defs/compatibilityProfile" } },
+        "conversionRules": { "type": "array", "items": { "$ref": "#/$defs/conversionRule" } },
+        "licenses": { "type": "array", "items": { "$ref": "#/$defs/licenseRecord" }, "minItems": 1 }
+      }
+    },
+    "fontDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "fonts"],
+      "properties": {
+        "schemaVersion": { "type": "integer", "const": 2 },
+        "fonts": { "type": "array", "items": { "$ref": "#/$defs/fontRecord" }, "minItems": 1 }
+      }
+    },
+    "frontendIndex": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "profiles", "fonts"],
+      "properties": {
+        "schemaVersion": { "type": "integer", "const": 2 },
+        "profiles": { "$ref": "#/$defs/profileRegistry" },
+        "fonts": { "type": "array", "items": { "$ref": "#/$defs/fontRecord" }, "minItems": 1 }
+      }
+    }
+  }
+}
