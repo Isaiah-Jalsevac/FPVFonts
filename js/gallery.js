@@ -11,6 +11,7 @@ const errorEl = document.getElementById("gallery-error");
 
 const SPDX_LABELS = {
   "CC0-1.0": "CC0 1.0",
+  "CC-BY-SA-4.0": "CC-BY-SA 4.0",
   "GPL-3.0-or-later": "GPL-3.0 or later",
   "GPL-3.0-only": "GPL-3.0 only",
 };
@@ -55,10 +56,24 @@ function el(tag, className, text) {
 function renderLicences(font) {
   const list = el("ul", "licence-list");
   const licences = font.licenses ?? [];
+  if (!licences.length) return list;
   const allSame = licences.length > 1 && licences.every((l) => l.spdx === licences[0].spdx);
+  if (allSame) {
+    // One licence covering several parts: cite it once and name the parts.
+    const licence = licences[0];
+    const item = el("li");
+    const link = el("a", "", licenceLabel(licence));
+    link.href = licence.file;
+    link.title = licence.name;
+    item.append(link);
+    const parts = licences.map((l) => l.part).join(", ");
+    item.append(el("span", "licence-part", ` (${parts})`));
+    list.append(item);
+    return list;
+  }
   for (const licence of licences) {
     const item = el("li");
-    if (!allSame && licence.part !== "whole") {
+    if (licence.part !== "whole") {
       const part = el("span", "licence-part", `${licence.part}: `);
       item.append(part);
     }
@@ -67,12 +82,6 @@ function renderLicences(font) {
     link.title = licence.name;
     item.append(link);
     list.append(item);
-  }
-  if (allSame) {
-    const parts = licences.map((l) => l.part).join(", ");
-    const item = list.firstElementChild;
-    const note = el("span", "licence-part", ` (${parts})`);
-    item.append(note);
   }
   return list;
 }
