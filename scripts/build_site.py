@@ -407,6 +407,16 @@ def render_font_page(font: dict, parts: tuple[str, str, str]) -> str:
         for l in font["licenses"]
     )
     anchor = "analog" if analog else "msp-osd"
+    if analog:
+        about = (
+            "A MAX7456 .mcm font for analog FPV flight controllers running Betaflight. "
+            "Upload it with the Font Manager in the OSD tab."
+        )
+        more = '<a href="../index.html">More analog FPV fonts</a>'
+    else:
+        sizes = " and ".join("×".join(map(str, f["encoding"]["cell"])) for f in font["files"])
+        about = f"A PNG font sheet for HD digital FPV in Betaflight's symbol layout, with {sizes} glyphs."
+        more = '<a href="../hd.html">More HD FPV fonts</a>'
     return f"""<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
@@ -430,7 +440,7 @@ def render_font_page(font: dict, parts: tuple[str, str, str]) -> str:
   <main id="main" class="wrap">
     <section class="intro">
       <h1>{esc(font['name'])}</h1>
-      <p>{esc(kind)} OSD font by {esc(font['author'])}.</p>
+      <p>{esc(kind)} FPV OSD font by {esc(font['author'])}. {esc(about)}</p>
     </section>
     <div class="downloads">
 {downloads}    </div>
@@ -441,6 +451,7 @@ def render_font_page(font: dict, parts: tuple[str, str, str]) -> str:
     </dl>
     <div class="font-previews">
 {figures}    </div>
+    <p>{more}</p>
   </main>
 
 {footer}  <script type="module" src="../js/theme.js?v=3"></script>
