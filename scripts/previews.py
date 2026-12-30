@@ -6,9 +6,9 @@ grid scaled 2x with nearest-neighbour to 720x576; HD fonts use a 53x20 grid at
 native cell size (36x54 -> 1908x1080, 24x36 -> 1272x720).
 
 Glyphs are drawn with their own pixels and alpha, so colours in HD PNG sheets
-(and symbols in analog fonts) are preserved. Scene previews are composited
-over optional backdrop images in assets/backgrounds/ (a flat dark panel is
-used when no backdrop is present).
+(and symbols in analog fonts) are preserved. Previews are composited over
+optional backdrop images in assets/backgrounds/ (a flat dark panel is used
+when no backdrop is present).
 """
 
 from __future__ import annotations
@@ -415,9 +415,7 @@ def render_preview(
     else:
         raise ValueError(f"Unknown gallery {gallery!r}.")
     scene = SCENES_BY_ID[scene_id]
-    background = None
-    if scene["kind"] == "scene":
-        background = _load_background(find_background(background_dir, scene_id, gallery))
+    background = _load_background(find_background(background_dir, scene_id, gallery))
     return render_osd_screen(
         page,
         cell,

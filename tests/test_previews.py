@@ -229,11 +229,11 @@ class BackgroundTests(unittest.TestCase):
             self.assertEqual(find_background(directory, "race", "analog"), None)
             self.assertIsNone(find_background(directory / "missing", "cruise", "analog"))
 
-    def test_default_backdrop_covers_every_scene(self):
+    def test_default_backdrop_covers_every_preview(self):
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)
             (directory / "default.webp").write_bytes(b"")
-            for scene_id in ("cruise", "long-range", "race"):
+            for scene_id in SCENE_IDS:
                 with self.subTest(scene=scene_id):
                     self.assertEqual(
                         find_background(directory, scene_id, "analog"),
@@ -271,12 +271,12 @@ class BackgroundTests(unittest.TestCase):
             image = render_hd_preview(font, "cruise", directory)
             self.assertEqual(image.getpixel((0, 0)), dimmed((10, 200, 10)))
 
-    def test_default_backdrop_is_used_for_scenes(self):
+    def test_default_backdrop_is_used_for_every_preview(self):
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)
             Image.new("RGB", (160, 90), (40, 160, 40)).save(directory / "default.png")
             font = parse_mcm((STOCK_DIR / "bold.mcm").read_bytes())
-            for scene_id in ("cruise", "long-range", "race"):
+            for scene_id in SCENE_IDS:
                 with self.subTest(scene=scene_id):
                     image = render_analog_preview(font, scene_id, directory)
                     self.assertEqual(image.getpixel((0, 0)), dimmed((40, 160, 40)))
@@ -286,13 +286,13 @@ class BackgroundTests(unittest.TestCase):
         image = render_analog_preview(font, "cover")
         self.assertEqual(image.getpixel((0, 0)), BACKGROUND)
 
-    def test_cover_ignores_backdrops(self):
+    def test_cover_uses_default_backdrop(self):
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)
             Image.new("RGB", (160, 90), (200, 30, 30)).save(directory / "default.png")
             font = parse_mcm((STOCK_DIR / "bold.mcm").read_bytes())
             image = render_analog_preview(font, "cover", directory)
-            self.assertEqual(image.getpixel((0, 0)), BACKGROUND)
+            self.assertEqual(image.getpixel((0, 0)), dimmed((200, 30, 30)))
 
 
 def hd_font(width, height, colour=(255, 255, 255, 255)):

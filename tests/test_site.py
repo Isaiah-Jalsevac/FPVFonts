@@ -200,19 +200,24 @@ class TempSiteTests(unittest.TestCase):
         self.assertEqual(check_outputs(self.root, index, previews), [])
         self.assertEqual(write_outputs(self.root, index, previews), [])
 
-    def test_background_changes_generated_scene_preview(self):
+    def test_background_changes_generated_previews(self):
         index, previews = build_index(self.root)
         write_outputs(self.root, index, previews)
-        preview_path = self.root / "previews" / "betaflight" / "bold-analog-cruise.png"
-        before = preview_path.read_bytes()
+        cruise = self.root / "previews" / "betaflight" / "bold-analog-cruise.png"
+        cover = self.root / "previews" / "betaflight" / "bold-analog-cover.png"
+        before_cruise = cruise.read_bytes()
+        before_cover = cover.read_bytes()
         backgrounds = self.root / "assets" / "backgrounds"
         backgrounds.mkdir(parents=True)
         Image.new("RGB", (64, 64), (1, 2, 3)).save(backgrounds / "cruise.png")
+        Image.new("RGB", (64, 64), (4, 5, 6)).save(backgrounds / "default.png")
         index2, previews2 = build_index(self.root)
         problems = check_outputs(self.root, index2, previews2)
         self.assertTrue(any("bold-analog-cruise.png" in p and "stale" in p for p in problems))
+        self.assertTrue(any("bold-analog-cover.png" in p and "stale" in p for p in problems))
         write_outputs(self.root, index2, previews2)
-        self.assertNotEqual(before, preview_path.read_bytes())
+        self.assertNotEqual(before_cruise, cruise.read_bytes())
+        self.assertNotEqual(before_cover, cover.read_bytes())
         self.assertEqual(check_outputs(self.root, index2, previews2), [])
 
     def test_check_detects_stale_index(self):
