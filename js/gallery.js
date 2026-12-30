@@ -251,7 +251,11 @@ function renderCard(font) {
 
   const body = el("div", "card-body");
   const heading = el("div", "card-heading");
-  heading.append(el("h2", "font-name", font.name));
+  const title = el("h2", "font-name");
+  const titleLink = el("a", "", font.name);
+  titleLink.href = `font/${font.id}.html`;
+  title.append(titleLink);
+  heading.append(title);
   body.append(heading);
   body.append(el("p", "byline", `by ${font.author}`));
 

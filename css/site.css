@@ -870,3 +870,51 @@ body.preview-open {
     scroll-behavior: auto;
   }
 }
+
+/* Font and install pages */
+
+.font-name a {
+  text-decoration: none;
+}
+
+.prose {
+  max-width: 1180px;
+}
+
+.prose h2 {
+  margin: 32px 0 8px;
+  font-size: 1.15rem;
+  font-family: var(--mono);
+}
+
+.prose p,
+.prose li {
+  max-width: 68ch;
+}
+
+.font-previews {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.font-previews figure {
+  margin: 0;
+}
+
+.font-previews figure:first-child {
+  grid-column: 1 / -1;
+}
+
+.font-previews img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+}
+
+.font-previews figcaption {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-family: var(--mono);
+}

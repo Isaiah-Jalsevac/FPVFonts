@@ -44,6 +44,8 @@ previews/<collection>/  Generated simulated-OSD preview PNGs (cover + scenes)
 assets/backgrounds/     Backdrops for previews (default.jpg is shared)
 assets/logos/           Logo SVG options (the header uses the reticle mark)
 data/fonts.json         Generated index (do not edit)
+install.html            How to install fonts on each video system
+font/                   Generated page per font (do not edit)
 licenses/               Licence texts
 sources/cc0/            Pinned CC0 source files used to build fonts/cc0/
 sources/vanta/          Vanta source scripts and provenance notes

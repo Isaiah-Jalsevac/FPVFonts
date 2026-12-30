@@ -17,6 +17,11 @@ from previews import (  # noqa: E402
     ANALOG_SCALE,
     BACKGROUND,
     BACKDROP_BRIGHTNESS,
+    ANALOG_COVER_SCALE,
+    COVER_COLS,
+    COVER_MARGIN,
+    COVER_ROWS_COUNT,
+    HD_COVER_SCALE,
     HD_COLS,
     HD_COVER,
     HD_MARGIN,
@@ -66,6 +71,16 @@ def column_for(align, text, cols, margin):
     return (cols - len(text)) // 2
 
 
+def cover_origin(cell, scale, size, text):
+    """Top-left pixel and scaled cell size of a text run on the cover."""
+    row, align, _ = next(item for item in ANALOG_COVER if item[2] == text)
+    col = column_for(align, text, COVER_COLS, COVER_MARGIN)
+    cw, ch = cell[0] * scale, cell[1] * scale
+    left = (size[0] - COVER_COLS * cw) // 2
+    top = (size[1] - COVER_ROWS_COUNT * ch) // 2
+    return left + col * cw, top + row * ch, cw
+
+
 class PreviewTests(unittest.TestCase):
     def test_analog_preview_sizes_and_scene_set(self):
         font = parse_mcm((STOCK_DIR / "bold.mcm").read_bytes())
@@ -94,17 +109,14 @@ class PreviewTests(unittest.TestCase):
         font = font_with_a(lambda x, y: (255, 255, 255, 255))
         image = render_analog_preview(font, "cover")
 
-        row, align, text = next(
-            item for item in ANALOG_COVER if item[2] == "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-        )
-        col = column_for(align, text, ANALOG_COLS, ANALOG_MARGIN)
-        x = (col * 12 + 5) * ANALOG_SCALE
-        y = (row * 18 + 9) * ANALOG_SCALE
+        x0, y0, cw = cover_origin(MCM_CELL, ANALOG_COVER_SCALE, image.size, "ABCDEFGHIJKLM")
+        x = x0 + 5 * ANALOG_COVER_SCALE
+        y = y0 + 9 * ANALOG_COVER_SCALE
         self.assertEqual(image.getpixel((x, y)), (255, 255, 255))
         # One cell to the left of the text is background.
-        self.assertEqual(image.getpixel(((col - 1) * 12 * ANALOG_SCALE + 5, y)), BACKGROUND)
+        self.assertEqual(image.getpixel((x - cw, y)), BACKGROUND)
         # The next 'B' cell is empty in this font (only 'A' was filled).
-        self.assertEqual(image.getpixel(((col + 1) * 12 * ANALOG_SCALE + 5, y)), BACKGROUND)
+        self.assertEqual(image.getpixel((x + cw, y)), BACKGROUND)
 
     def test_symbols_are_drawn(self):
         page = [create_glyph(12, 18) for _ in range(256)]
@@ -113,10 +125,10 @@ class PreviewTests(unittest.TestCase):
                 set_px(page[0x90], x, y, (255, 255, 255, 255))
         font = OsdFont(pages=[page])
         image = render_analog_preview(font, "cover")
-        row, align, text = next(item for item in ANALOG_COVER if len(item[2]) == 8 and item[2][0] == "\x90")
-        col = column_for(align, text, ANALOG_COLS, ANALOG_MARGIN)
-        x = (col * 12 + 5) * ANALOG_SCALE
-        y = (row * 18 + 9) * ANALOG_SCALE
+        text = next(item[2] for item in ANALOG_COVER if "\x90" in item[2])
+        x0, y0, cw = cover_origin(MCM_CELL, ANALOG_COVER_SCALE, image.size, text)
+        x = x0 + text.index("\x90") * cw + 5 * ANALOG_COVER_SCALE
+        y = y0 + 9 * ANALOG_COVER_SCALE
         self.assertEqual(image.getpixel((x, y)), (255, 255, 255))
 
     def test_compositing_black_white_and_transparency(self):
@@ -133,17 +145,13 @@ class PreviewTests(unittest.TestCase):
 
         font = font_with_a(pattern)
         image = render_analog_preview(font, "cover")
-        row, align, text = next(
-            item for item in ANALOG_COVER if item[2] == "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-        )
-        col = column_for(align, text, ANALOG_COLS, ANALOG_MARGIN)
-        base_x = (col * 12 + 0) * ANALOG_SCALE
-        base_y = (row * 18 + 0) * ANALOG_SCALE
+        x0, y0, cw = cover_origin(MCM_CELL, ANALOG_COVER_SCALE, image.size, "ABCDEFGHIJKLM")
+        base_x, base_y = x0, y0
         self.assertEqual(image.getpixel((base_x, base_y)), (0, 0, 0))
         self.assertEqual(image.getpixel((base_x + 1, base_y + 1)), (0, 0, 0))
-        self.assertEqual(image.getpixel((base_x + 1 * ANALOG_SCALE, base_y)), BACKGROUND)
-        self.assertEqual(image.getpixel((base_x + 2 * ANALOG_SCALE, base_y)), (255, 255, 255))
-        self.assertEqual(image.getpixel((base_x + 3 * ANALOG_SCALE, base_y)), BACKGROUND)
+        self.assertEqual(image.getpixel((base_x + 1 * ANALOG_COVER_SCALE, base_y)), BACKGROUND)
+        self.assertEqual(image.getpixel((base_x + 2 * ANALOG_COVER_SCALE, base_y)), (255, 255, 255))
+        self.assertEqual(image.getpixel((base_x + 3 * ANALOG_COVER_SCALE, base_y)), BACKGROUND)
 
     def test_semi_transparent_pixel_blends_over_background(self):
         def pattern(x, y):
@@ -153,12 +161,8 @@ class PreviewTests(unittest.TestCase):
 
         font = font_with_a(pattern)
         image = render_analog_preview(font, "cover")
-        row, align, text = next(
-            item for item in ANALOG_COVER if item[2] == "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-        )
-        col = column_for(align, text, ANALOG_COLS, ANALOG_MARGIN)
-        base_x = (col * 12) * ANALOG_SCALE
-        base_y = (row * 18) * ANALOG_SCALE
+        x0, y0, cw = cover_origin(MCM_CELL, ANALOG_COVER_SCALE, image.size, "ABCDEFGHIJKLM")
+        base_x, base_y = x0, y0
         expected = (255 * 128 + BACKGROUND[0] * 127 + 127) // 255
         pixel = image.getpixel((base_x, base_y))
         self.assertLessEqual(abs(pixel[0] - expected), 1)
@@ -317,24 +321,17 @@ class HdPreviewTests(unittest.TestCase):
     def test_hd_text_drawn_at_layout_position(self):
         cell = (36, 54)
         image = render_hd_preview(hd_font(*cell), "cover")
-        row, align, text = next(
-            item for item in HD_COVER if item[2] == "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-        )
-        col = column_for(align, text, HD_COLS, HD_MARGIN)
-        x = col * cell[0] + 5
-        y = row * cell[1] + 5
+        x0, y0, cw = cover_origin(cell, HD_COVER_SCALE, image.size, "ABCDEFGHIJKLM")
+        x, y = x0 + 5, y0 + 5
         self.assertEqual(image.getpixel((x, y)), (255, 255, 255))
-        self.assertEqual(image.getpixel(((col - 1) * cell[0] + 5, y)), BACKGROUND)
+        self.assertEqual(image.getpixel((x - cw, y)), BACKGROUND)
 
     def test_hd_glyph_colour_is_preserved(self):
         cell = (36, 54)
         colour = (240, 40, 200, 255)
         image = render_hd_preview(hd_font(*cell, colour=colour), "cover")
-        row, align, text = next(
-            item for item in HD_COVER if item[2] == "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-        )
-        col = column_for(align, text, HD_COLS, HD_MARGIN)
-        self.assertEqual(image.getpixel((col * cell[0] + 5, row * cell[1] + 5)), colour[:3])
+        x0, y0, cw = cover_origin(cell, HD_COVER_SCALE, image.size, "ABCDEFGHIJKLM")
+        self.assertEqual(image.getpixel((x0 + 5, y0 + 5)), colour[:3])
 
     def test_cli_auto_detects_png_sheet(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -87,34 +87,20 @@ BATTERY_SCALE = "".join(batt(level) for level in range(8))
 
 # Layouts are lists of (row, align, text). Rows are zero-based; left/right
 # leave a small margin at the screen edge and centre is centred in the grid.
-ANALOG_COVER = [
-    (1, "left", SYM_RSSI + "98"),
-    (1, "right", batt(0) + "15.8" + SYM_VOLT),
-    (3, "centre", "FPVFONTS"),
-    (5, "centre", "ABCDEFGHIJKLMNOPQRSTUVWXYZ"),
-    (6, "centre", "0123456789 .,:;!?+-*/=<>()"),
-    (8, "left", SYM_THR + "62"),
-    (8, "centre", SYM_HOME + "120" + SYM_M),
-    (8, "right", "LQ 100"),
-    (10, "centre", BATTERY_SCALE),
-    (12, "left", "MODE ANGLE"),
-    (12, "right", "C" + SYM_TEMP + "31" + SYM_C),
-    (14, "centre", CROSSHAIR),
-]
+# The cover is a close-up: a small grid with large glyphs, so letterforms stay
+# readable on a gallery card or a phone.
+COVER_COLS = 15
+COVER_ROWS_COUNT = 6
+COVER_MARGIN = 1
+ANALOG_COVER_SCALE = 4
+HD_COVER_SCALE = 3
 
-HD_COVER = [
-    (2, "left", SYM_RSSI + "98"),
-    (2, "right", batt(0) + "15.8" + SYM_VOLT),
-    (4, "centre", "FPVFONTS"),
-    (6, "centre", "ABCDEFGHIJKLMNOPQRSTUVWXYZ"),
-    (7, "centre", "0123456789 .,:;!?+-*/=<>()"),
-    (10, "left", SYM_THR + "62"),
-    (10, "centre", SYM_HOME + "120" + SYM_M),
-    (10, "right", "LQ 100"),
-    (13, "centre", BATTERY_SCALE),
-    (16, "left", "MODE ANGLE"),
-    (16, "right", "C" + SYM_TEMP + "31" + SYM_C),
-    (18, "centre", CROSSHAIR),
+ANALOG_COVER = HD_COVER = [
+    (0, "centre", "ABCDEFGHIJKLM"),
+    (1, "centre", "NOPQRSTUVWXYZ"),
+    (2, "centre", "0123456789"),
+    (3, "centre", ".,:;!?+-*/=<>"),
+    (5, "centre", SYM_RSSI + "98 " + batt(0) + "15.8" + SYM_VOLT),
 ]
 
 ANALOG_CRUISE = [
@@ -338,6 +324,7 @@ def render_osd_screen(
     background: tuple[int, int, int] = BACKGROUND,
     margin: int = 1,
     background_image: Image.Image | None = None,
+    canvas_size: tuple[int, int] | None = None,
 ) -> Image.Image:
     """Compose glyphs onto an OSD-style screen and return an RGB image."""
     cw, ch = cell
@@ -351,6 +338,10 @@ def render_osd_screen(
     image = Image.frombytes("RGBA", (width, height), bytes(overlay))
     if scale != 1:
         image = image.resize((width * scale, height * scale), Image.Resampling.NEAREST)
+    if canvas_size is not None and canvas_size != image.size:
+        canvas = Image.new("RGBA", canvas_size, (0, 0, 0, 0))
+        canvas.paste(image, ((canvas_size[0] - image.width) // 2, (canvas_size[1] - image.height) // 2))
+        image = canvas
 
     if background_image is not None:
         base = ImageOps.fit(
@@ -415,6 +406,12 @@ def render_preview(
     else:
         raise ValueError(f"Unknown gallery {gallery!r}.")
     scene = SCENES_BY_ID[scene_id]
+    canvas_size = None
+    if scene["kind"] == "cover":
+        # Same image size as the scenes, with bigger glyphs centred in it.
+        canvas_size = (cols * cell[0] * scale, rows * cell[1] * scale)
+        cols, rows, margin = (COVER_COLS, COVER_ROWS_COUNT, COVER_MARGIN)
+        scale = ANALOG_COVER_SCALE if gallery == "analog" else HD_COVER_SCALE
     background = _load_background(find_background(background_dir, scene_id, gallery))
     return render_osd_screen(
         page,
@@ -425,6 +422,7 @@ def render_preview(
         scale=scale,
         margin=margin,
         background_image=background,
+        canvas_size=canvas_size,
     )
 
 
