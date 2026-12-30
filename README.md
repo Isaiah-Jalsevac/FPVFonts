@@ -41,7 +41,7 @@ js/png.js               PNG encode/decode helpers (CompressionStream / canvas)
 js/osd/                 Shared OSD glyph model, .mcm and PNG sheet I/O, conversion
 fonts/<collection>/     Font files + one <id>.json metadata file per font
 previews/<collection>/  Generated simulated-OSD preview PNGs (cover + scenes)
-assets/backgrounds/     Backdrops for scene previews (default.jpg is shared)
+assets/backgrounds/     Backdrops for previews (default.jpg is shared)
 assets/logos/           Logo SVG options (the header uses the reticle mark)
 data/fonts.json         Generated index (do not edit)
 licenses/               Licence texts
@@ -80,12 +80,13 @@ python3 -m http.server 8000
 
 Previews are generated for every font: one cover specimen plus three OSD scenes
 (`Cruise`, `Long range`, `Race`), each using the font's own glyphs, colours and
-symbols. Scene previews use the shared backdrop `assets/backgrounds/default.jpg`
+symbols. Previews use the shared backdrop `assets/backgrounds/default.jpg`
 (dimmed so the glyphs stay readable), which can be replaced per scene — see the
-README there. The cover always uses the flat dark panel.
+README there.
 
-The site is dark by default; the header toggle switches to the light theme and
-remembers the choice in `localStorage` (`fpvfonts-theme`).
+The site is dark by default; the single sun/moon icon button at the top right
+switches to the light theme and remembers the choice in `localStorage`
+(`fpvfonts-theme-v2`).
 
 The same tests and `build_site.py --check` run in GitHub Actions on every push
 to `main` and every pull request (`.github/workflows/validate.yml`).

@@ -1,14 +1,13 @@
 // Theme controller. Dark is the default; the toggle switches to the light
-// theme and the choice is stored under "fpvfonts-theme". An inline script in
+// theme and the choice is stored under "fpvfonts-theme-v2". An inline script in
 // each page's <head> applies the stored choice before first paint.
 
-const STORAGE_KEY = "fpvfonts-theme";
+const STORAGE_KEY = "fpvfonts-theme-v2";
 const DARK = "dark";
 const LIGHT = "light";
 
 const root = document.documentElement;
 const button = document.getElementById("theme-toggle");
-const label = document.getElementById("theme-toggle-label");
 const meta = document.querySelector('meta[name="theme-color"]');
 
 const COLOURS = { dark: "#191713", light: "#f4f2ec" };
@@ -37,11 +36,11 @@ function apply(theme) {
   root.dataset.theme = theme;
   if (meta) meta.setAttribute("content", COLOURS[theme]);
   if (!button) return;
-  // The toggle names the theme it switches to.
-  const next = theme === DARK ? "Light" : "Dark";
-  if (label) label.textContent = next;
-  button.setAttribute("aria-label", `Switch to ${next.toLowerCase()} theme`);
-  button.setAttribute("title", `Switch to ${next.toLowerCase()} theme`);
+  // The icon shows the current theme (sun in dark mode, moon in light mode);
+  // the label names the theme the button switches to.
+  const next = theme === DARK ? "light" : "dark";
+  button.setAttribute("aria-label", `Switch to ${next} theme`);
+  button.setAttribute("title", `Switch to ${next} theme`);
 }
 
 if (button) {

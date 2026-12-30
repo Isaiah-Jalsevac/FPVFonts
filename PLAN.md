@@ -57,7 +57,7 @@ no framework, no build step, no server, no tracking.
 ├── fonts/
 │   └── <collection>/           font files + one <id>.json metadata file each
 ├── previews/<collection>/      generated simulated-OSD preview PNGs (cover + scenes)
-├── assets/backgrounds/         scene backdrop images (default.jpg is shared)
+├── assets/backgrounds/         preview backdrop images (default.jpg is shared)
 ├── assets/logos/               logo SVG options
 ├── licenses/                   licence texts (GPL-3.0, CC0, CC-BY-SA-4.0, Vanta, ...)
 ├── sources/                    pinned upstream sources + provenance notes
@@ -237,11 +237,11 @@ scenes — `Cruise`, `Long range` and `Race` — with layouts matching 30×16 an
 - Layouts use Betaflight symbols (RSSI, battery, voltage, altitude, speed, timer,
   throttle, home, satellites, crosshair, ...) plus the uppercase ASCII every font
   carries. Text is validated against all fonts in the repo.
-- Scene previews composite over backdrops in `assets/backgrounds/`:
+- Previews composite over backdrops in `assets/backgrounds/`:
   `<scene>-<gallery>.<ext>` takes priority over `<scene>.<ext>`, then `default.<ext>`
   (PNG/JPEG/WebP), centre-cropped to the preview size and dimmed to 50% brightness
   so glyphs stay readable. `default.jpg` is the shared backdrop; without one the
-  panel is flat `#202020`. The cover always uses the flat panel.
+  panel is flat `#202020`.
 - Preview files are committed; `build_site.py --check` fails in CI if they are stale.
 - Gallery cards show the cover image (`<img>`, lazy-loaded) plus three scene
   thumbnails; clicking any opens an accessible popup with Previous/Next, arrow keys,
@@ -251,8 +251,9 @@ scenes — `Cruise`, `Long range` and `Race` — with layouts matching 30×16 an
 
 - **Shared header:** reticle logo mark + `FPVFonts` wordmark (monospace), links:
   Analog, HD, Convert, Contribute (GitHub `CONTRIBUTING.md`), GitHub, and a
-  dark/light theme toggle at the right. Larger padding and type than v1; relative
-  links, wraps on small screens. Alternative clean marks (pixel-cell F, signal
+  single sun/moon icon theme toggle at the top right (sun in dark mode, moon in
+  light mode). Larger padding and type than v1; relative links, wraps on small
+  screens. Alternative clean marks (pixel-cell F, signal
   bars) live in `assets/logos/`.
 - **`index.html` — Analog gallery:** search field (filters on name, author, licence,
   firmware; case-insensitive, live), list of analog fonts. Each card: cover image
