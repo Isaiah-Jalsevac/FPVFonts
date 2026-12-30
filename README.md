@@ -1,6 +1,6 @@
 # FPVFonts
 
-A free, static site for browsing, previewing and downloading FPV OSD fonts in
+A free, static site for browsing, previewing and downloading open source FPV OSD fonts in
 Betaflight's symbol layout. Plain HTML, CSS and JavaScript on GitHub Pages:
 no framework, no build step, no server, no tracking.
 
