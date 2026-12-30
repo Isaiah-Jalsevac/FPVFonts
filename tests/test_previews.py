@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageEnhance
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -16,6 +16,7 @@ from previews import (  # noqa: E402
     ANALOG_ROWS_COUNT,
     ANALOG_SCALE,
     BACKGROUND,
+    BACKDROP_BRIGHTNESS,
     HD_COLS,
     HD_COVER,
     HD_MARGIN,
@@ -49,6 +50,12 @@ def font_with_a(pattern, cell=(12, 18)):
             if rgba is not None:
                 set_px(glyph, x, y, rgba)
     return OsdFont(pages=[page])
+
+
+def dimmed(colour):
+    """A backdrop colour after the generator dims it for readability."""
+    base = Image.new("RGB", (1, 1), colour)
+    return ImageEnhance.Brightness(base).enhance(BACKDROP_BRIGHTNESS).getpixel((0, 0))
 
 
 def column_for(align, text, cols, margin):
@@ -222,14 +229,27 @@ class BackgroundTests(unittest.TestCase):
             self.assertEqual(find_background(directory, "race", "analog"), None)
             self.assertIsNone(find_background(directory / "missing", "cruise", "analog"))
 
+    def test_default_backdrop_covers_every_scene(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            (directory / "default.webp").write_bytes(b"")
+            for scene_id in ("cruise", "long-range", "race"):
+                with self.subTest(scene=scene_id):
+                    self.assertEqual(
+                        find_background(directory, scene_id, "analog"),
+                        directory / "default.webp",
+                    )
+
     def test_background_composites_behind_glyphs(self):
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)
-            Image.new("RGB", (320, 240), (10, 120, 200)).save(directory / "cruise.png")
+            Image.new("RGB", (320, 240), (20, 120, 200)).save(directory / "cruise.png")
             font = parse_mcm((STOCK_DIR / "bold.mcm").read_bytes())
             image = render_analog_preview(font, "cruise", directory)
-            # Top-left corner has no glyphs, so the backdrop shows through.
-            self.assertEqual(image.getpixel((0, 0)), (10, 120, 200))
+            # Top-left corner has no glyphs, so the dimmed backdrop shows through.
+            expected = dimmed((20, 120, 200))
+            self.assertEqual(image.getpixel((0, 0)), expected)
+            self.assertLess(expected[0], 20)
             # A white pixel from 'A' (row 1, left margin) is drawn over the backdrop.
             glyph = font.pages[0][ord("A")]
             for y in range(glyph.height):
@@ -249,12 +269,30 @@ class BackgroundTests(unittest.TestCase):
             Image.new("RGB", (160, 90), (10, 200, 10)).save(directory / "cruise-hd.png")
             font = hd_font(36, 54)
             image = render_hd_preview(font, "cruise", directory)
-            self.assertEqual(image.getpixel((0, 0)), (10, 200, 10))
+            self.assertEqual(image.getpixel((0, 0)), dimmed((10, 200, 10)))
+
+    def test_default_backdrop_is_used_for_scenes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            Image.new("RGB", (160, 90), (40, 160, 40)).save(directory / "default.png")
+            font = parse_mcm((STOCK_DIR / "bold.mcm").read_bytes())
+            for scene_id in ("cruise", "long-range", "race"):
+                with self.subTest(scene=scene_id):
+                    image = render_analog_preview(font, scene_id, directory)
+                    self.assertEqual(image.getpixel((0, 0)), dimmed((40, 160, 40)))
 
     def test_cover_without_background_stays_flat(self):
         font = parse_mcm((STOCK_DIR / "bold.mcm").read_bytes())
         image = render_analog_preview(font, "cover")
         self.assertEqual(image.getpixel((0, 0)), BACKGROUND)
+
+    def test_cover_ignores_backdrops(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            Image.new("RGB", (160, 90), (200, 30, 30)).save(directory / "default.png")
+            font = parse_mcm((STOCK_DIR / "bold.mcm").read_bytes())
+            image = render_analog_preview(font, "cover", directory)
+            self.assertEqual(image.getpixel((0, 0)), BACKGROUND)
 
 
 def hd_font(width, height, colour=(255, 255, 255, 255)):

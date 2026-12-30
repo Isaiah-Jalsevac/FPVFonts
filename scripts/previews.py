@@ -16,7 +16,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageEnhance, ImageOps
 
 from osdlib import (
     MCM_CELL,
@@ -30,6 +30,9 @@ from osdlib import (
 
 BACKGROUND = (32, 32, 32)
 BACKGROUND_EXTENSIONS = (".png", ".jpg", ".jpeg", ".webp")
+# Backdrops are dimmed so the font's own glyphs stay readable over them.
+BACKDROP_BRIGHTNESS = 0.5
+DEFAULT_BACKDROP_STEM = "default"
 
 ANALOG_COLS = 30
 ANALOG_ROWS_COUNT = 16
@@ -367,13 +370,13 @@ def find_background(
     scene_id: str,
     gallery: str,
 ) -> Path | None:
-    """Find an optional backdrop: <scene>-<gallery>.* then <scene>.*."""
+    """Find an optional backdrop: <scene>-<gallery>.*, <scene>.*, default.*."""
     if background_dir is None:
         return None
     directory = Path(background_dir)
     if not directory.is_dir():
         return None
-    for stem in (f"{scene_id}-{gallery}", scene_id):
+    for stem in (f"{scene_id}-{gallery}", scene_id, DEFAULT_BACKDROP_STEM):
         for ext in BACKGROUND_EXTENSIONS:
             candidate = directory / f"{stem}{ext}"
             if candidate.is_file():
@@ -385,7 +388,7 @@ def _load_background(path: Path | None) -> Image.Image | None:
     if path is None:
         return None
     with Image.open(path) as image:
-        return image.convert("RGB")
+        return ImageEnhance.Brightness(image.convert("RGB")).enhance(BACKDROP_BRIGHTNESS)
 
 
 def render_preview(
@@ -412,7 +415,9 @@ def render_preview(
     else:
         raise ValueError(f"Unknown gallery {gallery!r}.")
     scene = SCENES_BY_ID[scene_id]
-    background = _load_background(find_background(background_dir, scene_id, gallery))
+    background = None
+    if scene["kind"] == "scene":
+        background = _load_background(find_background(background_dir, scene_id, gallery))
     return render_osd_screen(
         page,
         cell,

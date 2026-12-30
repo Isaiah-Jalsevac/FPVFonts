@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .DS_Store
 node_modules/
+
+# Reference images pasted into the repo root
+Pasted image*.png
