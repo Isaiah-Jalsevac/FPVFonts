@@ -49,7 +49,7 @@ class RepoSiteTests(unittest.TestCase):
         self.assertEqual(check_outputs(ROOT, index, previews), [])
 
         collections = {font["collection"] for font in fonts}
-        self.assertEqual(collections, {"betaflight", "cc0", "vanta"})
+        self.assertEqual(collections, {"betaflight", "cc0", "material", "vanta"})
         for font in fonts:
             with self.subTest(font=font["id"]):
                 self.assertEqual(font["firmware"], ["betaflight"])
@@ -101,33 +101,38 @@ class RepoSiteTests(unittest.TestCase):
                 for licence in font["licenses"]:
                     self.assertTrue((ROOT / licence["file"]).is_file())
                     self.assertTrue(licence["source"].startswith("https://"))
-                self.assertIn(font["source"]["commit"], font["source"]["url"])
+                if "commit" in font["source"]:
+                    self.assertIn(font["source"]["commit"], font["source"]["url"])
+                else:
+                    # A release-pinned source (no source commit in the URL).
+                    self.assertIn("/releases/tag/", font["source"]["url"])
 
         betaflight = [f for f in fonts if f["collection"] == "betaflight"]
-        self.assertEqual(len(betaflight), 11)
-        analog = [f for f in betaflight if "analog" in f["galleries"]]
-        self.assertEqual(len(analog), 10)
-        for font in analog:
+        self.assertEqual(len(betaflight), 10)
+        self.assertTrue(all(f["galleries"] == ["analog"] for f in betaflight))
+        for font in betaflight:
             licences = font["licenses"]
             self.assertEqual(len(licences), 1)
             self.assertEqual(licences[0]["part"], "whole")
             self.assertEqual(licences[0]["spdx"], "GPL-3.0-or-later")
 
-        hd = [f for f in betaflight if "hd" in f["galleries"]]
-        self.assertEqual([f["id"] for f in hd], ["betaflight-unify-europa"])
-        unify = hd[0]
-        self.assertEqual(unify["licenses"][0]["spdx"], "GPL-3.0-only")
-        encodings = sorted(entry["encoding"]["cell"] for entry in unify["files"])
+        material = [f for f in fonts if f["collection"] == "material"]
+        self.assertEqual([f["id"] for f in material], ["material-osd"])
+        material_osd = material[0]
+        self.assertEqual(material_osd["author"], "Dan (Knifa)")
+        self.assertEqual(material_osd["galleries"], ["hd"])
+        self.assertEqual(material_osd["licenses"][0]["spdx"], "CC-BY-SA-4.0")
+        encodings = sorted(entry["encoding"]["cell"] for entry in material_osd["files"])
         self.assertEqual(encodings, [[24, 36], [36, 54]])
-        for entry in unify["files"]:
-            self.assertEqual(entry["encoding"]["pages"], 4)
+        for entry in material_osd["files"]:
+            self.assertEqual(entry["encoding"]["pages"], 1)
         self.assertEqual(
-            [p["path"] for p in unify["previews"]],
+            [p["path"] for p in material_osd["previews"]],
             [
-                "previews/betaflight/unify-europa-36x54-hd-cover.png",
-                "previews/betaflight/unify-europa-36x54-hd-cruise.png",
-                "previews/betaflight/unify-europa-36x54-hd-long-range.png",
-                "previews/betaflight/unify-europa-36x54-hd-race.png",
+                "previews/material/material-osd-36x54-hd-cover.png",
+                "previews/material/material-osd-36x54-hd-cruise.png",
+                "previews/material/material-osd-36x54-hd-long-range.png",
+                "previews/material/material-osd-36x54-hd-race.png",
             ],
         )
 

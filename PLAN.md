@@ -50,15 +50,17 @@ no framework, no build step, no server, no tracking.
 │   │   ├── pngsheet.js         PNG sheet read (RGBA in) / write (RGBA sheet out)
 │   │   └── convert.js          format detection, conversion orchestration, warnings
 │   ├── png.js                  browser PNG encode/decode (canvas / CompressionStream)
-│   ├── gallery.js              fetch data/fonts.json, render cards, search
+│   ├── gallery.js              fetch data/fonts.json, render cards, search, popup
+│   ├── theme.js                dark/light theme toggle (localStorage)
 │   └── convert.js              convert.html controller (file input, download)
 ├── data/fonts.json             generated index (do not hand-edit)
 ├── fonts/
 │   └── <collection>/           font files + one <id>.json metadata file each
 ├── previews/<collection>/      generated simulated-OSD preview PNGs (cover + scenes)
-├── assets/backgrounds/         optional scene backdrop images
+├── assets/backgrounds/         scene backdrop images (default.jpg is shared)
 ├── assets/logos/               logo SVG options
-├── licenses/                   licence texts (GPL-3.0, CC0, Vanta, ...)
+├── licenses/                   licence texts (GPL-3.0, CC0, CC-BY-SA-4.0, Vanta, ...)
+├── sources/                    pinned upstream sources + provenance notes
 ├── scripts/
 │   ├── osdlib.py               Python read/write for .mcm and PNG sheets
 │   ├── previews.py             simulated-OSD preview renderer
@@ -235,10 +237,11 @@ scenes — `Cruise`, `Long range` and `Race` — with layouts matching 30×16 an
 - Layouts use Betaflight symbols (RSSI, battery, voltage, altitude, speed, timer,
   throttle, home, satellites, crosshair, ...) plus the uppercase ASCII every font
   carries. Text is validated against all fonts in the repo.
-- Scene previews can composite over optional backdrops in `assets/backgrounds/`:
-  `<scene>-<gallery>.<ext>` takes priority over `<scene>.<ext>` (PNG/JPEG/WebP),
-  centre-cropped to the preview size. Without a backdrop the panel is flat `#202020`.
-  The cover always uses the flat panel.
+- Scene previews composite over backdrops in `assets/backgrounds/`:
+  `<scene>-<gallery>.<ext>` takes priority over `<scene>.<ext>`, then `default.<ext>`
+  (PNG/JPEG/WebP), centre-cropped to the preview size and dimmed to 50% brightness
+  so glyphs stay readable. `default.jpg` is the shared backdrop; without one the
+  panel is flat `#202020`. The cover always uses the flat panel.
 - Preview files are committed; `build_site.py --check` fails in CI if they are stale.
 - Gallery cards show the cover image (`<img>`, lazy-loaded) plus three scene
   thumbnails; clicking any opens an accessible popup with Previous/Next, arrow keys,
@@ -247,9 +250,10 @@ scenes — `Cruise`, `Long range` and `Race` — with layouts matching 30×16 an
 ## 5. Pages and interface
 
 - **Shared header:** reticle logo mark + `FPVFonts` wordmark (monospace), links:
-  Analog, HD, Convert, Contribute (GitHub `CONTRIBUTING.md`), GitHub. Larger
-  padding and type than v1; relative links, wraps on small screens. Alternative
-  clean marks (pixel-cell F, signal bars) live in `assets/logos/`.
+  Analog, HD, Convert, Contribute (GitHub `CONTRIBUTING.md`), GitHub, and a
+  dark/light theme toggle at the right. Larger padding and type than v1; relative
+  links, wraps on small screens. Alternative clean marks (pixel-cell F, signal
+  bars) live in `assets/logos/`.
 - **`index.html` — Analog gallery:** search field (filters on name, author, licence,
   firmware; case-insensitive, live), list of analog fonts. Each card: cover image
   plus three clickable scene thumbnails, name (monospace), author, licence label(s),
@@ -264,9 +268,11 @@ scenes — `Cruise`, `Long range` and `Race` — with layouts matching 30×16 an
   4. warnings shown before converting (e.g. HD→analog colour/detail loss; only page 1
      kept for PNG→MCM);
   5. Convert → result summary + download link. Errors are shown in a plain alert box.
-- **Styling:** system sans-serif body, monospace headings/font names; off-white
-  background, near-black text, one muted accent; 1px borders; square corners; no
-  gradients, glows, glass, shadows, scanlines, emoji or hero section. Responsive CSS
+- **Styling:** system sans-serif body, monospace headings/font names; dark theme by
+  default (warm near-black background, warm off-white text) with a light theme from
+  the header toggle, stored in `localStorage` and applied before first paint; muted
+  earthy palette with one accent colour; 1px borders; square corners; no gradients,
+  glows, glass, shadows, scanlines, emoji or hero section. Responsive CSS
   grid for cards; visible focus outlines; semantic landmarks; labels tied to inputs;
   results/warnings announced with `aria-live="polite"`.
 - **Fonts included:**
@@ -274,6 +280,8 @@ scenes — `Cruise`, `Long range` and `Race` — with layouts matching 30×16 an
     pinned to one commit);
   - a small curated set of CC0 fonts, only after confirming CC0 on each original
     source page; letters/icons licence recorded separately;
+  - Material OSD (CC-BY-SA 4.0, generated fonts from `Knifa/material-osd` release
+    `v0.0.4`, provenance in `sources/material-osd/`);
   - Vanta, supplied by you (betaflight files only, INAV files excluded).
 
 ## 6. Tests

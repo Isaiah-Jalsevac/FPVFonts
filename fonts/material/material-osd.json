@@ -1,0 +1,33 @@
+{
+  "id": "material-osd",
+  "name": "Material OSD",
+  "collection": "material",
+  "author": "Dan (Knifa)",
+  "firmware": [
+    "betaflight"
+  ],
+  "layout": "betaflight",
+  "source": {
+    "label": "Knifa/material-osd",
+    "url": "https://github.com/Knifa/material-osd/releases/tag/v0.0.4"
+  },
+  "licenses": [
+    {
+      "part": "whole",
+      "spdx": "CC-BY-SA-4.0",
+      "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "file": "licenses/CC-BY-SA-4.0.txt",
+      "source": "https://github.com/Knifa/material-osd/blob/main/README.md"
+    }
+  ],
+  "files": [
+    {
+      "path": "fonts/material/material-osd-36x54.png",
+      "format": "png"
+    },
+    {
+      "path": "fonts/material/material-osd-24x36.png",
+      "format": "png"
+    }
+  ]
+}

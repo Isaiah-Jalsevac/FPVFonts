@@ -25,8 +25,8 @@ import { encodePngRgba } from "../js/png.js";
 import { decodeRgbaPng } from "./png_helper.mjs";
 
 const BOLD_URL = new URL("../fonts/betaflight/bold.mcm", import.meta.url);
-const UNIFY_36_URL = new URL("../fonts/betaflight/unify-europa-36x54.png", import.meta.url);
-const UNIFY_24_URL = new URL("../fonts/betaflight/unify-europa-24x36.png", import.meta.url);
+const HD_36_URL = new URL("../fonts/material/material-osd-36x54.png", import.meta.url);
+const HD_24_URL = new URL("../fonts/material/material-osd-24x36.png", import.meta.url);
 
 const nodeDecode = (bytes) => decodeRgbaPng(bytes);
 
@@ -60,7 +60,7 @@ function expectFormatError(fn, message) {
 
 test("detectFormat reads magic bytes, not names", () => {
   assert.equal(detectFormat(bytesOf(BOLD_URL)), "mcm");
-  assert.equal(detectFormat(bytesOf(UNIFY_36_URL)), "png");
+  assert.equal(detectFormat(bytesOf(HD_36_URL)), "png");
   assert.equal(detectFormat(new TextEncoder().encode("hello world")), "unknown");
   assert.equal(detectFormat(new Uint8Array(0)), "unknown");
   assert.equal(detectFormat(new Uint8Array([0x4d, 0x41])), "unknown");
@@ -254,20 +254,19 @@ test("MCM -> MCM re-encodes with the same visible pixels", async () => {
   assert.deepEqual(result.bytes, writeMcm(parseMcm(original)));
 });
 
-test("36x54 4-page PNG -> MCM warns, keeps page 1 and quantises", async () => {
-  const raw = bytesOf(UNIFY_36_URL);
+test("36x54 PNG -> MCM warns about colour loss and quantises", async () => {
+  const raw = bytesOf(HD_36_URL);
   const source = await readFont(raw, { decodePng: nodeDecode });
   assert.equal(source.format, "png");
   assert.equal(source.cellWidth, 36);
   assert.equal(source.cellHeight, 54);
-  assert.equal(source.pages, 4);
+  assert.equal(source.pages, 1);
 
   const result = await convertFont(source, "mcm");
   assert.equal(result.filename, "converted.mcm");
   assert.equal(result.mime, "application/octet-stream");
-  assert.equal(result.warnings.length, 2);
+  assert.equal(result.warnings.length, 1);
   assert.match(result.warnings[0], /HD to analog/);
-  assert.match(result.warnings[1], /3 extra pages are dropped/);
   assert.deepEqual(result.notes, []);
 
   const expected = writeMcm({ pages: [source.font.pages[0]] });
@@ -278,29 +277,29 @@ test("36x54 4-page PNG -> MCM warns, keeps page 1 and quantises", async () => {
   assert.deepEqual(writeMcm(parsed), expected);
 });
 
-test("PNG -> PNG resampling preserves all pages and matches sheet layout", async () => {
-  const source36 = await readFont(bytesOf(UNIFY_36_URL), { decodePng: nodeDecode });
+test("PNG -> PNG resampling matches the sheet layout", async () => {
+  const source36 = await readFont(bytesOf(HD_36_URL), { decodePng: nodeDecode });
+  assert.equal(source36.pages, 1);
   const to24 = await convertFont(source36, "png-24x36");
   assert.equal(to24.filename, "converted-24x36.png");
   assert.equal(to24.mime, "image/png");
   assert.deepEqual(to24.warnings, []);
   assert.match(to24.notes[0], /resampled from 36×54 to 24×36/);
-  assert.match(to24.notes[1], /All 4 pages are kept/);
   const decoded24 = nodeDecode(to24.bytes);
-  assert.equal(decoded24.width, 96);
+  assert.equal(decoded24.width, 24);
   assert.equal(decoded24.height, 9216);
   const expected24 = encodePngSheet(source36.font, 24, 36);
   assert.deepEqual(decoded24.data, expected24.data);
 
-  const source24 = await readFont(bytesOf(UNIFY_24_URL), { decodePng: nodeDecode });
+  const source24 = await readFont(bytesOf(HD_24_URL), { decodePng: nodeDecode });
   assert.equal(source24.format, "png");
   assert.equal(source24.cellWidth, 24);
-  assert.equal(source24.pages, 4);
+  assert.equal(source24.pages, 1);
   const to36 = await convertFont(source24, "png-36x54");
   assert.equal(to36.filename, "converted-36x54.png");
   assert.match(to36.notes[0], /resampled from 24×36 to 36×54/);
   const decoded36 = nodeDecode(to36.bytes);
-  assert.equal(decoded36.width, 144);
+  assert.equal(decoded36.width, 36);
   assert.equal(decoded36.height, 13824);
   const expected36 = encodePngSheet(source24.font, 36, 54);
   assert.deepEqual(decoded36.data, expected36.data);
@@ -310,6 +309,26 @@ test("PNG -> PNG resampling preserves all pages and matches sheet layout", async
   assert.match(same.notes[0], /Cell size unchanged/);
   const decodedSame = nodeDecode(same.bytes);
   assert.deepEqual(decodedSame.data, encodePngSheet(source24.font, 24, 36).data);
+});
+
+test("multi-page sheets keep every page for PNG and warn when written as MCM", async () => {
+  const twoPages = {
+    pages: [Array.from({ length: 256 }, () => createGlyph(36, 54)),
+            Array.from({ length: 256 }, () => createGlyph(36, 54))],
+  };
+  twoPages.pages[1][65].data.fill(255);
+  const sheet = await writePngSheet(twoPages, 36, 54);
+  const source = await readFont(sheet, { decodePng: nodeDecode });
+  assert.equal(source.pages, 2);
+
+  const toMcm = await convertFont(source, "mcm");
+  assert.equal(toMcm.warnings.length, 2);
+  assert.match(toMcm.warnings[1], /1 extra page is dropped/);
+  assert.deepEqual(toMcm.bytes, writeMcm({ pages: [source.font.pages[0]] }));
+
+  const toPng = await convertFont(source, "png-36x54");
+  assert.match(toPng.notes[1], /All 2 pages are kept/);
+  assert.equal(nodeDecode(toPng.bytes).width, 72);
 });
 
 test("PNG -> MCM quantisation uses alpha and luminance thresholds", async () => {

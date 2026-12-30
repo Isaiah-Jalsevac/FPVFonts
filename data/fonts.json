@@ -731,101 +731,6 @@
       ]
     },
     {
-      "id": "betaflight-unify-europa",
-      "name": "Unify Europa",
-      "collection": "betaflight",
-      "author": "SNEAKY_FPV",
-      "firmware": [
-        "betaflight"
-      ],
-      "layout": "betaflight",
-      "source": {
-        "label": "fpv-wtf/msp-osd",
-        "url": "https://github.com/fpv-wtf/msp-osd/tree/ef9d906cf43ac939799ef04287b19bfbd1bd968f/fonts",
-        "commit": "ef9d906cf43ac939799ef04287b19bfbd1bd968f"
-      },
-      "licenses": [
-        {
-          "part": "whole",
-          "spdx": "GPL-3.0-only",
-          "name": "GNU General Public License v3.0",
-          "file": "licenses/GPL-3.0.txt",
-          "source": "https://github.com/fpv-wtf/msp-osd/blob/ef9d906cf43ac939799ef04287b19bfbd1bd968f/LICENSE"
-        }
-      ],
-      "files": [
-        {
-          "path": "fonts/betaflight/unify-europa-36x54.png",
-          "format": "png",
-          "bytes": 309895,
-          "sha256": "dd5193242f990a267d2fadeac605ea017abe35eec15355f958afcf19ce02c0c2",
-          "encoding": {
-            "kind": "png",
-            "cell": [
-              36,
-              54
-            ],
-            "pages": 4
-          }
-        },
-        {
-          "path": "fonts/betaflight/unify-europa-24x36.png",
-          "format": "png",
-          "bytes": 264207,
-          "sha256": "0c399f02c61468478117ebc8bf5239cbe9dfd792e9742affbd6661d024381749",
-          "encoding": {
-            "kind": "png",
-            "cell": [
-              24,
-              36
-            ],
-            "pages": 4
-          }
-        }
-      ],
-      "galleries": [
-        "hd"
-      ],
-      "previews": [
-        {
-          "id": "cover",
-          "title": "Cover",
-          "kind": "cover",
-          "gallery": "hd",
-          "path": "previews/betaflight/unify-europa-36x54-hd-cover.png",
-          "width": 1908,
-          "height": 1080
-        },
-        {
-          "id": "cruise",
-          "title": "Cruise",
-          "kind": "scene",
-          "gallery": "hd",
-          "path": "previews/betaflight/unify-europa-36x54-hd-cruise.png",
-          "width": 1908,
-          "height": 1080
-        },
-        {
-          "id": "long-range",
-          "title": "Long range",
-          "kind": "scene",
-          "gallery": "hd",
-          "path": "previews/betaflight/unify-europa-36x54-hd-long-range.png",
-          "width": 1908,
-          "height": 1080
-        },
-        {
-          "id": "race",
-          "title": "Race",
-          "kind": "scene",
-          "gallery": "hd",
-          "path": "previews/betaflight/unify-europa-36x54-hd-race.png",
-          "width": 1908,
-          "height": 1080
-        }
-      ]
-    },
-    {
       "id": "betaflight-vision",
       "name": "Vision",
       "collection": "betaflight",
@@ -1431,6 +1336,100 @@
           "path": "previews/cc0/public-pixel-analog-race.png",
           "width": 720,
           "height": 576
+        }
+      ]
+    },
+    {
+      "id": "material-osd",
+      "name": "Material OSD",
+      "collection": "material",
+      "author": "Dan (Knifa)",
+      "firmware": [
+        "betaflight"
+      ],
+      "layout": "betaflight",
+      "source": {
+        "label": "Knifa/material-osd",
+        "url": "https://github.com/Knifa/material-osd/releases/tag/v0.0.4"
+      },
+      "licenses": [
+        {
+          "part": "whole",
+          "spdx": "CC-BY-SA-4.0",
+          "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+          "file": "licenses/CC-BY-SA-4.0.txt",
+          "source": "https://github.com/Knifa/material-osd/blob/main/README.md"
+        }
+      ],
+      "files": [
+        {
+          "path": "fonts/material/material-osd-36x54.png",
+          "format": "png",
+          "bytes": 78543,
+          "sha256": "3f27db1f893376b42955ea5f4c0f58490f68f1cfa49c2c11ba2ad7d21b0993b4",
+          "encoding": {
+            "kind": "png",
+            "cell": [
+              36,
+              54
+            ],
+            "pages": 1
+          }
+        },
+        {
+          "path": "fonts/material/material-osd-24x36.png",
+          "format": "png",
+          "bytes": 102734,
+          "sha256": "ec2196b87528699b67f19898a04cfb690edd820093cb2fecb1c6b29572755da7",
+          "encoding": {
+            "kind": "png",
+            "cell": [
+              24,
+              36
+            ],
+            "pages": 1
+          }
+        }
+      ],
+      "galleries": [
+        "hd"
+      ],
+      "previews": [
+        {
+          "id": "cover",
+          "title": "Cover",
+          "kind": "cover",
+          "gallery": "hd",
+          "path": "previews/material/material-osd-36x54-hd-cover.png",
+          "width": 1908,
+          "height": 1080
+        },
+        {
+          "id": "cruise",
+          "title": "Cruise",
+          "kind": "scene",
+          "gallery": "hd",
+          "path": "previews/material/material-osd-36x54-hd-cruise.png",
+          "width": 1908,
+          "height": 1080
+        },
+        {
+          "id": "long-range",
+          "title": "Long range",
+          "kind": "scene",
+          "gallery": "hd",
+          "path": "previews/material/material-osd-36x54-hd-long-range.png",
+          "width": 1908,
+          "height": 1080
+        },
+        {
+          "id": "race",
+          "title": "Race",
+          "kind": "scene",
+          "gallery": "hd",
+          "path": "previews/material/material-osd-36x54-hd-race.png",
+          "width": 1908,
+          "height": 1080
         }
       ]
     },
