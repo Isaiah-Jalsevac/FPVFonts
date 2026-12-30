@@ -341,6 +341,7 @@ def serialize_index(index: dict) -> str:
 
 
 GALLERY_PAGES = {"analog": "index.html", "hd": "hd.html"}
+SITE_URL = "https://isaiah-jalsevac.github.io/FPVFonts/"
 STATIC_RE = re.compile(r"(<!-- fonts:start -->\n).*?(<!-- fonts:end -->)", re.DOTALL)
 
 
@@ -356,13 +357,110 @@ def render_static_list(index: dict, gallery: str) -> str:
             label = ".mcm" if entry["format"] == "mcm" else f"{cell_w}×{cell_h} PNG"
             links.append(f'<a href="{html.escape(entry["path"])}" download>{label}</a>')
         items.append(
-            f"<li>{html.escape(font['name'])} by {html.escape(font['author'])}: {', '.join(links)}</li>\n"
+            '<li><a href="font/{}.html">{}</a> by {}: {}</li>\n'.format(
+                font["id"], html.escape(font["name"]), html.escape(font["author"]), ", ".join(links)
+            )
         )
     return '<ul class="static-fonts">\n' + "".join(items) + "</ul>\n"
 
 
+def _page_parts(index_html: str) -> tuple[str, str, str]:
+    """Reuse the theme script, header and footer of index.html one level down."""
+    parts = []
+    for pattern in (r"  <script>.*?</script>\n", r"  <header.*?</header>\n", r"  <footer.*?</footer>\n"):
+        match = re.search(pattern, index_html, re.DOTALL)
+        if match is None:
+            raise ValidationError("index.html: missing theme script, header or footer.")
+        block = match.group(0).replace(' aria-current="page"', "")
+        parts.append(re.sub(r'href="([a-z]+\.html)"', r'href="../\1"', block))
+    return parts[0], parts[1], parts[2]
+
+
+def render_font_page(font: dict, parts: tuple[str, str, str]) -> str:
+    script, header, footer = parts
+    esc = html.escape
+    analog = "analog" in font["galleries"]
+    kind = "Analog" if analog else "HD"
+    url = f"{SITE_URL}font/{font['id']}.html"
+    title = f"{font['name']}: {kind} FPV OSD Font | FPVFonts"
+    description = (
+        f"Preview and download {font['name']} by {font['author']}, "
+        f"a free {'analog' if analog else 'HD'} FPV OSD font for Betaflight."
+    )
+    cover = next(p for p in font["previews"] if p["kind"] == "cover")
+    figures = ""
+    for p in font["previews"]:
+        lazy = "" if p["kind"] == "cover" else ' loading="lazy"'
+        figures += (
+            f'      <figure><a href="../{p["path"]}"><img src="../{p["path"]}" width="{p["width"]}" '
+            f'height="{p["height"]}" alt="{esc(font["name"])} {esc(p["title"])} preview"{lazy}></a>'
+            f'<figcaption>{esc(p["title"])}</figcaption></figure>\n'
+        )
+    downloads = "".join(
+        f'      <a class="download" href="../{esc(f["path"])}" download>Download '
+        f'{".mcm" if f["format"] == "mcm" else "×".join(map(str, f["encoding"]["cell"])) + " PNG"}</a>\n'
+        for f in font["files"]
+    )
+    licences = ", ".join(
+        f'<a href="../{esc(l["file"])}">{esc(l["spdx"])}</a>'
+        + ("" if l["part"] == "whole" else f" ({esc(l['part'])})")
+        for l in font["licenses"]
+    )
+    anchor = "analog" if analog else "msp-osd"
+    return f"""<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(description)}">
+  <link rel="canonical" href="{url}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{esc(title)}">
+  <meta property="og:description" content="{esc(description)}">
+  <meta property="og:url" content="{url}">
+  <meta property="og:image" content="{SITE_URL}{cover['path']}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#191713">
+  <link rel="stylesheet" href="../css/site.css?v=6">
+{script}</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+{header}
+  <main id="main" class="wrap">
+    <section class="intro">
+      <h1>{esc(font['name'])}</h1>
+      <p>{esc(kind)} OSD font by {esc(font['author'])}.</p>
+    </section>
+    <div class="downloads">
+{downloads}    </div>
+    <p><a href="../install.html#{anchor}">How to install it</a></p>
+    <dl class="meta">
+      <dt>Licence</dt><dd>{licences}</dd>
+      <dt>Source</dt><dd><a href="{esc(font['source']['url'])}">{esc(font['source']['label'])}</a></dd>
+    </dl>
+    <div class="font-previews">
+{figures}    </div>
+  </main>
+
+{footer}  <script type="module" src="../js/theme.js?v=3"></script>
+</body>
+</html>
+"""
+
+
+def render_sitemap(index: dict) -> str:
+    paths = ["", "hd.html", "convert.html", "install.html"]
+    paths += [f"font/{font['id']}.html" for font in index["fonts"]]
+    urls = "".join(f"  <url>\n    <loc>{SITE_URL}{path}</loc>\n  </url>\n" for path in paths)
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n"
+    )
+
+
 def build_pages(root: Path, index: dict) -> dict[str, str]:
-    """Return the expected text of each gallery page that has list markers."""
+    """Return the expected text of every generated or partly generated page."""
     pages = {}
     for gallery, name in GALLERY_PAGES.items():
         path = root / name
@@ -372,7 +470,16 @@ def build_pages(root: Path, index: dict) -> dict[str, str]:
         pages[name] = STATIC_RE.sub(
             lambda m: m.group(1) + block + m.group(2), path.read_text(encoding="utf-8")
         )
+    if "index.html" in pages:
+        parts = _page_parts(pages["index.html"])
+        for font in index["fonts"]:
+            pages[f"font/{font['id']}.html"] = render_font_page(font, parts)
+        pages["sitemap.xml"] = render_sitemap(index)
     return pages
+
+
+def _read(path: Path) -> str | None:
+    return path.read_text(encoding="utf-8") if path.is_file() else None
 
 
 def write_outputs(root: Path, index: dict, previews: dict[str, Image.Image]) -> list[str]:
@@ -404,7 +511,8 @@ def write_outputs(root: Path, index: dict, previews: dict[str, Image.Image]) -> 
         data_path.write_text(index_text, encoding="utf-8")
         changed.append(data_rel)
     for rel, text in build_pages(root, index).items():
-        if (root / rel).read_text(encoding="utf-8") != text:
+        if _read(root / rel) != text:
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
             (root / rel).write_text(text, encoding="utf-8")
             changed.append(rel)
     return changed
@@ -440,9 +548,13 @@ def check_outputs(root: Path, index: dict, previews: dict[str, Image.Image]) -> 
         problems.append(f"{data_rel}: missing generated index (run python3 scripts/build_site.py).")
     elif data_path.read_text(encoding="utf-8") != expected:
         problems.append(f"{data_rel}: generated index is stale (run python3 scripts/build_site.py).")
-    for rel, text in build_pages(root, index).items():
-        if (root / rel).read_text(encoding="utf-8") != text:
-            problems.append(f"{rel}: font list is stale (run python3 scripts/build_site.py).")
+    pages = build_pages(root, index)
+    for rel, text in pages.items():
+        if _read(root / rel) != text:
+            problems.append(f"{rel}: generated page is stale (run python3 scripts/build_site.py).")
+    for path in sorted((root / "font").glob("*.html")):
+        if f"font/{path.name}" not in pages:
+            problems.append(f"font/{path.name}: no font metadata for this page; delete it.")
     return problems
 
 
