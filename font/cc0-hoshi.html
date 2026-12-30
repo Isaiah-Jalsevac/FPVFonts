@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://isaiah-jalsevac.github.io/FPVFonts/previews/cc0/hoshi-analog-cover.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#191713">
-  <link rel="stylesheet" href="../css/site.css?v=6">
+  <link rel="stylesheet" href="../css/site.css?v=7">
   <script>
     // Apply a stored light-theme choice before first paint; dark is the default.
     try {
@@ -76,27 +76,55 @@
       </button>
     </div>
   </header>
-
-  <main id="main" class="wrap">
+  <main id="main" class="wrap font-page">
     <section class="intro">
       <h1>Hoshi</h1>
-      <p>Analog FPV OSD font by devurandom. A MAX7456 .mcm font for analog FPV flight controllers running Betaflight. Upload it with the Font Manager in the OSD tab.</p>
     </section>
-    <div class="downloads">
+    <section class="font-preview-carousel" aria-label="Hoshi previews" data-font-name="Hoshi">
+      <div class="carousel-stage">
+        <button class="carousel-button carousel-prev" type="button" aria-label="Previous preview">&larr;</button>
+        <div class="carousel-track" tabindex="0">
+          <div class="carousel-slide" data-title="Cover">
+            <button class="carousel-open" type="button" aria-label="Open Cover preview larger">
+              <img src="../previews/cc0/hoshi-analog-cover.png" width="720" height="576" alt="Hoshi Cover preview" decoding="async">
+            </button>
+          </div>
+          <div class="carousel-slide" data-title="Cruise">
+            <button class="carousel-open" type="button" aria-label="Open Cruise preview larger">
+              <img src="../previews/cc0/hoshi-analog-cruise.png" width="720" height="576" alt="Hoshi Cruise preview" loading="lazy" decoding="async">
+            </button>
+          </div>
+          <div class="carousel-slide" data-title="Long range">
+            <button class="carousel-open" type="button" aria-label="Open Long range preview larger">
+              <img src="../previews/cc0/hoshi-analog-long-range.png" width="720" height="576" alt="Hoshi Long range preview" loading="lazy" decoding="async">
+            </button>
+          </div>
+          <div class="carousel-slide" data-title="Race">
+            <button class="carousel-open" type="button" aria-label="Open Race preview larger">
+              <img src="../previews/cc0/hoshi-analog-race.png" width="720" height="576" alt="Hoshi Race preview" loading="lazy" decoding="async">
+            </button>
+          </div>
+        </div>
+        <button class="carousel-button carousel-next" type="button" aria-label="Next preview">&rarr;</button>
+      </div>
+      <p class="carousel-status" aria-live="polite"><span class="carousel-caption">Cover</span><span class="carousel-count">1 / 4</span></p>
+    </section>
+    <section class="font-info" aria-label="Font information">
+      <p class="font-summary">Analog FPV OSD font by devurandom. A MAX7456 .mcm font for analog FPV flight controllers running Betaflight. Upload it with the Font Manager in the OSD tab.</p>
+      <div class="downloads">
       <a class="download" href="../fonts/cc0/hoshi.mcm" download>Download .mcm</a>
-    </div>
-    <p><a href="../install.html#analog">How to install it</a></p>
-    <dl class="meta">
-      <dt>Licence</dt><dd><a href="../licenses/CC0-1.0.txt">CC0-1.0</a> (letters), <a href="../licenses/CC0-1.0.txt">CC0-1.0</a> (icons)</dd>
-      <dt>Source</dt><dd><a href="https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/fonts/cc0/grafx2-r2/Hoshi.png">rotordeck/osd-fonts</a></dd>
-    </dl>
-    <div class="font-previews">
-      <figure><a href="../previews/cc0/hoshi-analog-cover.png"><img src="../previews/cc0/hoshi-analog-cover.png" width="720" height="576" alt="Hoshi Cover preview"></a><figcaption>Cover</figcaption></figure>
-      <figure><a href="../previews/cc0/hoshi-analog-cruise.png"><img src="../previews/cc0/hoshi-analog-cruise.png" width="720" height="576" alt="Hoshi Cruise preview" loading="lazy"></a><figcaption>Cruise</figcaption></figure>
-      <figure><a href="../previews/cc0/hoshi-analog-long-range.png"><img src="../previews/cc0/hoshi-analog-long-range.png" width="720" height="576" alt="Hoshi Long range preview" loading="lazy"></a><figcaption>Long range</figcaption></figure>
-      <figure><a href="../previews/cc0/hoshi-analog-race.png"><img src="../previews/cc0/hoshi-analog-race.png" width="720" height="576" alt="Hoshi Race preview" loading="lazy"></a><figcaption>Race</figcaption></figure>
-    </div>
-    <p><a href="../index.html">More analog FPV fonts</a></p>
+      </div>
+      <p><a href="../install.html#analog">How to install it</a></p>
+      <dl class="meta">
+        <dt>Author</dt><dd>devurandom</dd>
+        <dt>Compatibility</dt><dd>Betaflight · analog OSD (MAX7456 .mcm)</dd>
+        <dt>Layout</dt><dd>Betaflight symbols</dd>
+        <dt>Format</dt><dd>MAX7456 .mcm (12×18)</dd>
+        <dt>Licence</dt><dd><a href="../licenses/CC0-1.0.txt">CC0-1.0</a> (letters), <a href="../licenses/CC0-1.0.txt">CC0-1.0</a> (icons)</dd>
+        <dt>Source</dt><dd><a href="https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/fonts/cc0/grafx2-r2/Hoshi.png">rotordeck/osd-fonts</a></dd>
+      </dl>
+      <p><a href="../index.html">More analog FPV fonts</a></p>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -104,6 +132,17 @@
       <p>Site code is MIT licensed; fonts keep their own licences. <a href="https://github.com/Isaiah-Jalsevac/FPVFonts">Source on GitHub</a>.</p>
     </div>
   </footer>
+  <div id="font-preview-dialog" class="preview-dialog" role="dialog" aria-modal="true" aria-labelledby="font-preview-dialog-title" hidden>
+    <div class="preview-dialog-panel">
+      <div class="preview-dialog-header">
+        <h2 id="font-preview-dialog-title" class="preview-dialog-title"></h2>
+        <button id="font-preview-close" class="preview-control" type="button">Close</button>
+      </div>
+      <img id="font-preview-image" class="preview-dialog-image" alt="">
+    </div>
+  </div>
+
   <script type="module" src="../js/theme.js?v=3"></script>
+  <script type="module" src="../js/font-page.js?v=1"></script>
 </body>
 </html>

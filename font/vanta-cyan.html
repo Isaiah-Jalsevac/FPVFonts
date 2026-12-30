@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://isaiah-jalsevac.github.io/FPVFonts/previews/vanta/vanta-cyan-36x54-hd-cover.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#191713">
-  <link rel="stylesheet" href="../css/site.css?v=6">
+  <link rel="stylesheet" href="../css/site.css?v=7">
   <script>
     // Apply a stored light-theme choice before first paint; dark is the default.
     try {
@@ -76,27 +76,55 @@
       </button>
     </div>
   </header>
-
-  <main id="main" class="wrap">
+  <main id="main" class="wrap font-page">
     <section class="intro">
       <h1>Vanta Cyan</h1>
-      <p>HD FPV OSD font by Isaiah Jalsevac. A PNG font sheet for HD digital FPV in Betaflight&#x27;s symbol layout, with 36×54 glyphs.</p>
     </section>
-    <div class="downloads">
+    <section class="font-preview-carousel" aria-label="Vanta Cyan previews" data-font-name="Vanta Cyan">
+      <div class="carousel-stage">
+        <button class="carousel-button carousel-prev" type="button" aria-label="Previous preview">&larr;</button>
+        <div class="carousel-track" tabindex="0">
+          <div class="carousel-slide" data-title="Cover">
+            <button class="carousel-open" type="button" aria-label="Open Cover preview larger">
+              <img src="../previews/vanta/vanta-cyan-36x54-hd-cover.png" width="1908" height="1080" alt="Vanta Cyan Cover preview" decoding="async">
+            </button>
+          </div>
+          <div class="carousel-slide" data-title="Cruise">
+            <button class="carousel-open" type="button" aria-label="Open Cruise preview larger">
+              <img src="../previews/vanta/vanta-cyan-36x54-hd-cruise.png" width="1908" height="1080" alt="Vanta Cyan Cruise preview" loading="lazy" decoding="async">
+            </button>
+          </div>
+          <div class="carousel-slide" data-title="Long range">
+            <button class="carousel-open" type="button" aria-label="Open Long range preview larger">
+              <img src="../previews/vanta/vanta-cyan-36x54-hd-long-range.png" width="1908" height="1080" alt="Vanta Cyan Long range preview" loading="lazy" decoding="async">
+            </button>
+          </div>
+          <div class="carousel-slide" data-title="Race">
+            <button class="carousel-open" type="button" aria-label="Open Race preview larger">
+              <img src="../previews/vanta/vanta-cyan-36x54-hd-race.png" width="1908" height="1080" alt="Vanta Cyan Race preview" loading="lazy" decoding="async">
+            </button>
+          </div>
+        </div>
+        <button class="carousel-button carousel-next" type="button" aria-label="Next preview">&rarr;</button>
+      </div>
+      <p class="carousel-status" aria-live="polite"><span class="carousel-caption">Cover</span><span class="carousel-count">1 / 4</span></p>
+    </section>
+    <section class="font-info" aria-label="Font information">
+      <p class="font-summary">HD FPV OSD font by Isaiah Jalsevac. A PNG font sheet for HD digital FPV in Betaflight&#x27;s symbol layout, with 36×54 glyphs.</p>
+      <div class="downloads">
       <a class="download" href="../fonts/vanta/vanta-cyan-36x54.png" download>Download 36×54 PNG</a>
-    </div>
-    <p><a href="../install.html#msp-osd">How to install it</a></p>
-    <dl class="meta">
-      <dt>Licence</dt><dd><a href="../licenses/GPL-3.0.txt">GPL-3.0-or-later</a></dd>
-      <dt>Source</dt><dd><a href="https://github.com/Isaiah-Jalsevac/FPVFonts/tree/91b19544edc698dcf0effd842a4d60619e86b45f/fonts/vanta">Isaiah-Jalsevac/FPVFonts</a></dd>
-    </dl>
-    <div class="font-previews">
-      <figure><a href="../previews/vanta/vanta-cyan-36x54-hd-cover.png"><img src="../previews/vanta/vanta-cyan-36x54-hd-cover.png" width="1908" height="1080" alt="Vanta Cyan Cover preview"></a><figcaption>Cover</figcaption></figure>
-      <figure><a href="../previews/vanta/vanta-cyan-36x54-hd-cruise.png"><img src="../previews/vanta/vanta-cyan-36x54-hd-cruise.png" width="1908" height="1080" alt="Vanta Cyan Cruise preview" loading="lazy"></a><figcaption>Cruise</figcaption></figure>
-      <figure><a href="../previews/vanta/vanta-cyan-36x54-hd-long-range.png"><img src="../previews/vanta/vanta-cyan-36x54-hd-long-range.png" width="1908" height="1080" alt="Vanta Cyan Long range preview" loading="lazy"></a><figcaption>Long range</figcaption></figure>
-      <figure><a href="../previews/vanta/vanta-cyan-36x54-hd-race.png"><img src="../previews/vanta/vanta-cyan-36x54-hd-race.png" width="1908" height="1080" alt="Vanta Cyan Race preview" loading="lazy"></a><figcaption>Race</figcaption></figure>
-    </div>
-    <p><a href="../hd.html">More HD FPV fonts</a></p>
+      </div>
+      <p><a href="../install.html#msp-osd">How to install it</a></p>
+      <dl class="meta">
+        <dt>Author</dt><dd>Isaiah Jalsevac</dd>
+        <dt>Compatibility</dt><dd>Betaflight · HD OSD (PNG sheet)</dd>
+        <dt>Layout</dt><dd>Betaflight symbols</dd>
+        <dt>Format</dt><dd>PNG sheet (36×54)</dd>
+        <dt>Licence</dt><dd><a href="../licenses/GPL-3.0.txt">GPL-3.0-or-later</a></dd>
+        <dt>Source</dt><dd><a href="https://github.com/Isaiah-Jalsevac/FPVFonts/tree/91b19544edc698dcf0effd842a4d60619e86b45f/fonts/vanta">Isaiah-Jalsevac/FPVFonts</a></dd>
+      </dl>
+      <p><a href="../hd.html">More HD FPV fonts</a></p>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -104,6 +132,17 @@
       <p>Site code is MIT licensed; fonts keep their own licences. <a href="https://github.com/Isaiah-Jalsevac/FPVFonts">Source on GitHub</a>.</p>
     </div>
   </footer>
+  <div id="font-preview-dialog" class="preview-dialog" role="dialog" aria-modal="true" aria-labelledby="font-preview-dialog-title" hidden>
+    <div class="preview-dialog-panel">
+      <div class="preview-dialog-header">
+        <h2 id="font-preview-dialog-title" class="preview-dialog-title"></h2>
+        <button id="font-preview-close" class="preview-control" type="button">Close</button>
+      </div>
+      <img id="font-preview-image" class="preview-dialog-image" alt="">
+    </div>
+  </div>
+
   <script type="module" src="../js/theme.js?v=3"></script>
+  <script type="module" src="../js/font-page.js?v=1"></script>
 </body>
 </html>

@@ -388,14 +388,22 @@ def render_font_page(font: dict, parts: tuple[str, str, str]) -> str:
         f"a free {'analog' if analog else 'HD'} FPV OSD font for Betaflight."
     )
     cover = next(p for p in font["previews"] if p["kind"] == "cover")
-    figures = ""
-    for p in font["previews"]:
-        lazy = "" if p["kind"] == "cover" else ' loading="lazy"'
-        figures += (
-            f'      <figure><a href="../{p["path"]}"><img src="../{p["path"]}" width="{p["width"]}" '
-            f'height="{p["height"]}" alt="{esc(font["name"])} {esc(p["title"])} preview"{lazy}></a>'
-            f'<figcaption>{esc(p["title"])}</figcaption></figure>\n'
+    previews = font["previews"]
+    slides = ""
+    for index, preview in enumerate(previews):
+        lazy = "" if index == 0 else ' loading="lazy"'
+        preview_title = esc(preview["title"])
+        slides += (
+            f'          <div class="carousel-slide" data-title="{preview_title}">\n'
+            f'            <button class="carousel-open" type="button" '
+            f'aria-label="Open {preview_title} preview larger">\n'
+            f'              <img src="../{preview["path"]}" width="{preview["width"]}" '
+            f'height="{preview["height"]}" alt="{esc(font["name"])} {preview_title} preview"'
+            f'{lazy} decoding="async">\n'
+            f'            </button>\n'
+            f'          </div>\n'
         )
+    first_title = esc(previews[0]["title"]) if previews else ""
     downloads = "".join(
         f'      <a class="download" href="../{esc(f["path"])}" download>Download '
         f'{".mcm" if f["format"] == "mcm" else "×".join(map(str, f["encoding"]["cell"])) + " PNG"}</a>\n'
@@ -406,14 +414,25 @@ def render_font_page(font: dict, parts: tuple[str, str, str]) -> str:
         + ("" if l["part"] == "whole" else f" ({esc(l['part'])})")
         for l in font["licenses"]
     )
-    anchor = "analog" if analog else "msp-osd"
+    firmware = ", ".join(
+        "Betaflight" if value == "betaflight" else value for value in font["firmware"]
+    )
+    layout = "Betaflight" if font["layout"] == "betaflight" else font["layout"]
+    formats = " · ".join(
+        "MAX7456 .mcm (12×18)"
+        if f["format"] == "mcm"
+        else f'PNG sheet ({f["encoding"]["cell"][0]}×{f["encoding"]["cell"][1]})'
+        for f in font["files"]
+    )
     if analog:
+        compatibility = f"{firmware} · analog OSD (MAX7456 .mcm)"
         about = (
             "A MAX7456 .mcm font for analog FPV flight controllers running Betaflight. "
             "Upload it with the Font Manager in the OSD tab."
         )
         more = '<a href="../index.html">More analog FPV fonts</a>'
     else:
+        compatibility = f"{firmware} · HD OSD (PNG sheet)"
         sizes = " and ".join("×".join(map(str, f["encoding"]["cell"])) for f in font["files"])
         about = f"A PNG font sheet for HD digital FPV in Betaflight's symbol layout, with {sizes} glyphs."
         more = '<a href="../hd.html">More HD FPV fonts</a>'
@@ -432,29 +451,52 @@ def render_font_page(font: dict, parts: tuple[str, str, str]) -> str:
   <meta property="og:image" content="{SITE_URL}{cover['path']}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#191713">
-  <link rel="stylesheet" href="../css/site.css?v=6">
+  <link rel="stylesheet" href="../css/site.css?v=7">
 {script}</head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-{header}
-  <main id="main" class="wrap">
+{header}  <main id="main" class="wrap font-page">
     <section class="intro">
       <h1>{esc(font['name'])}</h1>
-      <p>{esc(kind)} FPV OSD font by {esc(font['author'])}. {esc(about)}</p>
     </section>
-    <div class="downloads">
-{downloads}    </div>
-    <p><a href="../install.html#{anchor}">How to install it</a></p>
-    <dl class="meta">
-      <dt>Licence</dt><dd>{licences}</dd>
-      <dt>Source</dt><dd><a href="{esc(font['source']['url'])}">{esc(font['source']['label'])}</a></dd>
-    </dl>
-    <div class="font-previews">
-{figures}    </div>
-    <p>{more}</p>
+    <section class="font-preview-carousel" aria-label="{esc(font['name'])} previews" data-font-name="{esc(font['name'])}">
+      <div class="carousel-stage">
+        <button class="carousel-button carousel-prev" type="button" aria-label="Previous preview">&larr;</button>
+        <div class="carousel-track" tabindex="0">
+{slides}        </div>
+        <button class="carousel-button carousel-next" type="button" aria-label="Next preview">&rarr;</button>
+      </div>
+      <p class="carousel-status" aria-live="polite"><span class="carousel-caption">{first_title}</span><span class="carousel-count">1 / {len(previews)}</span></p>
+    </section>
+    <section class="font-info" aria-label="Font information">
+      <p class="font-summary">{esc(kind)} FPV OSD font by {esc(font['author'])}. {esc(about)}</p>
+      <div class="downloads">
+{downloads}      </div>
+      <p><a href="../install.html#{"analog" if analog else "msp-osd"}">How to install it</a></p>
+      <dl class="meta">
+        <dt>Author</dt><dd>{esc(font['author'])}</dd>
+        <dt>Compatibility</dt><dd>{esc(compatibility)}</dd>
+        <dt>Layout</dt><dd>{esc(layout)} symbols</dd>
+        <dt>Format</dt><dd>{esc(formats)}</dd>
+        <dt>Licence</dt><dd>{licences}</dd>
+        <dt>Source</dt><dd><a href="{esc(font['source']['url'])}">{esc(font['source']['label'])}</a></dd>
+      </dl>
+      <p>{more}</p>
+    </section>
   </main>
 
-{footer}  <script type="module" src="../js/theme.js?v=3"></script>
+{footer}  <div id="font-preview-dialog" class="preview-dialog" role="dialog" aria-modal="true" aria-labelledby="font-preview-dialog-title" hidden>
+    <div class="preview-dialog-panel">
+      <div class="preview-dialog-header">
+        <h2 id="font-preview-dialog-title" class="preview-dialog-title"></h2>
+        <button id="font-preview-close" class="preview-control" type="button">Close</button>
+      </div>
+      <img id="font-preview-image" class="preview-dialog-image" alt="">
+    </div>
+  </div>
+
+  <script type="module" src="../js/theme.js?v=3"></script>
+  <script type="module" src="../js/font-page.js?v=1"></script>
 </body>
 </html>
 """
