@@ -47,6 +47,9 @@ body {
   font-family: var(--sans);
   font-size: 16px;
   line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 h1,
@@ -86,7 +89,7 @@ a:hover {
   width: 100%;
   max-width: 1180px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding-inline: 20px;
 }
 
 .skip-link {
@@ -214,6 +217,7 @@ a:hover {
 /* Main */
 
 main {
+  flex: 1 0 auto;
   padding-top: 64px;
   padding-bottom: 48px;
 }
@@ -458,6 +462,20 @@ h1 {
 
 .download:hover .size {
   color: var(--accent-ink);
+}
+
+/* HD glyphs are small relative to the frame, so give HD cards more width. */
+
+body[data-gallery="hd"] .grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr));
+}
+
+/* Plain font list in the HTML, replaced by cards once the script loads. */
+
+.static-fonts {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-left: 1.1rem;
 }
 
 /* Preview dialog */
@@ -803,7 +821,7 @@ body.preview-open {
 
 @media (max-width: 520px) {
   .wrap {
-    padding: 0 14px;
+    padding-inline: 14px;
   }
 
   .header-inner {

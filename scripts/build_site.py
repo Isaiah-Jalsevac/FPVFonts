@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html
 import json
 import re
 import sys
@@ -339,6 +340,41 @@ def serialize_index(index: dict) -> str:
     return json.dumps(index, indent=2, ensure_ascii=False) + "\n"
 
 
+GALLERY_PAGES = {"analog": "index.html", "hd": "hd.html"}
+STATIC_RE = re.compile(r"(<!-- fonts:start -->\n).*?(<!-- fonts:end -->)", re.DOTALL)
+
+
+def render_static_list(index: dict, gallery: str) -> str:
+    """Plain HTML list of a gallery's fonts, for crawlers and no-script visitors."""
+    items = []
+    for font in index["fonts"]:
+        if gallery not in font["galleries"]:
+            continue
+        links = []
+        for entry in font["files"]:
+            cell_w, cell_h = entry["encoding"]["cell"]
+            label = ".mcm" if entry["format"] == "mcm" else f"{cell_w}×{cell_h} PNG"
+            links.append(f'<a href="{html.escape(entry["path"])}" download>{label}</a>')
+        items.append(
+            f"<li>{html.escape(font['name'])} by {html.escape(font['author'])}: {', '.join(links)}</li>\n"
+        )
+    return '<ul class="static-fonts">\n' + "".join(items) + "</ul>\n"
+
+
+def build_pages(root: Path, index: dict) -> dict[str, str]:
+    """Return the expected text of each gallery page that has list markers."""
+    pages = {}
+    for gallery, name in GALLERY_PAGES.items():
+        path = root / name
+        if not path.is_file():
+            continue
+        block = render_static_list(index, gallery)
+        pages[name] = STATIC_RE.sub(
+            lambda m: m.group(1) + block + m.group(2), path.read_text(encoding="utf-8")
+        )
+    return pages
+
+
 def write_outputs(root: Path, index: dict, previews: dict[str, Image.Image]) -> list[str]:
     """Write previews and data/fonts.json; return the paths that changed."""
     changed: list[str] = []
@@ -367,6 +403,10 @@ def write_outputs(root: Path, index: dict, previews: dict[str, Image.Image]) -> 
     if not data_path.exists() or data_path.read_text(encoding="utf-8") != index_text:
         data_path.write_text(index_text, encoding="utf-8")
         changed.append(data_rel)
+    for rel, text in build_pages(root, index).items():
+        if (root / rel).read_text(encoding="utf-8") != text:
+            (root / rel).write_text(text, encoding="utf-8")
+            changed.append(rel)
     return changed
 
 
@@ -400,6 +440,9 @@ def check_outputs(root: Path, index: dict, previews: dict[str, Image.Image]) -> 
         problems.append(f"{data_rel}: missing generated index (run python3 scripts/build_site.py).")
     elif data_path.read_text(encoding="utf-8") != expected:
         problems.append(f"{data_rel}: generated index is stale (run python3 scripts/build_site.py).")
+    for rel, text in build_pages(root, index).items():
+        if (root / rel).read_text(encoding="utf-8") != text:
+            problems.append(f"{rel}: font list is stale (run python3 scripts/build_site.py).")
     return problems
 
 
