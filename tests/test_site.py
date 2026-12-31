@@ -5,6 +5,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from PIL import Image
@@ -183,6 +184,22 @@ class RepoSiteTests(unittest.TestCase):
         material_page = pages["font/material-osd.html"]
         self.assertNotIn("og:image", material_page)
         self.assertIn("Details, recorded compatibility information and licensing for Material OSD.", material_page)
+
+    def test_sitemap_omits_legacy_redirect_and_lists_all_detail_pages(self):
+        index, _ = build_index(ROOT)
+        sitemap = ET.fromstring(build_site.build_pages(ROOT, index)["sitemap.xml"])
+        locations = {
+            node.text
+            for node in sitemap.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
+        }
+        expected = {
+            build_site.SITE_URL,
+            build_site.SITE_URL + "convert.html",
+            build_site.SITE_URL + "install.html",
+            *(build_site.SITE_URL + f"font/{font['id']}.html" for font in index["fonts"]),
+        }
+        self.assertEqual(locations, expected)
+        self.assertNotIn(build_site.SITE_URL + "hd.html", locations)
 
     def test_cc0_import_matches_committed_fonts(self):
         self.assertEqual(import_cc0.main(["--check"]), 0)

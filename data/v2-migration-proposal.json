@@ -7,7 +7,8 @@
       "collection": "betaflight",
       "attribution": {
         "primaryName": "Betaflight",
-        "additionalNames": []
+        "additionalNames": [],
+        "additionalCreditSources": []
       },
       "source": {
         "label": "betaflight/betaflight-app",
@@ -27,6 +28,10 @@
       "compatibilityProfileIds": [
         "compat-betaflight-max7456"
       ],
+      "publicationReview": {
+        "status": "cleared",
+        "notes": []
+      },
       "licenseRefs": [
         {
           "licenseId": "license-gpl-3-0-or-later",
@@ -39,7 +44,10 @@
       "artifacts": [
         {
           "id": "betaflight-betaflight-source-1",
+          "availability": "local",
           "path": "fonts/betaflight/betaflight.mcm",
+          "externalUrl": null,
+          "externalLabel": null,
           "role": "source",
           "formatProfileId": "format-max7456-mcm",
           "glyphMapId": "glyphmap-betaflight-byte-index",
@@ -56,6 +64,16 @@
       "previews": [
         {
           "id": "cover",
+          "fontId": "betaflight-betaflight",
+          "artifactIds": [
+            "betaflight-betaflight-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cover",
           "kind": "cover",
           "gallery": "analog",
@@ -65,6 +83,16 @@
         },
         {
           "id": "cruise",
+          "fontId": "betaflight-betaflight",
+          "artifactIds": [
+            "betaflight-betaflight-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cruise",
           "kind": "scene",
           "gallery": "analog",
@@ -74,6 +102,16 @@
         },
         {
           "id": "long-range",
+          "fontId": "betaflight-betaflight",
+          "artifactIds": [
+            "betaflight-betaflight-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Long range",
           "kind": "scene",
           "gallery": "analog",
@@ -83,6 +121,16 @@
         },
         {
           "id": "race",
+          "fontId": "betaflight-betaflight",
+          "artifactIds": [
+            "betaflight-betaflight-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Race",
           "kind": "scene",
           "gallery": "analog",
@@ -99,7 +147,8 @@
       "collection": "betaflight",
       "attribution": {
         "primaryName": "Betaflight",
-        "additionalNames": []
+        "additionalNames": [],
+        "additionalCreditSources": []
       },
       "source": {
         "label": "betaflight/betaflight-app",
@@ -119,6 +168,10 @@
       "compatibilityProfileIds": [
         "compat-betaflight-max7456"
       ],
+      "publicationReview": {
+        "status": "cleared",
+        "notes": []
+      },
       "licenseRefs": [
         {
           "licenseId": "license-gpl-3-0-or-later",
@@ -131,7 +184,10 @@
       "artifacts": [
         {
           "id": "betaflight-bold-source-1",
+          "availability": "local",
           "path": "fonts/betaflight/bold.mcm",
+          "externalUrl": null,
+          "externalLabel": null,
           "role": "source",
           "formatProfileId": "format-max7456-mcm",
           "glyphMapId": "glyphmap-betaflight-byte-index",
@@ -148,6 +204,16 @@
       "previews": [
         {
           "id": "cover",
+          "fontId": "betaflight-bold",
+          "artifactIds": [
+            "betaflight-bold-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cover",
           "kind": "cover",
           "gallery": "analog",
@@ -157,6 +223,16 @@
         },
         {
           "id": "cruise",
+          "fontId": "betaflight-bold",
+          "artifactIds": [
+            "betaflight-bold-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cruise",
           "kind": "scene",
           "gallery": "analog",
@@ -166,6 +242,16 @@
         },
         {
           "id": "long-range",
+          "fontId": "betaflight-bold",
+          "artifactIds": [
+            "betaflight-bold-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Long range",
           "kind": "scene",
           "gallery": "analog",
@@ -175,6 +261,16 @@
         },
         {
           "id": "race",
+          "fontId": "betaflight-bold",
+          "artifactIds": [
+            "betaflight-bold-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Race",
           "kind": "scene",
           "gallery": "analog",
@@ -191,7 +287,8 @@
       "collection": "betaflight",
       "attribution": {
         "primaryName": "Betaflight",
-        "additionalNames": []
+        "additionalNames": [],
+        "additionalCreditSources": []
       },
       "source": {
         "label": "betaflight/betaflight-app",
@@ -211,6 +308,10 @@
       "compatibilityProfileIds": [
         "compat-betaflight-max7456"
       ],
+      "publicationReview": {
+        "status": "cleared",
+        "notes": []
+      },
       "licenseRefs": [
         {
           "licenseId": "license-gpl-3-0-or-later",
@@ -223,7 +324,10 @@
       "artifacts": [
         {
           "id": "betaflight-clarity-source-1",
+          "availability": "local",
           "path": "fonts/betaflight/clarity.mcm",
+          "externalUrl": null,
+          "externalLabel": null,
           "role": "source",
           "formatProfileId": "format-max7456-mcm",
           "glyphMapId": "glyphmap-betaflight-byte-index",
@@ -240,6 +344,16 @@
       "previews": [
         {
           "id": "cover",
+          "fontId": "betaflight-clarity",
+          "artifactIds": [
+            "betaflight-clarity-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cover",
           "kind": "cover",
           "gallery": "analog",
@@ -249,6 +363,16 @@
         },
         {
           "id": "cruise",
+          "fontId": "betaflight-clarity",
+          "artifactIds": [
+            "betaflight-clarity-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cruise",
           "kind": "scene",
           "gallery": "analog",
@@ -258,6 +382,16 @@
         },
         {
           "id": "long-range",
+          "fontId": "betaflight-clarity",
+          "artifactIds": [
+            "betaflight-clarity-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Long range",
           "kind": "scene",
           "gallery": "analog",
@@ -267,6 +401,16 @@
         },
         {
           "id": "race",
+          "fontId": "betaflight-clarity",
+          "artifactIds": [
+            "betaflight-clarity-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Race",
           "kind": "scene",
           "gallery": "analog",
@@ -283,7 +427,8 @@
       "collection": "betaflight",
       "attribution": {
         "primaryName": "Betaflight",
-        "additionalNames": []
+        "additionalNames": [],
+        "additionalCreditSources": []
       },
       "source": {
         "label": "betaflight/betaflight-app",
@@ -303,6 +448,10 @@
       "compatibilityProfileIds": [
         "compat-betaflight-max7456"
       ],
+      "publicationReview": {
+        "status": "cleared",
+        "notes": []
+      },
       "licenseRefs": [
         {
           "licenseId": "license-gpl-3-0-or-later",
@@ -315,7 +464,10 @@
       "artifacts": [
         {
           "id": "betaflight-default-source-1",
+          "availability": "local",
           "path": "fonts/betaflight/default.mcm",
+          "externalUrl": null,
+          "externalLabel": null,
           "role": "source",
           "formatProfileId": "format-max7456-mcm",
           "glyphMapId": "glyphmap-betaflight-byte-index",
@@ -332,6 +484,16 @@
       "previews": [
         {
           "id": "cover",
+          "fontId": "betaflight-default",
+          "artifactIds": [
+            "betaflight-default-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cover",
           "kind": "cover",
           "gallery": "analog",
@@ -341,6 +503,16 @@
         },
         {
           "id": "cruise",
+          "fontId": "betaflight-default",
+          "artifactIds": [
+            "betaflight-default-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cruise",
           "kind": "scene",
           "gallery": "analog",
@@ -350,6 +522,16 @@
         },
         {
           "id": "long-range",
+          "fontId": "betaflight-default",
+          "artifactIds": [
+            "betaflight-default-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Long range",
           "kind": "scene",
           "gallery": "analog",
@@ -359,6 +541,16 @@
         },
         {
           "id": "race",
+          "fontId": "betaflight-default",
+          "artifactIds": [
+            "betaflight-default-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Race",
           "kind": "scene",
           "gallery": "analog",
@@ -375,7 +567,8 @@
       "collection": "betaflight",
       "attribution": {
         "primaryName": "Betaflight",
-        "additionalNames": []
+        "additionalNames": [],
+        "additionalCreditSources": []
       },
       "source": {
         "label": "betaflight/betaflight-app",
@@ -395,6 +588,10 @@
       "compatibilityProfileIds": [
         "compat-betaflight-max7456"
       ],
+      "publicationReview": {
+        "status": "cleared",
+        "notes": []
+      },
       "licenseRefs": [
         {
           "licenseId": "license-gpl-3-0-or-later",
@@ -407,7 +604,10 @@
       "artifacts": [
         {
           "id": "betaflight-digital-source-1",
+          "availability": "local",
           "path": "fonts/betaflight/digital.mcm",
+          "externalUrl": null,
+          "externalLabel": null,
           "role": "source",
           "formatProfileId": "format-max7456-mcm",
           "glyphMapId": "glyphmap-betaflight-byte-index",
@@ -424,6 +624,16 @@
       "previews": [
         {
           "id": "cover",
+          "fontId": "betaflight-digital",
+          "artifactIds": [
+            "betaflight-digital-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cover",
           "kind": "cover",
           "gallery": "analog",
@@ -433,6 +643,16 @@
         },
         {
           "id": "cruise",
+          "fontId": "betaflight-digital",
+          "artifactIds": [
+            "betaflight-digital-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cruise",
           "kind": "scene",
           "gallery": "analog",
@@ -442,6 +662,16 @@
         },
         {
           "id": "long-range",
+          "fontId": "betaflight-digital",
+          "artifactIds": [
+            "betaflight-digital-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Long range",
           "kind": "scene",
           "gallery": "analog",
@@ -451,6 +681,16 @@
         },
         {
           "id": "race",
+          "fontId": "betaflight-digital",
+          "artifactIds": [
+            "betaflight-digital-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Race",
           "kind": "scene",
           "gallery": "analog",
@@ -467,7 +707,8 @@
       "collection": "betaflight",
       "attribution": {
         "primaryName": "Betaflight",
-        "additionalNames": []
+        "additionalNames": [],
+        "additionalCreditSources": []
       },
       "source": {
         "label": "betaflight/betaflight-app",
@@ -487,6 +728,10 @@
       "compatibilityProfileIds": [
         "compat-betaflight-max7456"
       ],
+      "publicationReview": {
+        "status": "cleared",
+        "notes": []
+      },
       "licenseRefs": [
         {
           "licenseId": "license-gpl-3-0-or-later",
@@ -499,7 +744,10 @@
       "artifacts": [
         {
           "id": "betaflight-extra-large-source-1",
+          "availability": "local",
           "path": "fonts/betaflight/extra_large.mcm",
+          "externalUrl": null,
+          "externalLabel": null,
           "role": "source",
           "formatProfileId": "format-max7456-mcm",
           "glyphMapId": "glyphmap-betaflight-byte-index",
@@ -516,6 +764,16 @@
       "previews": [
         {
           "id": "cover",
+          "fontId": "betaflight-extra-large",
+          "artifactIds": [
+            "betaflight-extra-large-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cover",
           "kind": "cover",
           "gallery": "analog",
@@ -525,6 +783,16 @@
         },
         {
           "id": "cruise",
+          "fontId": "betaflight-extra-large",
+          "artifactIds": [
+            "betaflight-extra-large-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cruise",
           "kind": "scene",
           "gallery": "analog",
@@ -534,6 +802,16 @@
         },
         {
           "id": "long-range",
+          "fontId": "betaflight-extra-large",
+          "artifactIds": [
+            "betaflight-extra-large-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Long range",
           "kind": "scene",
           "gallery": "analog",
@@ -543,6 +821,16 @@
         },
         {
           "id": "race",
+          "fontId": "betaflight-extra-large",
+          "artifactIds": [
+            "betaflight-extra-large-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Race",
           "kind": "scene",
           "gallery": "analog",
@@ -559,7 +847,8 @@
       "collection": "betaflight",
       "attribution": {
         "primaryName": "Betaflight",
-        "additionalNames": []
+        "additionalNames": [],
+        "additionalCreditSources": []
       },
       "source": {
         "label": "betaflight/betaflight-app",
@@ -579,6 +868,10 @@
       "compatibilityProfileIds": [
         "compat-betaflight-max7456"
       ],
+      "publicationReview": {
+        "status": "cleared",
+        "notes": []
+      },
       "licenseRefs": [
         {
           "licenseId": "license-gpl-3-0-or-later",
@@ -591,7 +884,10 @@
       "artifacts": [
         {
           "id": "betaflight-impact-mini-source-1",
+          "availability": "local",
           "path": "fonts/betaflight/impact_mini.mcm",
+          "externalUrl": null,
+          "externalLabel": null,
           "role": "source",
           "formatProfileId": "format-max7456-mcm",
           "glyphMapId": "glyphmap-betaflight-byte-index",
@@ -608,6 +904,16 @@
       "previews": [
         {
           "id": "cover",
+          "fontId": "betaflight-impact-mini",
+          "artifactIds": [
+            "betaflight-impact-mini-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cover",
           "kind": "cover",
           "gallery": "analog",
@@ -617,6 +923,16 @@
         },
         {
           "id": "cruise",
+          "fontId": "betaflight-impact-mini",
+          "artifactIds": [
+            "betaflight-impact-mini-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cruise",
           "kind": "scene",
           "gallery": "analog",
@@ -626,6 +942,16 @@
         },
         {
           "id": "long-range",
+          "fontId": "betaflight-impact-mini",
+          "artifactIds": [
+            "betaflight-impact-mini-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Long range",
           "kind": "scene",
           "gallery": "analog",
@@ -635,6 +961,16 @@
         },
         {
           "id": "race",
+          "fontId": "betaflight-impact-mini",
+          "artifactIds": [
+            "betaflight-impact-mini-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Race",
           "kind": "scene",
           "gallery": "analog",
@@ -651,7 +987,8 @@
       "collection": "betaflight",
       "attribution": {
         "primaryName": "Betaflight",
-        "additionalNames": []
+        "additionalNames": [],
+        "additionalCreditSources": []
       },
       "source": {
         "label": "betaflight/betaflight-app",
@@ -671,6 +1008,10 @@
       "compatibilityProfileIds": [
         "compat-betaflight-max7456"
       ],
+      "publicationReview": {
+        "status": "cleared",
+        "notes": []
+      },
       "licenseRefs": [
         {
           "licenseId": "license-gpl-3-0-or-later",
@@ -683,7 +1024,10 @@
       "artifacts": [
         {
           "id": "betaflight-impact-source-1",
+          "availability": "local",
           "path": "fonts/betaflight/impact.mcm",
+          "externalUrl": null,
+          "externalLabel": null,
           "role": "source",
           "formatProfileId": "format-max7456-mcm",
           "glyphMapId": "glyphmap-betaflight-byte-index",
@@ -700,6 +1044,16 @@
       "previews": [
         {
           "id": "cover",
+          "fontId": "betaflight-impact",
+          "artifactIds": [
+            "betaflight-impact-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cover",
           "kind": "cover",
           "gallery": "analog",
@@ -709,6 +1063,16 @@
         },
         {
           "id": "cruise",
+          "fontId": "betaflight-impact",
+          "artifactIds": [
+            "betaflight-impact-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cruise",
           "kind": "scene",
           "gallery": "analog",
@@ -718,6 +1082,16 @@
         },
         {
           "id": "long-range",
+          "fontId": "betaflight-impact",
+          "artifactIds": [
+            "betaflight-impact-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Long range",
           "kind": "scene",
           "gallery": "analog",
@@ -727,6 +1101,16 @@
         },
         {
           "id": "race",
+          "fontId": "betaflight-impact",
+          "artifactIds": [
+            "betaflight-impact-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Race",
           "kind": "scene",
           "gallery": "analog",
@@ -743,7 +1127,8 @@
       "collection": "betaflight",
       "attribution": {
         "primaryName": "Betaflight",
-        "additionalNames": []
+        "additionalNames": [],
+        "additionalCreditSources": []
       },
       "source": {
         "label": "betaflight/betaflight-app",
@@ -763,6 +1148,10 @@
       "compatibilityProfileIds": [
         "compat-betaflight-max7456"
       ],
+      "publicationReview": {
+        "status": "cleared",
+        "notes": []
+      },
       "licenseRefs": [
         {
           "licenseId": "license-gpl-3-0-or-later",
@@ -775,7 +1164,10 @@
       "artifacts": [
         {
           "id": "betaflight-large-source-1",
+          "availability": "local",
           "path": "fonts/betaflight/large.mcm",
+          "externalUrl": null,
+          "externalLabel": null,
           "role": "source",
           "formatProfileId": "format-max7456-mcm",
           "glyphMapId": "glyphmap-betaflight-byte-index",
@@ -792,6 +1184,16 @@
       "previews": [
         {
           "id": "cover",
+          "fontId": "betaflight-large",
+          "artifactIds": [
+            "betaflight-large-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cover",
           "kind": "cover",
           "gallery": "analog",
@@ -801,6 +1203,16 @@
         },
         {
           "id": "cruise",
+          "fontId": "betaflight-large",
+          "artifactIds": [
+            "betaflight-large-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cruise",
           "kind": "scene",
           "gallery": "analog",
@@ -810,6 +1222,16 @@
         },
         {
           "id": "long-range",
+          "fontId": "betaflight-large",
+          "artifactIds": [
+            "betaflight-large-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Long range",
           "kind": "scene",
           "gallery": "analog",
@@ -819,6 +1241,16 @@
         },
         {
           "id": "race",
+          "fontId": "betaflight-large",
+          "artifactIds": [
+            "betaflight-large-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Race",
           "kind": "scene",
           "gallery": "analog",
@@ -835,7 +1267,8 @@
       "collection": "betaflight",
       "attribution": {
         "primaryName": "Betaflight",
-        "additionalNames": []
+        "additionalNames": [],
+        "additionalCreditSources": []
       },
       "source": {
         "label": "betaflight/betaflight-app",
@@ -855,6 +1288,10 @@
       "compatibilityProfileIds": [
         "compat-betaflight-max7456"
       ],
+      "publicationReview": {
+        "status": "cleared",
+        "notes": []
+      },
       "licenseRefs": [
         {
           "licenseId": "license-gpl-3-0-or-later",
@@ -867,7 +1304,10 @@
       "artifacts": [
         {
           "id": "betaflight-vision-source-1",
+          "availability": "local",
           "path": "fonts/betaflight/vision.mcm",
+          "externalUrl": null,
+          "externalLabel": null,
           "role": "source",
           "formatProfileId": "format-max7456-mcm",
           "glyphMapId": "glyphmap-betaflight-byte-index",
@@ -884,6 +1324,16 @@
       "previews": [
         {
           "id": "cover",
+          "fontId": "betaflight-vision",
+          "artifactIds": [
+            "betaflight-vision-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cover",
           "kind": "cover",
           "gallery": "analog",
@@ -893,6 +1343,16 @@
         },
         {
           "id": "cruise",
+          "fontId": "betaflight-vision",
+          "artifactIds": [
+            "betaflight-vision-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cruise",
           "kind": "scene",
           "gallery": "analog",
@@ -902,6 +1362,16 @@
         },
         {
           "id": "long-range",
+          "fontId": "betaflight-vision",
+          "artifactIds": [
+            "betaflight-vision-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Long range",
           "kind": "scene",
           "gallery": "analog",
@@ -911,6 +1381,16 @@
         },
         {
           "id": "race",
+          "fontId": "betaflight-vision",
+          "artifactIds": [
+            "betaflight-vision-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Race",
           "kind": "scene",
           "gallery": "analog",
@@ -927,7 +1407,8 @@
       "collection": "cc0",
       "attribution": {
         "primaryName": "Clint Bellanger",
-        "additionalNames": []
+        "additionalNames": [],
+        "additionalCreditSources": []
       },
       "source": {
         "label": "rotordeck/osd-fonts",
@@ -947,6 +1428,10 @@
       "compatibilityProfileIds": [
         "compat-betaflight-max7456"
       ],
+      "publicationReview": {
+        "status": "cleared",
+        "notes": []
+      },
       "licenseRefs": [
         {
           "licenseId": "license-cc0-1-0",
@@ -966,7 +1451,10 @@
       "artifacts": [
         {
           "id": "cc0-boxy-bold-source-1",
+          "availability": "local",
           "path": "fonts/cc0/boxy-bold.mcm",
+          "externalUrl": null,
+          "externalLabel": null,
           "role": "source",
           "formatProfileId": "format-max7456-mcm",
           "glyphMapId": "glyphmap-betaflight-byte-index",
@@ -983,6 +1471,16 @@
       "previews": [
         {
           "id": "cover",
+          "fontId": "cc0-boxy-bold",
+          "artifactIds": [
+            "cc0-boxy-bold-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cover",
           "kind": "cover",
           "gallery": "analog",
@@ -992,6 +1490,16 @@
         },
         {
           "id": "cruise",
+          "fontId": "cc0-boxy-bold",
+          "artifactIds": [
+            "cc0-boxy-bold-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cruise",
           "kind": "scene",
           "gallery": "analog",
@@ -1001,6 +1509,16 @@
         },
         {
           "id": "long-range",
+          "fontId": "cc0-boxy-bold",
+          "artifactIds": [
+            "cc0-boxy-bold-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Long range",
           "kind": "scene",
           "gallery": "analog",
@@ -1010,6 +1528,16 @@
         },
         {
           "id": "race",
+          "fontId": "cc0-boxy-bold",
+          "artifactIds": [
+            "cc0-boxy-bold-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Race",
           "kind": "scene",
           "gallery": "analog",
@@ -1026,7 +1554,8 @@
       "collection": "cc0",
       "attribution": {
         "primaryName": "devurandom",
-        "additionalNames": []
+        "additionalNames": [],
+        "additionalCreditSources": []
       },
       "source": {
         "label": "rotordeck/osd-fonts",
@@ -1046,6 +1575,10 @@
       "compatibilityProfileIds": [
         "compat-betaflight-max7456"
       ],
+      "publicationReview": {
+        "status": "cleared",
+        "notes": []
+      },
       "licenseRefs": [
         {
           "licenseId": "license-cc0-1-0",
@@ -1065,7 +1598,10 @@
       "artifacts": [
         {
           "id": "cc0-hoshi-source-1",
+          "availability": "local",
           "path": "fonts/cc0/hoshi.mcm",
+          "externalUrl": null,
+          "externalLabel": null,
           "role": "source",
           "formatProfileId": "format-max7456-mcm",
           "glyphMapId": "glyphmap-betaflight-byte-index",
@@ -1082,6 +1618,16 @@
       "previews": [
         {
           "id": "cover",
+          "fontId": "cc0-hoshi",
+          "artifactIds": [
+            "cc0-hoshi-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cover",
           "kind": "cover",
           "gallery": "analog",
@@ -1091,6 +1637,16 @@
         },
         {
           "id": "cruise",
+          "fontId": "cc0-hoshi",
+          "artifactIds": [
+            "cc0-hoshi-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cruise",
           "kind": "scene",
           "gallery": "analog",
@@ -1100,6 +1656,16 @@
         },
         {
           "id": "long-range",
+          "fontId": "cc0-hoshi",
+          "artifactIds": [
+            "cc0-hoshi-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Long range",
           "kind": "scene",
           "gallery": "analog",
@@ -1109,6 +1675,16 @@
         },
         {
           "id": "race",
+          "fontId": "cc0-hoshi",
+          "artifactIds": [
+            "cc0-hoshi-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Race",
           "kind": "scene",
           "gallery": "analog",
@@ -1125,7 +1701,8 @@
       "collection": "cc0",
       "attribution": {
         "primaryName": "devurandom",
-        "additionalNames": []
+        "additionalNames": [],
+        "additionalCreditSources": []
       },
       "source": {
         "label": "rotordeck/osd-fonts",
@@ -1145,6 +1722,10 @@
       "compatibilityProfileIds": [
         "compat-betaflight-max7456"
       ],
+      "publicationReview": {
+        "status": "cleared",
+        "notes": []
+      },
       "licenseRefs": [
         {
           "licenseId": "license-cc0-1-0",
@@ -1164,7 +1745,10 @@
       "artifacts": [
         {
           "id": "cc0-kagesans-source-1",
+          "availability": "local",
           "path": "fonts/cc0/kagesans.mcm",
+          "externalUrl": null,
+          "externalLabel": null,
           "role": "source",
           "formatProfileId": "format-max7456-mcm",
           "glyphMapId": "glyphmap-betaflight-byte-index",
@@ -1181,6 +1765,16 @@
       "previews": [
         {
           "id": "cover",
+          "fontId": "cc0-kagesans",
+          "artifactIds": [
+            "cc0-kagesans-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cover",
           "kind": "cover",
           "gallery": "analog",
@@ -1190,6 +1784,16 @@
         },
         {
           "id": "cruise",
+          "fontId": "cc0-kagesans",
+          "artifactIds": [
+            "cc0-kagesans-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cruise",
           "kind": "scene",
           "gallery": "analog",
@@ -1199,6 +1803,16 @@
         },
         {
           "id": "long-range",
+          "fontId": "cc0-kagesans",
+          "artifactIds": [
+            "cc0-kagesans-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Long range",
           "kind": "scene",
           "gallery": "analog",
@@ -1208,6 +1822,16 @@
         },
         {
           "id": "race",
+          "fontId": "cc0-kagesans",
+          "artifactIds": [
+            "cc0-kagesans-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Race",
           "kind": "scene",
           "gallery": "analog",
@@ -1224,7 +1848,8 @@
       "collection": "cc0",
       "attribution": {
         "primaryName": "Daniel Linssen",
-        "additionalNames": []
+        "additionalNames": [],
+        "additionalCreditSources": []
       },
       "source": {
         "label": "rotordeck/osd-fonts",
@@ -1244,6 +1869,10 @@
       "compatibilityProfileIds": [
         "compat-betaflight-max7456"
       ],
+      "publicationReview": {
+        "status": "cleared",
+        "notes": []
+      },
       "licenseRefs": [
         {
           "licenseId": "license-cc0-1-0",
@@ -1263,7 +1892,10 @@
       "artifacts": [
         {
           "id": "cc0-m5x7-source-1",
+          "availability": "local",
           "path": "fonts/cc0/m5x7.mcm",
+          "externalUrl": null,
+          "externalLabel": null,
           "role": "source",
           "formatProfileId": "format-max7456-mcm",
           "glyphMapId": "glyphmap-betaflight-byte-index",
@@ -1280,6 +1912,16 @@
       "previews": [
         {
           "id": "cover",
+          "fontId": "cc0-m5x7",
+          "artifactIds": [
+            "cc0-m5x7-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cover",
           "kind": "cover",
           "gallery": "analog",
@@ -1289,6 +1931,16 @@
         },
         {
           "id": "cruise",
+          "fontId": "cc0-m5x7",
+          "artifactIds": [
+            "cc0-m5x7-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cruise",
           "kind": "scene",
           "gallery": "analog",
@@ -1298,6 +1950,16 @@
         },
         {
           "id": "long-range",
+          "fontId": "cc0-m5x7",
+          "artifactIds": [
+            "cc0-m5x7-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Long range",
           "kind": "scene",
           "gallery": "analog",
@@ -1307,6 +1969,16 @@
         },
         {
           "id": "race",
+          "fontId": "cc0-m5x7",
+          "artifactIds": [
+            "cc0-m5x7-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Race",
           "kind": "scene",
           "gallery": "analog",
@@ -1323,7 +1995,8 @@
       "collection": "cc0",
       "attribution": {
         "primaryName": "Jayvee Enaguas",
-        "additionalNames": []
+        "additionalNames": [],
+        "additionalCreditSources": []
       },
       "source": {
         "label": "rotordeck/osd-fonts",
@@ -1343,6 +2016,10 @@
       "compatibilityProfileIds": [
         "compat-betaflight-max7456"
       ],
+      "publicationReview": {
+        "status": "cleared",
+        "notes": []
+      },
       "licenseRefs": [
         {
           "licenseId": "license-cc0-1-0",
@@ -1362,7 +2039,10 @@
       "artifacts": [
         {
           "id": "cc0-pixel-operator-mono-source-1",
+          "availability": "local",
           "path": "fonts/cc0/pixel-operator-mono.mcm",
+          "externalUrl": null,
+          "externalLabel": null,
           "role": "source",
           "formatProfileId": "format-max7456-mcm",
           "glyphMapId": "glyphmap-betaflight-byte-index",
@@ -1379,6 +2059,16 @@
       "previews": [
         {
           "id": "cover",
+          "fontId": "cc0-pixel-operator-mono",
+          "artifactIds": [
+            "cc0-pixel-operator-mono-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cover",
           "kind": "cover",
           "gallery": "analog",
@@ -1388,6 +2078,16 @@
         },
         {
           "id": "cruise",
+          "fontId": "cc0-pixel-operator-mono",
+          "artifactIds": [
+            "cc0-pixel-operator-mono-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cruise",
           "kind": "scene",
           "gallery": "analog",
@@ -1397,6 +2097,16 @@
         },
         {
           "id": "long-range",
+          "fontId": "cc0-pixel-operator-mono",
+          "artifactIds": [
+            "cc0-pixel-operator-mono-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Long range",
           "kind": "scene",
           "gallery": "analog",
@@ -1406,6 +2116,16 @@
         },
         {
           "id": "race",
+          "fontId": "cc0-pixel-operator-mono",
+          "artifactIds": [
+            "cc0-pixel-operator-mono-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Race",
           "kind": "scene",
           "gallery": "analog",
@@ -1422,7 +2142,8 @@
       "collection": "cc0",
       "attribution": {
         "primaryName": "GGBotNet",
-        "additionalNames": []
+        "additionalNames": [],
+        "additionalCreditSources": []
       },
       "source": {
         "label": "rotordeck/osd-fonts",
@@ -1442,6 +2163,10 @@
       "compatibilityProfileIds": [
         "compat-betaflight-max7456"
       ],
+      "publicationReview": {
+        "status": "cleared",
+        "notes": []
+      },
       "licenseRefs": [
         {
           "licenseId": "license-cc0-1-0",
@@ -1461,7 +2186,10 @@
       "artifacts": [
         {
           "id": "cc0-public-pixel-source-1",
+          "availability": "local",
           "path": "fonts/cc0/public-pixel.mcm",
+          "externalUrl": null,
+          "externalLabel": null,
           "role": "source",
           "formatProfileId": "format-max7456-mcm",
           "glyphMapId": "glyphmap-betaflight-byte-index",
@@ -1478,6 +2206,16 @@
       "previews": [
         {
           "id": "cover",
+          "fontId": "cc0-public-pixel",
+          "artifactIds": [
+            "cc0-public-pixel-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cover",
           "kind": "cover",
           "gallery": "analog",
@@ -1487,6 +2225,16 @@
         },
         {
           "id": "cruise",
+          "fontId": "cc0-public-pixel",
+          "artifactIds": [
+            "cc0-public-pixel-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Cruise",
           "kind": "scene",
           "gallery": "analog",
@@ -1496,6 +2244,16 @@
         },
         {
           "id": "long-range",
+          "fontId": "cc0-public-pixel",
+          "artifactIds": [
+            "cc0-public-pixel-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Long range",
           "kind": "scene",
           "gallery": "analog",
@@ -1505,6 +2263,16 @@
         },
         {
           "id": "race",
+          "fontId": "cc0-public-pixel",
+          "artifactIds": [
+            "cc0-public-pixel-source-1"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
           "title": "Race",
           "kind": "scene",
           "gallery": "analog",
@@ -1523,6 +2291,13 @@
         "primaryName": "Dan (Knifa)",
         "additionalNames": [
           "Material Design Icons by Pictogrammers"
+        ],
+        "additionalCreditSources": [
+          {
+            "name": "Material Design Icons by Pictogrammers",
+            "url": "https://pictogrammers.com/license/",
+            "details": "The source provenance credits Pictogrammers; verify the exact upstream icon license scope and required attribution before publishing derivatives."
+          }
         ]
       },
       "source": {
@@ -1541,6 +2316,12 @@
         "firmware-betaflight"
       ],
       "compatibilityProfileIds": [],
+      "publicationReview": {
+        "status": "review-required",
+        "notes": [
+          "Review the exact Material Design Icons source/license scope and required attribution before publishing this artifact or any derivative."
+        ]
+      },
       "licenseRefs": [
         {
           "licenseId": "license-cc-by-sa-4-0",
@@ -1553,7 +2334,10 @@
       "artifacts": [
         {
           "id": "material-osd-source-1",
+          "availability": "local",
           "path": "fonts/material/material-osd-36x54.png",
+          "externalUrl": null,
+          "externalLabel": null,
           "role": "source",
           "formatProfileId": "format-pngsheet-36x54",
           "glyphMapId": null,
@@ -1564,11 +2348,14 @@
           "licenseIds": [
             "license-cc-by-sa-4-0"
           ],
-          "published": true
+          "published": false
         },
         {
           "id": "material-osd-source-2",
+          "availability": "local",
           "path": "fonts/material/material-osd-24x36.png",
+          "externalUrl": null,
+          "externalLabel": null,
           "role": "source",
           "formatProfileId": "format-pngsheet-24x36",
           "glyphMapId": null,
@@ -1579,12 +2366,18 @@
           "licenseIds": [
             "license-cc-by-sa-4-0"
           ],
-          "published": true
+          "published": false
         }
       ],
       "previews": [
         {
           "id": "cover",
+          "fontId": "material-osd",
+          "artifactIds": [
+            "material-osd-source-1"
+          ],
+          "displayProfileIds": [],
+          "compatibilityProfileIds": [],
           "title": "Cover",
           "kind": "cover",
           "gallery": "hd",
@@ -1594,6 +2387,12 @@
         },
         {
           "id": "cruise",
+          "fontId": "material-osd",
+          "artifactIds": [
+            "material-osd-source-1"
+          ],
+          "displayProfileIds": [],
+          "compatibilityProfileIds": [],
           "title": "Cruise",
           "kind": "scene",
           "gallery": "hd",
@@ -1603,6 +2402,12 @@
         },
         {
           "id": "long-range",
+          "fontId": "material-osd",
+          "artifactIds": [
+            "material-osd-source-1"
+          ],
+          "displayProfileIds": [],
+          "compatibilityProfileIds": [],
           "title": "Long range",
           "kind": "scene",
           "gallery": "hd",
@@ -1612,6 +2417,12 @@
         },
         {
           "id": "race",
+          "fontId": "material-osd",
+          "artifactIds": [
+            "material-osd-source-1"
+          ],
+          "displayProfileIds": [],
+          "compatibilityProfileIds": [],
           "title": "Race",
           "kind": "scene",
           "gallery": "hd",
@@ -1628,7 +2439,8 @@
       "collection": "vanta",
       "attribution": {
         "primaryName": "Isaiah Jalsevac",
-        "additionalNames": []
+        "additionalNames": [],
+        "additionalCreditSources": []
       },
       "source": {
         "label": "Isaiah-Jalsevac/FPVFonts",
@@ -1646,6 +2458,10 @@
         "firmware-betaflight"
       ],
       "compatibilityProfileIds": [],
+      "publicationReview": {
+        "status": "cleared",
+        "notes": []
+      },
       "licenseRefs": [
         {
           "licenseId": "license-gpl-3-0-or-later",
@@ -1658,7 +2474,10 @@
       "artifacts": [
         {
           "id": "vanta-cyan-source-1",
+          "availability": "local",
           "path": "fonts/vanta/vanta-cyan-36x54.png",
+          "externalUrl": null,
+          "externalLabel": null,
           "role": "source",
           "formatProfileId": "format-pngsheet-36x54",
           "glyphMapId": null,
@@ -1675,6 +2494,12 @@
       "previews": [
         {
           "id": "cover",
+          "fontId": "vanta-cyan",
+          "artifactIds": [
+            "vanta-cyan-source-1"
+          ],
+          "displayProfileIds": [],
+          "compatibilityProfileIds": [],
           "title": "Cover",
           "kind": "cover",
           "gallery": "hd",
@@ -1684,6 +2509,12 @@
         },
         {
           "id": "cruise",
+          "fontId": "vanta-cyan",
+          "artifactIds": [
+            "vanta-cyan-source-1"
+          ],
+          "displayProfileIds": [],
+          "compatibilityProfileIds": [],
           "title": "Cruise",
           "kind": "scene",
           "gallery": "hd",
@@ -1693,6 +2524,12 @@
         },
         {
           "id": "long-range",
+          "fontId": "vanta-cyan",
+          "artifactIds": [
+            "vanta-cyan-source-1"
+          ],
+          "displayProfileIds": [],
+          "compatibilityProfileIds": [],
           "title": "Long range",
           "kind": "scene",
           "gallery": "hd",
@@ -1702,6 +2539,12 @@
         },
         {
           "id": "race",
+          "fontId": "vanta-cyan",
+          "artifactIds": [
+            "vanta-cyan-source-1"
+          ],
+          "displayProfileIds": [],
+          "compatibilityProfileIds": [],
           "title": "Race",
           "kind": "scene",
           "gallery": "hd",
@@ -1718,7 +2561,8 @@
       "collection": "vanta",
       "attribution": {
         "primaryName": "Isaiah Jalsevac",
-        "additionalNames": []
+        "additionalNames": [],
+        "additionalCreditSources": []
       },
       "source": {
         "label": "Isaiah-Jalsevac/FPVFonts",
@@ -1736,6 +2580,10 @@
         "firmware-betaflight"
       ],
       "compatibilityProfileIds": [],
+      "publicationReview": {
+        "status": "cleared",
+        "notes": []
+      },
       "licenseRefs": [
         {
           "licenseId": "license-gpl-3-0-or-later",
@@ -1748,7 +2596,10 @@
       "artifacts": [
         {
           "id": "vanta-source-1",
+          "availability": "local",
           "path": "fonts/vanta/vanta-36x54.png",
+          "externalUrl": null,
+          "externalLabel": null,
           "role": "source",
           "formatProfileId": "format-pngsheet-36x54",
           "glyphMapId": null,
@@ -1765,6 +2616,12 @@
       "previews": [
         {
           "id": "cover",
+          "fontId": "vanta",
+          "artifactIds": [
+            "vanta-source-1"
+          ],
+          "displayProfileIds": [],
+          "compatibilityProfileIds": [],
           "title": "Cover",
           "kind": "cover",
           "gallery": "hd",
@@ -1774,6 +2631,12 @@
         },
         {
           "id": "cruise",
+          "fontId": "vanta",
+          "artifactIds": [
+            "vanta-source-1"
+          ],
+          "displayProfileIds": [],
+          "compatibilityProfileIds": [],
           "title": "Cruise",
           "kind": "scene",
           "gallery": "hd",
@@ -1783,6 +2646,12 @@
         },
         {
           "id": "long-range",
+          "fontId": "vanta",
+          "artifactIds": [
+            "vanta-source-1"
+          ],
+          "displayProfileIds": [],
+          "compatibilityProfileIds": [],
           "title": "Long range",
           "kind": "scene",
           "gallery": "hd",
@@ -1792,6 +2661,12 @@
         },
         {
           "id": "race",
+          "fontId": "vanta",
+          "artifactIds": [
+            "vanta-source-1"
+          ],
+          "displayProfileIds": [],
+          "compatibilityProfileIds": [],
           "title": "Race",
           "kind": "scene",
           "gallery": "hd",

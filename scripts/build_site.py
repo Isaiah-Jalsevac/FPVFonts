@@ -510,7 +510,7 @@ def render_font_page(
 """
 
 def render_sitemap(index: dict) -> str:
-    paths = ["", "hd.html", "convert.html", "install.html"]
+    paths = ["", "convert.html", "install.html"]
     paths += [f"font/{font['id']}.html" for font in index["fonts"]]
     urls = "".join(f"  <url>\n    <loc>{SITE_URL}{path}</loc>\n  </url>\n" for path in paths)
     return (
