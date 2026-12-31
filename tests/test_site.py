@@ -170,6 +170,20 @@ class RepoSiteTests(unittest.TestCase):
     def test_cli_check_passes(self):
         self.assertEqual(build_site.main(["--check"]), 0)
 
+    def test_static_v1_fallback_respects_v2_publication_flags(self):
+        index, _ = build_index(ROOT)
+        publication_data = build_site.load_v2_publication_data(ROOT)
+        self.assertIsNotNone(publication_data)
+        static_list = build_site.render_static_list(index, "all", publication_data)
+        self.assertIn("Downloads withheld pending publication review.", static_list)
+        self.assertNotIn('href="fonts/material/material-osd-36x54.png"', static_list)
+        self.assertNotIn('href="fonts/material/material-osd-24x36.png"', static_list)
+
+        pages = build_site.build_pages(ROOT, index)
+        material_page = pages["font/material-osd.html"]
+        self.assertNotIn("og:image", material_page)
+        self.assertIn("Details, recorded compatibility information and licensing for Material OSD.", material_page)
+
     def test_cc0_import_matches_committed_fonts(self):
         self.assertEqual(import_cc0.main(["--check"]), 0)
 
