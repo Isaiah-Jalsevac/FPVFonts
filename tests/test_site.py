@@ -185,6 +185,13 @@ class RepoSiteTests(unittest.TestCase):
         self.assertNotIn("og:image", material_page)
         self.assertIn("Details, recorded compatibility information and licensing for Material OSD.", material_page)
 
+    def test_github_pages_excludes_unpublished_material_assets(self):
+        config = json.loads((ROOT / "_config.yml").read_text(encoding="utf-8"))
+        self.assertEqual(set(config["exclude"]), {"fonts/material", "previews/material"})
+        document = json.loads((ROOT / "data" / "fonts-v2.json").read_text(encoding="utf-8"))
+        material = next(font for font in document["fonts"] if font["id"] == "material-osd")
+        self.assertTrue(all(artifact["published"] is False for artifact in material["artifacts"]))
+
     def test_sitemap_omits_legacy_redirect_and_lists_all_detail_pages(self):
         index, _ = build_index(ROOT)
         sitemap = ET.fromstring(build_site.build_pages(ROOT, index)["sitemap.xml"])
