@@ -48,10 +48,15 @@ Checks run against the merged `main` implementation:
 | `python3 scripts/build_site.py --check` | 19 fonts and 76 legacy previews current |
 | Local release audit | 25 HTML pages; 272 local links/assets and anchors resolve; 22 expected sitemap entries |
 
-The repository has no automated real-browser interaction suite. Automated DOM
-module tests and generated responsive asset checks do not confirm actual visual
-behavior in desktop/mobile browsers. GitHub Pages deployment is configured
-outside this repository and must be checked after push.
+GitHub Actions confirmed successful validation and Pages deployment for the
+integration push at `42d3853`. Live GET checks returned 200 for the gallery,
+v2 index, image manifest, responsive image, detail pages, install guide and
+converter. The live gallery, filter module, v2 index, stylesheet, detail page,
+install guide, converter and sitemap matched their local files. Direct Material
+font and preview paths returned 404. No browser binary or browser automation
+was available, so interactive filter behavior and visual mobile layout were
+not manually tested; local tests cover filter logic and responsive asset
+generation.
 
 ## Known limits and open follow-up
 

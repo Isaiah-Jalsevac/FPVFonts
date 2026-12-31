@@ -18,8 +18,8 @@
 
 | Task | Status |
 |---|---|
-| Confirm the pushed `main` commit is published by GitHub Pages and review live routes/assets | Pending deployment after push; Pages configuration is external to this repository |
-| Review the live gallery, filter interaction, representative detail pages, install guide, converter and mobile layout in an interactive browser | No browser automation is configured in the repository; distinguish live HTTP/deployment checks from visual interaction testing |
+| Confirm the pushed `main` commit is published by GitHub Pages and review live routes/assets | Complete for integration push `42d3853`; Pages workflow succeeded, key routes returned 200, and excluded Material paths returned 404 |
+| Review the live gallery, filter interaction, representative detail pages, install guide, converter and mobile layout in an interactive browser | HTTP routes and source parity checked; interactive behavior and visual mobile layout remain unverified because no browser binary/automation is available |
 | Verify installation procedures against current upstream documentation or hardware | Remains open; retain the guide's existing tested/unverified labels |
 
 ## Integration constraints
