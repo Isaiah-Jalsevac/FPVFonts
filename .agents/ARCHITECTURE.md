@@ -1,10 +1,10 @@
 # FPVFonts — Architecture
 
-> Verified against `main` at commit `c018704` (2026-12-30). This document
-> describes the **implemented v1 architecture** on `main`. The v2 schema,
-> profile registry and UI plan exist only as uncommitted worktree draft
-> documents and are **not** part of the running site (see
-> [PROJECT_STATE.md](PROJECT_STATE.md) and [CURRENT_TASKS.md](CURRENT_TASKS.md)).
+> Verified against the integrated `main` merge `36f4f7c` (2026-12-31). The
+> production gallery now uses the v2 data contract and explicit compatibility
+> profiles. Sections describing `data/fonts.json` and `build_site.py` document
+> the still-used legacy pipeline; current v2 behavior is summarized in section
+> 9.
 
 ## 1. Overview and technology stack
 
@@ -23,8 +23,8 @@ web server application, no runtime framework and no database service.
 ## 2. Repository structure
 
 ```text
-index.html                  Analog gallery (home)
-hd.html                     HD gallery
+index.html                  Production unified v2 gallery (home)
+hd.html                     Legacy route to the unified gallery
 convert.html                Client-side converter
 install.html                Installation guide
 404.html                    Not-found page (absolute production URLs)
@@ -39,9 +39,14 @@ js/osd/model.js             Shared glyph model, quantisation, resampling
 js/osd/mcm.js               MAX7456 .mcm reader/writer
 js/osd/pngsheet.js          PNG font sheet reader/writer
 js/osd/convert.js           Format detection and conversion orchestration
-data/fonts.json             Generated font index (schema 1; do not hand-edit)
+data/fonts-v2.json          Generated v2 frontend index (do not hand-edit)
+data/fonts.json             Legacy generated index (schema 1)
+data/profiles.json          V2 firmware/display/format/compatibility registry
+data/font-records-v2.json   V2 font records
+data/gallery-images.json    Responsive preview asset manifest
 fonts/<collection>/         Font files + hand-edited <id>.json metadata
-previews/<collection>/      Generated preview PNGs (76 files)
+previews/<collection>/      Generated preview PNGs (Material excluded by Pages)
+assets/gallery/             Responsive WebP gallery previews
 assets/backgrounds/         Preview backdrops (default.jpg shared)
 assets/logos/               SVG logo options (header uses reticle mark)
 licenses/                   Licence texts
@@ -249,18 +254,20 @@ Both `scripts/osdlib.py` and `js/osd/model.js` use the same conceptual model:
   `<scene>-<gallery>` → `<scene>` → `default`, centre-cropped and dimmed to 50%
   brightness; flat `#202020` if no backdrop exists.
 
-## 6. Frontend architecture
+## 6. Legacy frontend and converter architecture
+
+This section documents v1 pieces that remain in the repository, especially the
+converter and the generated compatibility fallback. The production gallery is
+the v2 UI described in section 9.
 
 - **Shared shell**: each hand-authored page repeats the header/footer/theme
   script; generated font pages reuse these blocks extracted from `index.html`
   via regex in `build_site.py`. Styling is one file, `css/site.css`, with CSS
   custom properties for dark (default) and light themes and a
   `prefers-reduced-motion` rule.
-- **Gallery (`js/gallery.js`)**: module-scoped DOM controller; fetches
-  `data/fonts.json`, builds cards with `textContent`-only text insertion,
-  supports tokenised case-insensitive substring search, and uses a shared
-  `role="dialog"` preview modal with arrow-key navigation, Escape/backdrop
-  close, focus restore and Tab containment.
+- **Legacy gallery behavior**: the v1 generated index and no-script lists
+  remain as build outputs/fallback content. `index.html` uses the v2 data
+  adapter and gallery components described in section 9.
 - **Font pages (`js/font-page.js`)**: scroll-snap carousel with previous/next
   buttons and arrow keys; opens a single-image lightbox with focus restore and
   Close-only focus trap.
@@ -280,6 +287,9 @@ the same codecs and conversion logic can run in browser and Node tests.
 |---|---|
 | Font metadata → build | Strict v1 schema above; `build_site.py` validation is authoritative |
 | Build → frontend | `data/fonts.json` schema 1 + generated preview PNGs + static font pages |
+| V2 records → production gallery | `font-records-v2.json` + `profiles.json` → `data/fonts-v2.json`; validated by `validate_v2.py` and `build_v2_index.py` |
+| Gallery previews → responsive assets | `data/fonts-v2.json` publication states → `data/gallery-images.json` and generated WebP variants |
+| Compatibility UI | Enabled `compatibilityProfileIds` resolved through the registry; file name, extension and dimensions are not compatibility evidence |
 | Python ↔ JS font model | Same glyph/font model, MCM encoding, quantisation thresholds, resampling and limits; tested with matching cases in `tests/test_osdlib.py`, `tests/test_pngsheet.py`, `tests/*.test.mjs` |
 | Browser ↔ converter core | `readFont`, `convertFont`, `conversionNotices`, `sourceLabel`, `targetFor`, `TARGETS` in `js/osd/convert.js`; PNG decode injection for Node tests |
 | URL contract | All internal links/paths relative so the site works under `/FPVFonts/`; generated font page URLs are `font/<id>.html` |
@@ -289,33 +299,49 @@ the same codecs and conversion logic can run in browser and Node tests.
 ## 8. Build, validation and deployment architecture
 
 - **CI (`.github/workflows/validate.yml`)**: on pushes to `main` and all pull
-  requests, installs Pillow, runs Python tests, Node tests and
-  `python3 scripts/build_site.py --check`, with read-only repository
-  permissions.
+  requests, installs Pillow, runs Python tests, v2 semantic validation,
+  `build_v2_index.py --check`, Node tests and `build_site.py --check`, with
+  read-only repository permissions. Preview manifest/responsive asset
+  consistency is covered by Python and Node checks.
 - **Deployment**: documented as GitHub Pages from the repository root of
   `main`, live at `https://isaiah-jalsevac.github.io/FPVFonts/`. No Pages
   deployment workflow exists in the repository; the Pages configuration itself
   is external/unverified.
-- **Generated files are committed**: previews, `data/fonts.json`, font pages
-  and `sitemap.xml` are checked in; contributors must run `build_site.py` and
-  commit regenerated outputs. Static lists are embedded in `index.html` and
-  `hd.html` for crawlers/no-JS visitors.
+- **Generated files are committed**: v2 source/index data, responsive gallery
+  assets, legacy previews, font pages and `sitemap.xml` are checked in.
+  Contributors run the relevant v2 and legacy checks after changes.
 - **Cache busting**: static asset links use query strings such as
   `css/site.css?v=7`, `js/gallery.js?v=5`.
 
-## 9. Worktree v2 drafts (not current architecture)
+## 9. Current v2 data and gallery architecture
 
-The following are uncommitted proposals in other worktrees and are **not**
-implemented on `main`:
+The production entry point is `index.html`, which loads `data/fonts-v2.json`
+through `js/core/data-adapter.js`. The generated index combines the records in
+`data/font-records-v2.json` with the registry in `data/profiles.json`; the
+contract is defined by `schemas/fpvfonts-v2.schema.json`.
 
-- `feature/core-v2` contains a draft v2 schema (`schemas/fpvfonts-v2.schema.json`),
-  a profile registry (`data/profiles.json`) covering firmware/display/
-  receiver/format/glyph-map/compatibility/conversion profiles, a dry-run
-  migration script and validator with tests. All files are untracked.
-- `feature/ui-v2` contains `docs/FRONTEND-PLAN.md`, an audit and proposed UI v2
-  plan (unified gallery, registry-driven filters/converter, restructured
-  install docs, shared lightbox), explicitly blocked on a Core contract and
-  with no implementation started.
+- `scripts/validate_v2.py` validates schema shape, references, source paths,
+  publication gates and compatibility/artifact relationships.
+- `scripts/build_v2_index.py --check` verifies the checked-in frontend index
+  matches its source registry and records.
+- `js/core/compatibility.js` exposes only enabled, explicitly recorded
+  compatibility claims. Extensions, filenames, cell dimensions, preview tags
+  and format profiles do not establish compatibility.
+- `js/core/filter.js` applies firmware and display selections independently;
+  selections within either group are ORed, and the two groups are ANDed.
+- `js/components/` renders gallery cards, detail content, compatibility and
+  preview lightboxes. `font/<id>.html` pages load their record by stable font
+  id from the v2 index.
+- `scripts/build_gallery_images.py` generates and checks the responsive WebP
+  preview manifest in `data/gallery-images.json`. It omits previews tied to
+  unpublished artifacts.
+- `scripts/build_site.py` remains responsible for validating legacy source
+  metadata, the legacy index, generated preview PNGs, static fallbacks, detail
+  pages and the sitemap. The converter remains a separate client-side app and
+  continues to detect input from file contents.
+- `_config.yml` excludes `fonts/material` and `previews/material` from
+  GitHub Pages output. Material artifacts remain unpublished in the v2 index,
+  and the responsive gallery asset manifest contains no Material previews.
 
-If/when these are accepted and merged, [ARCHITECTURE.md](ARCHITECTURE.md) must
-be updated to describe the implemented v2 architecture.
+The Core and UI v2 work was integrated into `main` by merge `36f4f7c`. The
+feature branches and their worktrees remain intact.
