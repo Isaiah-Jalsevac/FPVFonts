@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Open Source FPV Fonts for Analog OSD — FPVFonts</title>
-  <meta name="description" content="Free, open source FPV fonts for analog OSD. Preview and download Betaflight MAX7456 .mcm fonts.">
+  <title>Open Source FPV OSD Fonts — FPVFonts</title>
+  <meta name="description" content="Free, open source FPV OSD fonts for analog and digital video. Preview, filter and download font files with compatibility and verification information.">
   <link rel="canonical" href="https://isaiah-jalsevac.github.io/FPVFonts/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Open Source FPV Fonts for Analog OSD — FPVFonts">
-  <meta property="og:description" content="Free, open source FPV fonts for analog OSD. Preview and download Betaflight MAX7456 .mcm fonts.">
+  <meta property="og:title" content="Open Source FPV OSD Fonts — FPVFonts">
+  <meta property="og:description" content="Free, open source FPV OSD fonts for analog and digital video. Preview, filter and download font files with compatibility and verification information.">
   <meta property="og:url" content="https://isaiah-jalsevac.github.io/FPVFonts/">
   <meta property="og:image" content="https://isaiah-jalsevac.github.io/FPVFonts/previews/betaflight/bold-analog-cover.png">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"FPVFonts","url":"https://isaiah-jalsevac.github.io/FPVFonts/"}</script>
   <meta name="theme-color" content="#191713">
-  <link rel="stylesheet" href="css/site.css?v=7">
+  <link rel="stylesheet" href="css/site.css?v=10">
   <script>
     // Apply a stored light-theme choice before first paint; dark is the default.
     try {
@@ -27,7 +27,7 @@
     }
   </script>
 </head>
-<body data-gallery="analog">
+<body data-page="gallery">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -49,8 +49,7 @@
       </a>
       <nav aria-label="Main">
         <ul class="nav">
-          <li><a href="index.html" aria-current="page">Analog</a></li>
-          <li><a href="hd.html">HD</a></li>
+          <li><a href="index.html" aria-current="page">Gallery</a></li>
           <li><a href="convert.html">Convert</a></li>
           <li><a href="install.html">Install</a></li>
           <li><a href="https://github.com/Isaiah-Jalsevac/FPVFonts/blob/main/CONTRIBUTING.md">Contribute</a></li>
@@ -80,19 +79,44 @@
 
   <main id="main" class="wrap">
     <section class="intro" aria-labelledby="page-title">
-      <h1 id="page-title">Open source analog FPV OSD fonts</h1>
-      <p>Free, open source FPV fonts for analog OSD. Each font has a cover specimen and three sample OSD layouts drawn with its own glyphs. Click a preview to open it larger.</p>
+      <h1 id="page-title">Open source FPV OSD fonts</h1>
+      <p>Browse every font in one catalogue. Search by name or creator, filter by firmware and display system, and check the recorded compatibility and verification status before downloading. Click a preview to open it larger.</p>
+      <details class="status-legend">
+        <summary>How compatibility and verification labels work</summary>
+        <dl>
+          <dt>Format verified</dt><dd>File format or glyph indexing was checked. This does not verify hardware installation.</dd>
+          <dt>Documented</dt><dd>Supported by documentation; not yet verified against files or hardware.</dd>
+          <dt>Unverified</dt><dd>No verification evidence is recorded.</dd>
+          <dt>No compatibility claim</dt><dd>No claim is recorded for this font. A missing claim is not proof that the font is incompatible.</dd>
+        </dl>
+        <p>Local downloads are hosted on this site. External links open another site and are not downloadable from here.</p>
+      </details>
     </section>
 
-    <section class="controls" aria-label="Search">
-      <label for="search">Search fonts</label>
-      <input id="search" type="search" placeholder="Name, author, licence, firmware…" autocomplete="off" spellcheck="false">
+    <section class="controls" aria-label="Search and filters">
+      <div class="search-row">
+        <div class="search-field">
+          <label for="search">Search fonts</label>
+          <input id="search" type="search" placeholder="Name or creator…" autocomplete="off" spellcheck="false">
+        </div>
+        <button id="clear-filters" class="clear-button" type="button" disabled>Clear filters</button>
+      </div>
+      <div id="filter-panel" class="filter-panel">
+        <fieldset class="filter-group">
+          <legend>Firmware</legend>
+          <div id="firmware-filters" class="filter-options"></div>
+        </fieldset>
+        <fieldset class="filter-group">
+          <legend>Display system</legend>
+          <div id="display-filters" class="filter-options"></div>
+        </fieldset>
+      </div>
       <p id="result-count" class="count" role="status" aria-live="polite">Loading…</p>
     </section>
 
     <p id="gallery-error" class="alert" role="alert" hidden></p>
     <noscript>
-      <p class="alert">Previews and search need JavaScript. The download links below work without it.</p>
+      <p class="alert">Previews, search and filters need JavaScript. The download links below work without it.</p>
 <!-- fonts:start -->
 <ul class="static-fonts">
 <li><a href="font/betaflight-betaflight.html">Betaflight</a> by Betaflight: <a href="fonts/betaflight/betaflight.mcm" download>.mcm</a></li>
@@ -111,6 +135,9 @@
 <li><a href="font/cc0-m5x7.html">m5x7</a> by Daniel Linssen: <a href="fonts/cc0/m5x7.mcm" download>.mcm</a></li>
 <li><a href="font/cc0-pixel-operator-mono.html">Pixel Operator Mono</a> by Jayvee Enaguas: <a href="fonts/cc0/pixel-operator-mono.mcm" download>.mcm</a></li>
 <li><a href="font/cc0-public-pixel.html">Public Pixel</a> by GGBotNet: <a href="fonts/cc0/public-pixel.mcm" download>.mcm</a></li>
+<li><a href="font/material-osd.html">Material OSD</a> by Dan (Knifa): Downloads withheld pending publication review.</li>
+<li><a href="font/vanta.html">Vanta</a> by Isaiah Jalsevac: <a href="fonts/vanta/vanta-36x54.png" download>36×54 PNG</a></li>
+<li><a href="font/vanta-cyan.html">Vanta Cyan</a> by Isaiah Jalsevac: <a href="fonts/vanta/vanta-cyan-36x54.png" download>36×54 PNG</a></li>
 </ul>
 <!-- fonts:end -->
     </noscript>
@@ -135,10 +162,14 @@
         <button id="preview-close" class="preview-control" type="button">Close</button>
       </div>
       <figure class="preview-figure">
-        <img id="preview-image" class="preview-dialog-image" alt="">
+        <picture class="preview-picture">
+          <source id="preview-image-source" type="image/webp">
+          <img id="preview-image" class="preview-dialog-image" alt="" decoding="async">
+        </picture>
         <figcaption class="preview-dialog-footer">
           <span id="preview-count" class="preview-count" aria-live="polite"></span>
           <span class="preview-nav">
+            <a id="preview-detail-link" class="preview-control preview-detail-link" href="#">Details</a>
             <button id="preview-prev" class="preview-control" type="button">Previous</button>
             <button id="preview-next" class="preview-control" type="button">Next</button>
           </span>
@@ -148,6 +179,6 @@
   </div>
 
   <script type="module" src="js/theme.js?v=3"></script>
-  <script type="module" src="js/gallery.js?v=5"></script>
+  <script type="module" src="js/gallery.js?v=8"></script>
 </body>
 </html>

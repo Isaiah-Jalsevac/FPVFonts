@@ -1,0 +1,3710 @@
+{
+  "fonts": [
+    {
+      "artifacts": [
+        {
+          "availability": "local",
+          "bytes": 147463,
+          "conversionRuleId": null,
+          "derivedFromArtifactId": null,
+          "externalLabel": null,
+          "externalUrl": null,
+          "formatProfileId": "format-max7456-mcm",
+          "glyphMapId": "glyphmap-betaflight-byte-index",
+          "id": "betaflight-betaflight-source-1",
+          "licenseIds": [
+            "license-gpl-3-0-or-later"
+          ],
+          "path": "fonts/betaflight/betaflight.mcm",
+          "published": true,
+          "role": "source",
+          "sha256": "3d39665c7552db6c708b6dadf72341a7797b546ccaaa316abecb79d033ab7e34"
+        }
+      ],
+      "attribution": {
+        "additionalCreditSources": [],
+        "additionalNames": [],
+        "primaryName": "Betaflight"
+      },
+      "collection": "betaflight",
+      "compatibilityProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "firmwareProfileIds": [
+        "firmware-betaflight"
+      ],
+      "id": "betaflight-betaflight",
+      "legacyMetadata": {
+        "firmwareIds": [
+          "firmware-betaflight"
+        ],
+        "layout": "betaflight",
+        "metadataPath": "fonts/betaflight/betaflight-betaflight.json"
+      },
+      "licenseRefs": [
+        {
+          "evidenceSourceUrl": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/LICENSE",
+          "licenseId": "license-gpl-3-0-or-later",
+          "licenseTextPath": "licenses/GPL-3.0.txt",
+          "name": "GNU General Public License v3.0 or later",
+          "part": "whole"
+        }
+      ],
+      "name": "Betaflight",
+      "previews": [
+        {
+          "artifactIds": [
+            "betaflight-betaflight-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-betaflight",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cover",
+          "kind": "cover",
+          "path": "previews/betaflight/betaflight-analog-cover.png",
+          "title": "Cover",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-betaflight-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-betaflight",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cruise",
+          "kind": "scene",
+          "path": "previews/betaflight/betaflight-analog-cruise.png",
+          "title": "Cruise",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-betaflight-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-betaflight",
+          "gallery": "analog",
+          "height": 576,
+          "id": "long-range",
+          "kind": "scene",
+          "path": "previews/betaflight/betaflight-analog-long-range.png",
+          "title": "Long range",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-betaflight-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-betaflight",
+          "gallery": "analog",
+          "height": 576,
+          "id": "race",
+          "kind": "scene",
+          "path": "previews/betaflight/betaflight-analog-race.png",
+          "title": "Race",
+          "width": 720
+        }
+      ],
+      "publicationReview": {
+        "notes": [],
+        "status": "cleared"
+      },
+      "source": {
+        "commit": "1e9958d4c72f6388ea7745d6d1488caac2b75f2b",
+        "label": "betaflight/betaflight-app",
+        "url": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/resources/osd/1/betaflight.mcm"
+      },
+      "variants": []
+    },
+    {
+      "artifacts": [
+        {
+          "availability": "local",
+          "bytes": 147463,
+          "conversionRuleId": null,
+          "derivedFromArtifactId": null,
+          "externalLabel": null,
+          "externalUrl": null,
+          "formatProfileId": "format-max7456-mcm",
+          "glyphMapId": "glyphmap-betaflight-byte-index",
+          "id": "betaflight-bold-source-1",
+          "licenseIds": [
+            "license-gpl-3-0-or-later"
+          ],
+          "path": "fonts/betaflight/bold.mcm",
+          "published": true,
+          "role": "source",
+          "sha256": "977cd0dfefd20f03740bbff1fb5377118b731a9877e6e6a646292ea98d4491bd"
+        }
+      ],
+      "attribution": {
+        "additionalCreditSources": [],
+        "additionalNames": [],
+        "primaryName": "Betaflight"
+      },
+      "collection": "betaflight",
+      "compatibilityProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "firmwareProfileIds": [
+        "firmware-betaflight"
+      ],
+      "id": "betaflight-bold",
+      "legacyMetadata": {
+        "firmwareIds": [
+          "firmware-betaflight"
+        ],
+        "layout": "betaflight",
+        "metadataPath": "fonts/betaflight/betaflight-bold.json"
+      },
+      "licenseRefs": [
+        {
+          "evidenceSourceUrl": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/LICENSE",
+          "licenseId": "license-gpl-3-0-or-later",
+          "licenseTextPath": "licenses/GPL-3.0.txt",
+          "name": "GNU General Public License v3.0 or later",
+          "part": "whole"
+        }
+      ],
+      "name": "Bold",
+      "previews": [
+        {
+          "artifactIds": [
+            "betaflight-bold-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-bold",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cover",
+          "kind": "cover",
+          "path": "previews/betaflight/bold-analog-cover.png",
+          "title": "Cover",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-bold-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-bold",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cruise",
+          "kind": "scene",
+          "path": "previews/betaflight/bold-analog-cruise.png",
+          "title": "Cruise",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-bold-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-bold",
+          "gallery": "analog",
+          "height": 576,
+          "id": "long-range",
+          "kind": "scene",
+          "path": "previews/betaflight/bold-analog-long-range.png",
+          "title": "Long range",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-bold-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-bold",
+          "gallery": "analog",
+          "height": 576,
+          "id": "race",
+          "kind": "scene",
+          "path": "previews/betaflight/bold-analog-race.png",
+          "title": "Race",
+          "width": 720
+        }
+      ],
+      "publicationReview": {
+        "notes": [],
+        "status": "cleared"
+      },
+      "source": {
+        "commit": "1e9958d4c72f6388ea7745d6d1488caac2b75f2b",
+        "label": "betaflight/betaflight-app",
+        "url": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/resources/osd/1/bold.mcm"
+      },
+      "variants": []
+    },
+    {
+      "artifacts": [
+        {
+          "availability": "local",
+          "bytes": 147463,
+          "conversionRuleId": null,
+          "derivedFromArtifactId": null,
+          "externalLabel": null,
+          "externalUrl": null,
+          "formatProfileId": "format-max7456-mcm",
+          "glyphMapId": "glyphmap-betaflight-byte-index",
+          "id": "betaflight-clarity-source-1",
+          "licenseIds": [
+            "license-gpl-3-0-or-later"
+          ],
+          "path": "fonts/betaflight/clarity.mcm",
+          "published": true,
+          "role": "source",
+          "sha256": "33c8b8c0cd10d3f0cc442de74bd2920703fc9a7c83814c913b73c134fb623a5a"
+        }
+      ],
+      "attribution": {
+        "additionalCreditSources": [],
+        "additionalNames": [],
+        "primaryName": "Betaflight"
+      },
+      "collection": "betaflight",
+      "compatibilityProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "firmwareProfileIds": [
+        "firmware-betaflight"
+      ],
+      "id": "betaflight-clarity",
+      "legacyMetadata": {
+        "firmwareIds": [
+          "firmware-betaflight"
+        ],
+        "layout": "betaflight",
+        "metadataPath": "fonts/betaflight/betaflight-clarity.json"
+      },
+      "licenseRefs": [
+        {
+          "evidenceSourceUrl": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/LICENSE",
+          "licenseId": "license-gpl-3-0-or-later",
+          "licenseTextPath": "licenses/GPL-3.0.txt",
+          "name": "GNU General Public License v3.0 or later",
+          "part": "whole"
+        }
+      ],
+      "name": "Clarity",
+      "previews": [
+        {
+          "artifactIds": [
+            "betaflight-clarity-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-clarity",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cover",
+          "kind": "cover",
+          "path": "previews/betaflight/clarity-analog-cover.png",
+          "title": "Cover",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-clarity-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-clarity",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cruise",
+          "kind": "scene",
+          "path": "previews/betaflight/clarity-analog-cruise.png",
+          "title": "Cruise",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-clarity-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-clarity",
+          "gallery": "analog",
+          "height": 576,
+          "id": "long-range",
+          "kind": "scene",
+          "path": "previews/betaflight/clarity-analog-long-range.png",
+          "title": "Long range",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-clarity-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-clarity",
+          "gallery": "analog",
+          "height": 576,
+          "id": "race",
+          "kind": "scene",
+          "path": "previews/betaflight/clarity-analog-race.png",
+          "title": "Race",
+          "width": 720
+        }
+      ],
+      "publicationReview": {
+        "notes": [],
+        "status": "cleared"
+      },
+      "source": {
+        "commit": "1e9958d4c72f6388ea7745d6d1488caac2b75f2b",
+        "label": "betaflight/betaflight-app",
+        "url": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/resources/osd/1/clarity.mcm"
+      },
+      "variants": []
+    },
+    {
+      "artifacts": [
+        {
+          "availability": "local",
+          "bytes": 147463,
+          "conversionRuleId": null,
+          "derivedFromArtifactId": null,
+          "externalLabel": null,
+          "externalUrl": null,
+          "formatProfileId": "format-max7456-mcm",
+          "glyphMapId": "glyphmap-betaflight-byte-index",
+          "id": "betaflight-default-source-1",
+          "licenseIds": [
+            "license-gpl-3-0-or-later"
+          ],
+          "path": "fonts/betaflight/default.mcm",
+          "published": true,
+          "role": "source",
+          "sha256": "e5ab46c3da7d57274ee1344256c8e5ee36781f6fee95e1e0880ef8f88f1f5df8"
+        }
+      ],
+      "attribution": {
+        "additionalCreditSources": [],
+        "additionalNames": [],
+        "primaryName": "Betaflight"
+      },
+      "collection": "betaflight",
+      "compatibilityProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "firmwareProfileIds": [
+        "firmware-betaflight"
+      ],
+      "id": "betaflight-default",
+      "legacyMetadata": {
+        "firmwareIds": [
+          "firmware-betaflight"
+        ],
+        "layout": "betaflight",
+        "metadataPath": "fonts/betaflight/betaflight-default.json"
+      },
+      "licenseRefs": [
+        {
+          "evidenceSourceUrl": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/LICENSE",
+          "licenseId": "license-gpl-3-0-or-later",
+          "licenseTextPath": "licenses/GPL-3.0.txt",
+          "name": "GNU General Public License v3.0 or later",
+          "part": "whole"
+        }
+      ],
+      "name": "Default",
+      "previews": [
+        {
+          "artifactIds": [
+            "betaflight-default-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-default",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cover",
+          "kind": "cover",
+          "path": "previews/betaflight/default-analog-cover.png",
+          "title": "Cover",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-default-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-default",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cruise",
+          "kind": "scene",
+          "path": "previews/betaflight/default-analog-cruise.png",
+          "title": "Cruise",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-default-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-default",
+          "gallery": "analog",
+          "height": 576,
+          "id": "long-range",
+          "kind": "scene",
+          "path": "previews/betaflight/default-analog-long-range.png",
+          "title": "Long range",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-default-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-default",
+          "gallery": "analog",
+          "height": 576,
+          "id": "race",
+          "kind": "scene",
+          "path": "previews/betaflight/default-analog-race.png",
+          "title": "Race",
+          "width": 720
+        }
+      ],
+      "publicationReview": {
+        "notes": [],
+        "status": "cleared"
+      },
+      "source": {
+        "commit": "1e9958d4c72f6388ea7745d6d1488caac2b75f2b",
+        "label": "betaflight/betaflight-app",
+        "url": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/resources/osd/1/default.mcm"
+      },
+      "variants": []
+    },
+    {
+      "artifacts": [
+        {
+          "availability": "local",
+          "bytes": 147463,
+          "conversionRuleId": null,
+          "derivedFromArtifactId": null,
+          "externalLabel": null,
+          "externalUrl": null,
+          "formatProfileId": "format-max7456-mcm",
+          "glyphMapId": "glyphmap-betaflight-byte-index",
+          "id": "betaflight-digital-source-1",
+          "licenseIds": [
+            "license-gpl-3-0-or-later"
+          ],
+          "path": "fonts/betaflight/digital.mcm",
+          "published": true,
+          "role": "source",
+          "sha256": "8f68716b5267283a87612191fe8da6c4aad39bcf1cf72926a0487bb7590c880c"
+        }
+      ],
+      "attribution": {
+        "additionalCreditSources": [],
+        "additionalNames": [],
+        "primaryName": "Betaflight"
+      },
+      "collection": "betaflight",
+      "compatibilityProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "firmwareProfileIds": [
+        "firmware-betaflight"
+      ],
+      "id": "betaflight-digital",
+      "legacyMetadata": {
+        "firmwareIds": [
+          "firmware-betaflight"
+        ],
+        "layout": "betaflight",
+        "metadataPath": "fonts/betaflight/betaflight-digital.json"
+      },
+      "licenseRefs": [
+        {
+          "evidenceSourceUrl": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/LICENSE",
+          "licenseId": "license-gpl-3-0-or-later",
+          "licenseTextPath": "licenses/GPL-3.0.txt",
+          "name": "GNU General Public License v3.0 or later",
+          "part": "whole"
+        }
+      ],
+      "name": "Digital",
+      "previews": [
+        {
+          "artifactIds": [
+            "betaflight-digital-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-digital",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cover",
+          "kind": "cover",
+          "path": "previews/betaflight/digital-analog-cover.png",
+          "title": "Cover",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-digital-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-digital",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cruise",
+          "kind": "scene",
+          "path": "previews/betaflight/digital-analog-cruise.png",
+          "title": "Cruise",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-digital-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-digital",
+          "gallery": "analog",
+          "height": 576,
+          "id": "long-range",
+          "kind": "scene",
+          "path": "previews/betaflight/digital-analog-long-range.png",
+          "title": "Long range",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-digital-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-digital",
+          "gallery": "analog",
+          "height": 576,
+          "id": "race",
+          "kind": "scene",
+          "path": "previews/betaflight/digital-analog-race.png",
+          "title": "Race",
+          "width": 720
+        }
+      ],
+      "publicationReview": {
+        "notes": [],
+        "status": "cleared"
+      },
+      "source": {
+        "commit": "1e9958d4c72f6388ea7745d6d1488caac2b75f2b",
+        "label": "betaflight/betaflight-app",
+        "url": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/resources/osd/1/digital.mcm"
+      },
+      "variants": []
+    },
+    {
+      "artifacts": [
+        {
+          "availability": "local",
+          "bytes": 147463,
+          "conversionRuleId": null,
+          "derivedFromArtifactId": null,
+          "externalLabel": null,
+          "externalUrl": null,
+          "formatProfileId": "format-max7456-mcm",
+          "glyphMapId": "glyphmap-betaflight-byte-index",
+          "id": "betaflight-extra-large-source-1",
+          "licenseIds": [
+            "license-gpl-3-0-or-later"
+          ],
+          "path": "fonts/betaflight/extra_large.mcm",
+          "published": true,
+          "role": "source",
+          "sha256": "f8c64d5512f016cc255c8f7fa690f40ebdbc280a007532fd7cfdb0fdb2a3713b"
+        }
+      ],
+      "attribution": {
+        "additionalCreditSources": [],
+        "additionalNames": [],
+        "primaryName": "Betaflight"
+      },
+      "collection": "betaflight",
+      "compatibilityProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "firmwareProfileIds": [
+        "firmware-betaflight"
+      ],
+      "id": "betaflight-extra-large",
+      "legacyMetadata": {
+        "firmwareIds": [
+          "firmware-betaflight"
+        ],
+        "layout": "betaflight",
+        "metadataPath": "fonts/betaflight/betaflight-extra-large.json"
+      },
+      "licenseRefs": [
+        {
+          "evidenceSourceUrl": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/LICENSE",
+          "licenseId": "license-gpl-3-0-or-later",
+          "licenseTextPath": "licenses/GPL-3.0.txt",
+          "name": "GNU General Public License v3.0 or later",
+          "part": "whole"
+        }
+      ],
+      "name": "Extra Large",
+      "previews": [
+        {
+          "artifactIds": [
+            "betaflight-extra-large-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-extra-large",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cover",
+          "kind": "cover",
+          "path": "previews/betaflight/extra_large-analog-cover.png",
+          "title": "Cover",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-extra-large-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-extra-large",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cruise",
+          "kind": "scene",
+          "path": "previews/betaflight/extra_large-analog-cruise.png",
+          "title": "Cruise",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-extra-large-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-extra-large",
+          "gallery": "analog",
+          "height": 576,
+          "id": "long-range",
+          "kind": "scene",
+          "path": "previews/betaflight/extra_large-analog-long-range.png",
+          "title": "Long range",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-extra-large-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-extra-large",
+          "gallery": "analog",
+          "height": 576,
+          "id": "race",
+          "kind": "scene",
+          "path": "previews/betaflight/extra_large-analog-race.png",
+          "title": "Race",
+          "width": 720
+        }
+      ],
+      "publicationReview": {
+        "notes": [],
+        "status": "cleared"
+      },
+      "source": {
+        "commit": "1e9958d4c72f6388ea7745d6d1488caac2b75f2b",
+        "label": "betaflight/betaflight-app",
+        "url": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/resources/osd/1/extra_large.mcm"
+      },
+      "variants": []
+    },
+    {
+      "artifacts": [
+        {
+          "availability": "local",
+          "bytes": 147463,
+          "conversionRuleId": null,
+          "derivedFromArtifactId": null,
+          "externalLabel": null,
+          "externalUrl": null,
+          "formatProfileId": "format-max7456-mcm",
+          "glyphMapId": "glyphmap-betaflight-byte-index",
+          "id": "betaflight-impact-mini-source-1",
+          "licenseIds": [
+            "license-gpl-3-0-or-later"
+          ],
+          "path": "fonts/betaflight/impact_mini.mcm",
+          "published": true,
+          "role": "source",
+          "sha256": "b57bda28ea94a802410961513b16d7837fe24848dd89277345851944103383dc"
+        }
+      ],
+      "attribution": {
+        "additionalCreditSources": [],
+        "additionalNames": [],
+        "primaryName": "Betaflight"
+      },
+      "collection": "betaflight",
+      "compatibilityProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "firmwareProfileIds": [
+        "firmware-betaflight"
+      ],
+      "id": "betaflight-impact-mini",
+      "legacyMetadata": {
+        "firmwareIds": [
+          "firmware-betaflight"
+        ],
+        "layout": "betaflight",
+        "metadataPath": "fonts/betaflight/betaflight-impact-mini.json"
+      },
+      "licenseRefs": [
+        {
+          "evidenceSourceUrl": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/LICENSE",
+          "licenseId": "license-gpl-3-0-or-later",
+          "licenseTextPath": "licenses/GPL-3.0.txt",
+          "name": "GNU General Public License v3.0 or later",
+          "part": "whole"
+        }
+      ],
+      "name": "Impact Mini",
+      "previews": [
+        {
+          "artifactIds": [
+            "betaflight-impact-mini-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-impact-mini",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cover",
+          "kind": "cover",
+          "path": "previews/betaflight/impact_mini-analog-cover.png",
+          "title": "Cover",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-impact-mini-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-impact-mini",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cruise",
+          "kind": "scene",
+          "path": "previews/betaflight/impact_mini-analog-cruise.png",
+          "title": "Cruise",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-impact-mini-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-impact-mini",
+          "gallery": "analog",
+          "height": 576,
+          "id": "long-range",
+          "kind": "scene",
+          "path": "previews/betaflight/impact_mini-analog-long-range.png",
+          "title": "Long range",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-impact-mini-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-impact-mini",
+          "gallery": "analog",
+          "height": 576,
+          "id": "race",
+          "kind": "scene",
+          "path": "previews/betaflight/impact_mini-analog-race.png",
+          "title": "Race",
+          "width": 720
+        }
+      ],
+      "publicationReview": {
+        "notes": [],
+        "status": "cleared"
+      },
+      "source": {
+        "commit": "1e9958d4c72f6388ea7745d6d1488caac2b75f2b",
+        "label": "betaflight/betaflight-app",
+        "url": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/resources/osd/1/impact_mini.mcm"
+      },
+      "variants": []
+    },
+    {
+      "artifacts": [
+        {
+          "availability": "local",
+          "bytes": 147463,
+          "conversionRuleId": null,
+          "derivedFromArtifactId": null,
+          "externalLabel": null,
+          "externalUrl": null,
+          "formatProfileId": "format-max7456-mcm",
+          "glyphMapId": "glyphmap-betaflight-byte-index",
+          "id": "betaflight-impact-source-1",
+          "licenseIds": [
+            "license-gpl-3-0-or-later"
+          ],
+          "path": "fonts/betaflight/impact.mcm",
+          "published": true,
+          "role": "source",
+          "sha256": "058fbea5f83f429cb0d95824b7beab1b97f6344b2fa287067763381621dc2895"
+        }
+      ],
+      "attribution": {
+        "additionalCreditSources": [],
+        "additionalNames": [],
+        "primaryName": "Betaflight"
+      },
+      "collection": "betaflight",
+      "compatibilityProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "firmwareProfileIds": [
+        "firmware-betaflight"
+      ],
+      "id": "betaflight-impact",
+      "legacyMetadata": {
+        "firmwareIds": [
+          "firmware-betaflight"
+        ],
+        "layout": "betaflight",
+        "metadataPath": "fonts/betaflight/betaflight-impact.json"
+      },
+      "licenseRefs": [
+        {
+          "evidenceSourceUrl": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/LICENSE",
+          "licenseId": "license-gpl-3-0-or-later",
+          "licenseTextPath": "licenses/GPL-3.0.txt",
+          "name": "GNU General Public License v3.0 or later",
+          "part": "whole"
+        }
+      ],
+      "name": "Impact",
+      "previews": [
+        {
+          "artifactIds": [
+            "betaflight-impact-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-impact",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cover",
+          "kind": "cover",
+          "path": "previews/betaflight/impact-analog-cover.png",
+          "title": "Cover",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-impact-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-impact",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cruise",
+          "kind": "scene",
+          "path": "previews/betaflight/impact-analog-cruise.png",
+          "title": "Cruise",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-impact-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-impact",
+          "gallery": "analog",
+          "height": 576,
+          "id": "long-range",
+          "kind": "scene",
+          "path": "previews/betaflight/impact-analog-long-range.png",
+          "title": "Long range",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-impact-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-impact",
+          "gallery": "analog",
+          "height": 576,
+          "id": "race",
+          "kind": "scene",
+          "path": "previews/betaflight/impact-analog-race.png",
+          "title": "Race",
+          "width": 720
+        }
+      ],
+      "publicationReview": {
+        "notes": [],
+        "status": "cleared"
+      },
+      "source": {
+        "commit": "1e9958d4c72f6388ea7745d6d1488caac2b75f2b",
+        "label": "betaflight/betaflight-app",
+        "url": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/resources/osd/1/impact.mcm"
+      },
+      "variants": []
+    },
+    {
+      "artifacts": [
+        {
+          "availability": "local",
+          "bytes": 147463,
+          "conversionRuleId": null,
+          "derivedFromArtifactId": null,
+          "externalLabel": null,
+          "externalUrl": null,
+          "formatProfileId": "format-max7456-mcm",
+          "glyphMapId": "glyphmap-betaflight-byte-index",
+          "id": "betaflight-large-source-1",
+          "licenseIds": [
+            "license-gpl-3-0-or-later"
+          ],
+          "path": "fonts/betaflight/large.mcm",
+          "published": true,
+          "role": "source",
+          "sha256": "65c5939e8d7b93ff24372a09b93268cf2522b361d0a4f518fff328f27d61615a"
+        }
+      ],
+      "attribution": {
+        "additionalCreditSources": [],
+        "additionalNames": [],
+        "primaryName": "Betaflight"
+      },
+      "collection": "betaflight",
+      "compatibilityProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "firmwareProfileIds": [
+        "firmware-betaflight"
+      ],
+      "id": "betaflight-large",
+      "legacyMetadata": {
+        "firmwareIds": [
+          "firmware-betaflight"
+        ],
+        "layout": "betaflight",
+        "metadataPath": "fonts/betaflight/betaflight-large.json"
+      },
+      "licenseRefs": [
+        {
+          "evidenceSourceUrl": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/LICENSE",
+          "licenseId": "license-gpl-3-0-or-later",
+          "licenseTextPath": "licenses/GPL-3.0.txt",
+          "name": "GNU General Public License v3.0 or later",
+          "part": "whole"
+        }
+      ],
+      "name": "Large",
+      "previews": [
+        {
+          "artifactIds": [
+            "betaflight-large-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-large",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cover",
+          "kind": "cover",
+          "path": "previews/betaflight/large-analog-cover.png",
+          "title": "Cover",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-large-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-large",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cruise",
+          "kind": "scene",
+          "path": "previews/betaflight/large-analog-cruise.png",
+          "title": "Cruise",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-large-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-large",
+          "gallery": "analog",
+          "height": 576,
+          "id": "long-range",
+          "kind": "scene",
+          "path": "previews/betaflight/large-analog-long-range.png",
+          "title": "Long range",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-large-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-large",
+          "gallery": "analog",
+          "height": 576,
+          "id": "race",
+          "kind": "scene",
+          "path": "previews/betaflight/large-analog-race.png",
+          "title": "Race",
+          "width": 720
+        }
+      ],
+      "publicationReview": {
+        "notes": [],
+        "status": "cleared"
+      },
+      "source": {
+        "commit": "1e9958d4c72f6388ea7745d6d1488caac2b75f2b",
+        "label": "betaflight/betaflight-app",
+        "url": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/resources/osd/1/large.mcm"
+      },
+      "variants": []
+    },
+    {
+      "artifacts": [
+        {
+          "availability": "local",
+          "bytes": 147463,
+          "conversionRuleId": null,
+          "derivedFromArtifactId": null,
+          "externalLabel": null,
+          "externalUrl": null,
+          "formatProfileId": "format-max7456-mcm",
+          "glyphMapId": "glyphmap-betaflight-byte-index",
+          "id": "betaflight-vision-source-1",
+          "licenseIds": [
+            "license-gpl-3-0-or-later"
+          ],
+          "path": "fonts/betaflight/vision.mcm",
+          "published": true,
+          "role": "source",
+          "sha256": "a866cac44c343eb510042f88c6f1668c7a4183fd49a40aae3298b10a21b09d29"
+        }
+      ],
+      "attribution": {
+        "additionalCreditSources": [],
+        "additionalNames": [],
+        "primaryName": "Betaflight"
+      },
+      "collection": "betaflight",
+      "compatibilityProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "firmwareProfileIds": [
+        "firmware-betaflight"
+      ],
+      "id": "betaflight-vision",
+      "legacyMetadata": {
+        "firmwareIds": [
+          "firmware-betaflight"
+        ],
+        "layout": "betaflight",
+        "metadataPath": "fonts/betaflight/betaflight-vision.json"
+      },
+      "licenseRefs": [
+        {
+          "evidenceSourceUrl": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/LICENSE",
+          "licenseId": "license-gpl-3-0-or-later",
+          "licenseTextPath": "licenses/GPL-3.0.txt",
+          "name": "GNU General Public License v3.0 or later",
+          "part": "whole"
+        }
+      ],
+      "name": "Vision",
+      "previews": [
+        {
+          "artifactIds": [
+            "betaflight-vision-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-vision",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cover",
+          "kind": "cover",
+          "path": "previews/betaflight/vision-analog-cover.png",
+          "title": "Cover",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-vision-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-vision",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cruise",
+          "kind": "scene",
+          "path": "previews/betaflight/vision-analog-cruise.png",
+          "title": "Cruise",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-vision-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-vision",
+          "gallery": "analog",
+          "height": 576,
+          "id": "long-range",
+          "kind": "scene",
+          "path": "previews/betaflight/vision-analog-long-range.png",
+          "title": "Long range",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "betaflight-vision-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "betaflight-vision",
+          "gallery": "analog",
+          "height": 576,
+          "id": "race",
+          "kind": "scene",
+          "path": "previews/betaflight/vision-analog-race.png",
+          "title": "Race",
+          "width": 720
+        }
+      ],
+      "publicationReview": {
+        "notes": [],
+        "status": "cleared"
+      },
+      "source": {
+        "commit": "1e9958d4c72f6388ea7745d6d1488caac2b75f2b",
+        "label": "betaflight/betaflight-app",
+        "url": "https://github.com/betaflight/betaflight-app/blob/1e9958d4c72f6388ea7745d6d1488caac2b75f2b/resources/osd/1/vision.mcm"
+      },
+      "variants": []
+    },
+    {
+      "artifacts": [
+        {
+          "availability": "local",
+          "bytes": 147463,
+          "conversionRuleId": null,
+          "derivedFromArtifactId": null,
+          "externalLabel": null,
+          "externalUrl": null,
+          "formatProfileId": "format-max7456-mcm",
+          "glyphMapId": "glyphmap-betaflight-byte-index",
+          "id": "cc0-boxy-bold-source-1",
+          "licenseIds": [
+            "license-cc0-1-0"
+          ],
+          "path": "fonts/cc0/boxy-bold.mcm",
+          "published": true,
+          "role": "source",
+          "sha256": "93a15f036800de46fd961a1de46db1b2741558a2103e4d0d75c15a61a3e21772"
+        }
+      ],
+      "attribution": {
+        "additionalCreditSources": [],
+        "additionalNames": [],
+        "primaryName": "Clint Bellanger"
+      },
+      "collection": "cc0",
+      "compatibilityProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "firmwareProfileIds": [
+        "firmware-betaflight"
+      ],
+      "id": "cc0-boxy-bold",
+      "legacyMetadata": {
+        "firmwareIds": [
+          "firmware-betaflight"
+        ],
+        "layout": "betaflight",
+        "metadataPath": "fonts/cc0/cc0-boxy-bold.json"
+      },
+      "licenseRefs": [
+        {
+          "evidenceSourceUrl": "https://opengameart.org/content/boxy-bold-font-split",
+          "licenseId": "license-cc0-1-0",
+          "licenseTextPath": "licenses/CC0-1.0.txt",
+          "name": "CC0 1.0 Universal",
+          "part": "letters"
+        },
+        {
+          "evidenceSourceUrl": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/iconsets/README.md",
+          "licenseId": "license-cc0-1-0",
+          "licenseTextPath": "licenses/CC0-1.0.txt",
+          "name": "CC0 1.0 Universal",
+          "part": "icons"
+        }
+      ],
+      "name": "Boxy Bold",
+      "previews": [
+        {
+          "artifactIds": [
+            "cc0-boxy-bold-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "cc0-boxy-bold",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cover",
+          "kind": "cover",
+          "path": "previews/cc0/boxy-bold-analog-cover.png",
+          "title": "Cover",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "cc0-boxy-bold-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "cc0-boxy-bold",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cruise",
+          "kind": "scene",
+          "path": "previews/cc0/boxy-bold-analog-cruise.png",
+          "title": "Cruise",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "cc0-boxy-bold-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "cc0-boxy-bold",
+          "gallery": "analog",
+          "height": 576,
+          "id": "long-range",
+          "kind": "scene",
+          "path": "previews/cc0/boxy-bold-analog-long-range.png",
+          "title": "Long range",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "cc0-boxy-bold-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "cc0-boxy-bold",
+          "gallery": "analog",
+          "height": 576,
+          "id": "race",
+          "kind": "scene",
+          "path": "previews/cc0/boxy-bold-analog-race.png",
+          "title": "Race",
+          "width": 720
+        }
+      ],
+      "publicationReview": {
+        "notes": [],
+        "status": "cleared"
+      },
+      "source": {
+        "commit": "1a4353c5713b44ccd8ab9eef319545e943bb8497",
+        "label": "rotordeck/osd-fonts",
+        "url": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/fonts/cc0/boxy-bold/boxy_bold_sheet.png"
+      },
+      "variants": []
+    },
+    {
+      "artifacts": [
+        {
+          "availability": "local",
+          "bytes": 147463,
+          "conversionRuleId": null,
+          "derivedFromArtifactId": null,
+          "externalLabel": null,
+          "externalUrl": null,
+          "formatProfileId": "format-max7456-mcm",
+          "glyphMapId": "glyphmap-betaflight-byte-index",
+          "id": "cc0-hoshi-source-1",
+          "licenseIds": [
+            "license-cc0-1-0"
+          ],
+          "path": "fonts/cc0/hoshi.mcm",
+          "published": true,
+          "role": "source",
+          "sha256": "5bba09df9b17298bfd96cb48752d6b84cbccb2801c1cfce0b5ab0355cdb82152"
+        }
+      ],
+      "attribution": {
+        "additionalCreditSources": [],
+        "additionalNames": [],
+        "primaryName": "devurandom"
+      },
+      "collection": "cc0",
+      "compatibilityProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "firmwareProfileIds": [
+        "firmware-betaflight"
+      ],
+      "id": "cc0-hoshi",
+      "legacyMetadata": {
+        "firmwareIds": [
+          "firmware-betaflight"
+        ],
+        "layout": "betaflight",
+        "metadataPath": "fonts/cc0/cc0-hoshi.json"
+      },
+      "licenseRefs": [
+        {
+          "evidenceSourceUrl": "https://opengameart.org/content/the-collection-of-8-bit-fonts-for-grafx2-r2",
+          "licenseId": "license-cc0-1-0",
+          "licenseTextPath": "licenses/CC0-1.0.txt",
+          "name": "CC0 1.0 Universal",
+          "part": "letters"
+        },
+        {
+          "evidenceSourceUrl": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/iconsets/README.md",
+          "licenseId": "license-cc0-1-0",
+          "licenseTextPath": "licenses/CC0-1.0.txt",
+          "name": "CC0 1.0 Universal",
+          "part": "icons"
+        }
+      ],
+      "name": "Hoshi",
+      "previews": [
+        {
+          "artifactIds": [
+            "cc0-hoshi-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "cc0-hoshi",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cover",
+          "kind": "cover",
+          "path": "previews/cc0/hoshi-analog-cover.png",
+          "title": "Cover",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "cc0-hoshi-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "cc0-hoshi",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cruise",
+          "kind": "scene",
+          "path": "previews/cc0/hoshi-analog-cruise.png",
+          "title": "Cruise",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "cc0-hoshi-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "cc0-hoshi",
+          "gallery": "analog",
+          "height": 576,
+          "id": "long-range",
+          "kind": "scene",
+          "path": "previews/cc0/hoshi-analog-long-range.png",
+          "title": "Long range",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "cc0-hoshi-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "cc0-hoshi",
+          "gallery": "analog",
+          "height": 576,
+          "id": "race",
+          "kind": "scene",
+          "path": "previews/cc0/hoshi-analog-race.png",
+          "title": "Race",
+          "width": 720
+        }
+      ],
+      "publicationReview": {
+        "notes": [],
+        "status": "cleared"
+      },
+      "source": {
+        "commit": "1a4353c5713b44ccd8ab9eef319545e943bb8497",
+        "label": "rotordeck/osd-fonts",
+        "url": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/fonts/cc0/grafx2-r2/Hoshi.png"
+      },
+      "variants": []
+    },
+    {
+      "artifacts": [
+        {
+          "availability": "local",
+          "bytes": 147463,
+          "conversionRuleId": null,
+          "derivedFromArtifactId": null,
+          "externalLabel": null,
+          "externalUrl": null,
+          "formatProfileId": "format-max7456-mcm",
+          "glyphMapId": "glyphmap-betaflight-byte-index",
+          "id": "cc0-kagesans-source-1",
+          "licenseIds": [
+            "license-cc0-1-0"
+          ],
+          "path": "fonts/cc0/kagesans.mcm",
+          "published": true,
+          "role": "source",
+          "sha256": "620e4371cab4847f1cb39629b7e59e4001e6a70167a4a772c4799441c0e79646"
+        }
+      ],
+      "attribution": {
+        "additionalCreditSources": [],
+        "additionalNames": [],
+        "primaryName": "devurandom"
+      },
+      "collection": "cc0",
+      "compatibilityProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "firmwareProfileIds": [
+        "firmware-betaflight"
+      ],
+      "id": "cc0-kagesans",
+      "legacyMetadata": {
+        "firmwareIds": [
+          "firmware-betaflight"
+        ],
+        "layout": "betaflight",
+        "metadataPath": "fonts/cc0/cc0-kagesans.json"
+      },
+      "licenseRefs": [
+        {
+          "evidenceSourceUrl": "https://opengameart.org/content/the-collection-of-8-bit-fonts-for-grafx2-r2",
+          "licenseId": "license-cc0-1-0",
+          "licenseTextPath": "licenses/CC0-1.0.txt",
+          "name": "CC0 1.0 Universal",
+          "part": "letters"
+        },
+        {
+          "evidenceSourceUrl": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/iconsets/README.md",
+          "licenseId": "license-cc0-1-0",
+          "licenseTextPath": "licenses/CC0-1.0.txt",
+          "name": "CC0 1.0 Universal",
+          "part": "icons"
+        }
+      ],
+      "name": "KageSans",
+      "previews": [
+        {
+          "artifactIds": [
+            "cc0-kagesans-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "cc0-kagesans",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cover",
+          "kind": "cover",
+          "path": "previews/cc0/kagesans-analog-cover.png",
+          "title": "Cover",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "cc0-kagesans-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "cc0-kagesans",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cruise",
+          "kind": "scene",
+          "path": "previews/cc0/kagesans-analog-cruise.png",
+          "title": "Cruise",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "cc0-kagesans-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "cc0-kagesans",
+          "gallery": "analog",
+          "height": 576,
+          "id": "long-range",
+          "kind": "scene",
+          "path": "previews/cc0/kagesans-analog-long-range.png",
+          "title": "Long range",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "cc0-kagesans-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "cc0-kagesans",
+          "gallery": "analog",
+          "height": 576,
+          "id": "race",
+          "kind": "scene",
+          "path": "previews/cc0/kagesans-analog-race.png",
+          "title": "Race",
+          "width": 720
+        }
+      ],
+      "publicationReview": {
+        "notes": [],
+        "status": "cleared"
+      },
+      "source": {
+        "commit": "1a4353c5713b44ccd8ab9eef319545e943bb8497",
+        "label": "rotordeck/osd-fonts",
+        "url": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/fonts/cc0/grafx2-r2/KageSans.png"
+      },
+      "variants": []
+    },
+    {
+      "artifacts": [
+        {
+          "availability": "local",
+          "bytes": 147463,
+          "conversionRuleId": null,
+          "derivedFromArtifactId": null,
+          "externalLabel": null,
+          "externalUrl": null,
+          "formatProfileId": "format-max7456-mcm",
+          "glyphMapId": "glyphmap-betaflight-byte-index",
+          "id": "cc0-m5x7-source-1",
+          "licenseIds": [
+            "license-cc0-1-0"
+          ],
+          "path": "fonts/cc0/m5x7.mcm",
+          "published": true,
+          "role": "source",
+          "sha256": "db60204afc4734f2c974a804d660999d98eaed8847fecbc618e94359a508c9cb"
+        }
+      ],
+      "attribution": {
+        "additionalCreditSources": [],
+        "additionalNames": [],
+        "primaryName": "Daniel Linssen"
+      },
+      "collection": "cc0",
+      "compatibilityProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "firmwareProfileIds": [
+        "firmware-betaflight"
+      ],
+      "id": "cc0-m5x7",
+      "legacyMetadata": {
+        "firmwareIds": [
+          "firmware-betaflight"
+        ],
+        "layout": "betaflight",
+        "metadataPath": "fonts/cc0/cc0-m5x7.json"
+      },
+      "licenseRefs": [
+        {
+          "evidenceSourceUrl": "https://managore.itch.io/m5x7",
+          "licenseId": "license-cc0-1-0",
+          "licenseTextPath": "licenses/CC0-1.0.txt",
+          "name": "CC0 1.0 Universal",
+          "part": "letters"
+        },
+        {
+          "evidenceSourceUrl": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/iconsets/README.md",
+          "licenseId": "license-cc0-1-0",
+          "licenseTextPath": "licenses/CC0-1.0.txt",
+          "name": "CC0 1.0 Universal",
+          "part": "icons"
+        }
+      ],
+      "name": "m5x7",
+      "previews": [
+        {
+          "artifactIds": [
+            "cc0-m5x7-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "cc0-m5x7",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cover",
+          "kind": "cover",
+          "path": "previews/cc0/m5x7-analog-cover.png",
+          "title": "Cover",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "cc0-m5x7-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "cc0-m5x7",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cruise",
+          "kind": "scene",
+          "path": "previews/cc0/m5x7-analog-cruise.png",
+          "title": "Cruise",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "cc0-m5x7-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "cc0-m5x7",
+          "gallery": "analog",
+          "height": 576,
+          "id": "long-range",
+          "kind": "scene",
+          "path": "previews/cc0/m5x7-analog-long-range.png",
+          "title": "Long range",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "cc0-m5x7-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "cc0-m5x7",
+          "gallery": "analog",
+          "height": 576,
+          "id": "race",
+          "kind": "scene",
+          "path": "previews/cc0/m5x7-analog-race.png",
+          "title": "Race",
+          "width": 720
+        }
+      ],
+      "publicationReview": {
+        "notes": [],
+        "status": "cleared"
+      },
+      "source": {
+        "commit": "1a4353c5713b44ccd8ab9eef319545e943bb8497",
+        "label": "rotordeck/osd-fonts",
+        "url": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/fonts/cc0/m5x7/m5x7.ttf"
+      },
+      "variants": []
+    },
+    {
+      "artifacts": [
+        {
+          "availability": "local",
+          "bytes": 147463,
+          "conversionRuleId": null,
+          "derivedFromArtifactId": null,
+          "externalLabel": null,
+          "externalUrl": null,
+          "formatProfileId": "format-max7456-mcm",
+          "glyphMapId": "glyphmap-betaflight-byte-index",
+          "id": "cc0-pixel-operator-mono-source-1",
+          "licenseIds": [
+            "license-cc0-1-0"
+          ],
+          "path": "fonts/cc0/pixel-operator-mono.mcm",
+          "published": true,
+          "role": "source",
+          "sha256": "15f38228e92a71c556d20a0b0e52844ddf87ff6e0f124a7e3d6cf18f4b1396f4"
+        }
+      ],
+      "attribution": {
+        "additionalCreditSources": [],
+        "additionalNames": [],
+        "primaryName": "Jayvee Enaguas"
+      },
+      "collection": "cc0",
+      "compatibilityProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "firmwareProfileIds": [
+        "firmware-betaflight"
+      ],
+      "id": "cc0-pixel-operator-mono",
+      "legacyMetadata": {
+        "firmwareIds": [
+          "firmware-betaflight"
+        ],
+        "layout": "betaflight",
+        "metadataPath": "fonts/cc0/cc0-pixel-operator-mono.json"
+      },
+      "licenseRefs": [
+        {
+          "evidenceSourceUrl": "https://fontlibrary.org/en/font/pixel-operator",
+          "licenseId": "license-cc0-1-0",
+          "licenseTextPath": "licenses/CC0-1.0.txt",
+          "name": "CC0 1.0 Universal",
+          "part": "letters"
+        },
+        {
+          "evidenceSourceUrl": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/iconsets/README.md",
+          "licenseId": "license-cc0-1-0",
+          "licenseTextPath": "licenses/CC0-1.0.txt",
+          "name": "CC0 1.0 Universal",
+          "part": "icons"
+        }
+      ],
+      "name": "Pixel Operator Mono",
+      "previews": [
+        {
+          "artifactIds": [
+            "cc0-pixel-operator-mono-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "cc0-pixel-operator-mono",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cover",
+          "kind": "cover",
+          "path": "previews/cc0/pixel-operator-mono-analog-cover.png",
+          "title": "Cover",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "cc0-pixel-operator-mono-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "cc0-pixel-operator-mono",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cruise",
+          "kind": "scene",
+          "path": "previews/cc0/pixel-operator-mono-analog-cruise.png",
+          "title": "Cruise",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "cc0-pixel-operator-mono-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "cc0-pixel-operator-mono",
+          "gallery": "analog",
+          "height": 576,
+          "id": "long-range",
+          "kind": "scene",
+          "path": "previews/cc0/pixel-operator-mono-analog-long-range.png",
+          "title": "Long range",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "cc0-pixel-operator-mono-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "cc0-pixel-operator-mono",
+          "gallery": "analog",
+          "height": 576,
+          "id": "race",
+          "kind": "scene",
+          "path": "previews/cc0/pixel-operator-mono-analog-race.png",
+          "title": "Race",
+          "width": 720
+        }
+      ],
+      "publicationReview": {
+        "notes": [],
+        "status": "cleared"
+      },
+      "source": {
+        "commit": "1a4353c5713b44ccd8ab9eef319545e943bb8497",
+        "label": "rotordeck/osd-fonts",
+        "url": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/fonts/cc0/pixel-operator/PixelOperatorMono.ttf"
+      },
+      "variants": []
+    },
+    {
+      "artifacts": [
+        {
+          "availability": "local",
+          "bytes": 147463,
+          "conversionRuleId": null,
+          "derivedFromArtifactId": null,
+          "externalLabel": null,
+          "externalUrl": null,
+          "formatProfileId": "format-max7456-mcm",
+          "glyphMapId": "glyphmap-betaflight-byte-index",
+          "id": "cc0-public-pixel-source-1",
+          "licenseIds": [
+            "license-cc0-1-0"
+          ],
+          "path": "fonts/cc0/public-pixel.mcm",
+          "published": true,
+          "role": "source",
+          "sha256": "8a400122ab4fbe42e78bad31c8bc85e89c2b89e1a97bfbb8dbe3d6900e9b54c9"
+        }
+      ],
+      "attribution": {
+        "additionalCreditSources": [],
+        "additionalNames": [],
+        "primaryName": "GGBotNet"
+      },
+      "collection": "cc0",
+      "compatibilityProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "firmwareProfileIds": [
+        "firmware-betaflight"
+      ],
+      "id": "cc0-public-pixel",
+      "legacyMetadata": {
+        "firmwareIds": [
+          "firmware-betaflight"
+        ],
+        "layout": "betaflight",
+        "metadataPath": "fonts/cc0/cc0-public-pixel.json"
+      },
+      "licenseRefs": [
+        {
+          "evidenceSourceUrl": "https://ggbot.itch.io/public-pixel-font",
+          "licenseId": "license-cc0-1-0",
+          "licenseTextPath": "licenses/CC0-1.0.txt",
+          "name": "CC0 1.0 Universal",
+          "part": "letters"
+        },
+        {
+          "evidenceSourceUrl": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/iconsets/README.md",
+          "licenseId": "license-cc0-1-0",
+          "licenseTextPath": "licenses/CC0-1.0.txt",
+          "name": "CC0 1.0 Universal",
+          "part": "icons"
+        }
+      ],
+      "name": "Public Pixel",
+      "previews": [
+        {
+          "artifactIds": [
+            "cc0-public-pixel-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "cc0-public-pixel",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cover",
+          "kind": "cover",
+          "path": "previews/cc0/public-pixel-analog-cover.png",
+          "title": "Cover",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "cc0-public-pixel-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "cc0-public-pixel",
+          "gallery": "analog",
+          "height": 576,
+          "id": "cruise",
+          "kind": "scene",
+          "path": "previews/cc0/public-pixel-analog-cruise.png",
+          "title": "Cruise",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "cc0-public-pixel-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "cc0-public-pixel",
+          "gallery": "analog",
+          "height": 576,
+          "id": "long-range",
+          "kind": "scene",
+          "path": "previews/cc0/public-pixel-analog-long-range.png",
+          "title": "Long range",
+          "width": 720
+        },
+        {
+          "artifactIds": [
+            "cc0-public-pixel-source-1"
+          ],
+          "compatibilityProfileIds": [
+            "compat-betaflight-max7456"
+          ],
+          "displayProfileIds": [
+            "display-max7456-analog"
+          ],
+          "fontId": "cc0-public-pixel",
+          "gallery": "analog",
+          "height": 576,
+          "id": "race",
+          "kind": "scene",
+          "path": "previews/cc0/public-pixel-analog-race.png",
+          "title": "Race",
+          "width": 720
+        }
+      ],
+      "publicationReview": {
+        "notes": [],
+        "status": "cleared"
+      },
+      "source": {
+        "commit": "1a4353c5713b44ccd8ab9eef319545e943bb8497",
+        "label": "rotordeck/osd-fonts",
+        "url": "https://github.com/rotordeck/osd-fonts/blob/1a4353c5713b44ccd8ab9eef319545e943bb8497/fonts/cc0/public-pixel/PublicPixel.ttf"
+      },
+      "variants": []
+    },
+    {
+      "artifacts": [
+        {
+          "availability": "local",
+          "bytes": 78543,
+          "conversionRuleId": null,
+          "derivedFromArtifactId": null,
+          "externalLabel": null,
+          "externalUrl": null,
+          "formatProfileId": "format-pngsheet-36x54",
+          "glyphMapId": null,
+          "id": "material-osd-source-1",
+          "licenseIds": [
+            "license-cc-by-sa-4-0"
+          ],
+          "path": "fonts/material/material-osd-36x54.png",
+          "published": false,
+          "role": "source",
+          "sha256": "3f27db1f893376b42955ea5f4c0f58490f68f1cfa49c2c11ba2ad7d21b0993b4"
+        },
+        {
+          "availability": "local",
+          "bytes": 102734,
+          "conversionRuleId": null,
+          "derivedFromArtifactId": null,
+          "externalLabel": null,
+          "externalUrl": null,
+          "formatProfileId": "format-pngsheet-24x36",
+          "glyphMapId": null,
+          "id": "material-osd-source-2",
+          "licenseIds": [
+            "license-cc-by-sa-4-0"
+          ],
+          "path": "fonts/material/material-osd-24x36.png",
+          "published": false,
+          "role": "source",
+          "sha256": "ec2196b87528699b67f19898a04cfb690edd820093cb2fecb1c6b29572755da7"
+        }
+      ],
+      "attribution": {
+        "additionalCreditSources": [
+          {
+            "details": "The source provenance credits Pictogrammers; verify the exact upstream icon license scope and required attribution before publishing derivatives.",
+            "name": "Material Design Icons by Pictogrammers",
+            "url": "https://pictogrammers.com/license/"
+          }
+        ],
+        "additionalNames": [
+          "Material Design Icons by Pictogrammers"
+        ],
+        "primaryName": "Dan (Knifa)"
+      },
+      "collection": "material",
+      "compatibilityProfileIds": [],
+      "firmwareProfileIds": [
+        "firmware-betaflight"
+      ],
+      "id": "material-osd",
+      "legacyMetadata": {
+        "firmwareIds": [
+          "firmware-betaflight"
+        ],
+        "layout": "betaflight",
+        "metadataPath": "fonts/material/material-osd.json"
+      },
+      "licenseRefs": [
+        {
+          "evidenceSourceUrl": "https://github.com/Knifa/material-osd/blob/main/README.md",
+          "licenseId": "license-cc-by-sa-4-0",
+          "licenseTextPath": "licenses/CC-BY-SA-4.0.txt",
+          "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+          "part": "whole"
+        }
+      ],
+      "name": "Material OSD",
+      "previews": [
+        {
+          "artifactIds": [
+            "material-osd-source-1"
+          ],
+          "compatibilityProfileIds": [],
+          "displayProfileIds": [],
+          "fontId": "material-osd",
+          "gallery": "hd",
+          "height": 1080,
+          "id": "cover",
+          "kind": "cover",
+          "path": "previews/material/material-osd-36x54-hd-cover.png",
+          "title": "Cover",
+          "width": 1908
+        },
+        {
+          "artifactIds": [
+            "material-osd-source-1"
+          ],
+          "compatibilityProfileIds": [],
+          "displayProfileIds": [],
+          "fontId": "material-osd",
+          "gallery": "hd",
+          "height": 1080,
+          "id": "cruise",
+          "kind": "scene",
+          "path": "previews/material/material-osd-36x54-hd-cruise.png",
+          "title": "Cruise",
+          "width": 1908
+        },
+        {
+          "artifactIds": [
+            "material-osd-source-1"
+          ],
+          "compatibilityProfileIds": [],
+          "displayProfileIds": [],
+          "fontId": "material-osd",
+          "gallery": "hd",
+          "height": 1080,
+          "id": "long-range",
+          "kind": "scene",
+          "path": "previews/material/material-osd-36x54-hd-long-range.png",
+          "title": "Long range",
+          "width": 1908
+        },
+        {
+          "artifactIds": [
+            "material-osd-source-1"
+          ],
+          "compatibilityProfileIds": [],
+          "displayProfileIds": [],
+          "fontId": "material-osd",
+          "gallery": "hd",
+          "height": 1080,
+          "id": "race",
+          "kind": "scene",
+          "path": "previews/material/material-osd-36x54-hd-race.png",
+          "title": "Race",
+          "width": 1908
+        }
+      ],
+      "publicationReview": {
+        "notes": [
+          "Review the exact Material Design Icons source/license scope and required attribution before publishing this artifact or any derivative."
+        ],
+        "status": "review-required"
+      },
+      "source": {
+        "commit": null,
+        "label": "Knifa/material-osd",
+        "url": "https://github.com/Knifa/material-osd/releases/tag/v0.0.4"
+      },
+      "variants": []
+    },
+    {
+      "artifacts": [
+        {
+          "availability": "local",
+          "bytes": 74092,
+          "conversionRuleId": null,
+          "derivedFromArtifactId": null,
+          "externalLabel": null,
+          "externalUrl": null,
+          "formatProfileId": "format-pngsheet-36x54",
+          "glyphMapId": null,
+          "id": "vanta-cyan-source-1",
+          "licenseIds": [
+            "license-gpl-3-0-or-later"
+          ],
+          "path": "fonts/vanta/vanta-cyan-36x54.png",
+          "published": true,
+          "role": "source",
+          "sha256": "a555bc314d35becf49d318ae211f9d0d2159c6fd89bec21ccbe71885652ab4ac"
+        }
+      ],
+      "attribution": {
+        "additionalCreditSources": [],
+        "additionalNames": [],
+        "primaryName": "Isaiah Jalsevac"
+      },
+      "collection": "vanta",
+      "compatibilityProfileIds": [],
+      "firmwareProfileIds": [
+        "firmware-betaflight"
+      ],
+      "id": "vanta-cyan",
+      "legacyMetadata": {
+        "firmwareIds": [
+          "firmware-betaflight"
+        ],
+        "layout": "betaflight",
+        "metadataPath": "fonts/vanta/vanta-cyan.json"
+      },
+      "licenseRefs": [
+        {
+          "evidenceSourceUrl": "https://github.com/Isaiah-Jalsevac/FPVFonts/blob/91b19544edc698dcf0effd842a4d60619e86b45f/licenses/GPL-3.0.txt",
+          "licenseId": "license-gpl-3-0-or-later",
+          "licenseTextPath": "licenses/GPL-3.0.txt",
+          "name": "GNU General Public License v3.0 or later",
+          "part": "whole"
+        }
+      ],
+      "name": "Vanta Cyan",
+      "previews": [
+        {
+          "artifactIds": [
+            "vanta-cyan-source-1"
+          ],
+          "compatibilityProfileIds": [],
+          "displayProfileIds": [],
+          "fontId": "vanta-cyan",
+          "gallery": "hd",
+          "height": 1080,
+          "id": "cover",
+          "kind": "cover",
+          "path": "previews/vanta/vanta-cyan-36x54-hd-cover.png",
+          "title": "Cover",
+          "width": 1908
+        },
+        {
+          "artifactIds": [
+            "vanta-cyan-source-1"
+          ],
+          "compatibilityProfileIds": [],
+          "displayProfileIds": [],
+          "fontId": "vanta-cyan",
+          "gallery": "hd",
+          "height": 1080,
+          "id": "cruise",
+          "kind": "scene",
+          "path": "previews/vanta/vanta-cyan-36x54-hd-cruise.png",
+          "title": "Cruise",
+          "width": 1908
+        },
+        {
+          "artifactIds": [
+            "vanta-cyan-source-1"
+          ],
+          "compatibilityProfileIds": [],
+          "displayProfileIds": [],
+          "fontId": "vanta-cyan",
+          "gallery": "hd",
+          "height": 1080,
+          "id": "long-range",
+          "kind": "scene",
+          "path": "previews/vanta/vanta-cyan-36x54-hd-long-range.png",
+          "title": "Long range",
+          "width": 1908
+        },
+        {
+          "artifactIds": [
+            "vanta-cyan-source-1"
+          ],
+          "compatibilityProfileIds": [],
+          "displayProfileIds": [],
+          "fontId": "vanta-cyan",
+          "gallery": "hd",
+          "height": 1080,
+          "id": "race",
+          "kind": "scene",
+          "path": "previews/vanta/vanta-cyan-36x54-hd-race.png",
+          "title": "Race",
+          "width": 1908
+        }
+      ],
+      "publicationReview": {
+        "notes": [],
+        "status": "cleared"
+      },
+      "source": {
+        "commit": "91b19544edc698dcf0effd842a4d60619e86b45f",
+        "label": "Isaiah-Jalsevac/FPVFonts",
+        "url": "https://github.com/Isaiah-Jalsevac/FPVFonts/tree/91b19544edc698dcf0effd842a4d60619e86b45f/fonts/vanta"
+      },
+      "variants": []
+    },
+    {
+      "artifacts": [
+        {
+          "availability": "local",
+          "bytes": 69300,
+          "conversionRuleId": null,
+          "derivedFromArtifactId": null,
+          "externalLabel": null,
+          "externalUrl": null,
+          "formatProfileId": "format-pngsheet-36x54",
+          "glyphMapId": null,
+          "id": "vanta-source-1",
+          "licenseIds": [
+            "license-gpl-3-0-or-later"
+          ],
+          "path": "fonts/vanta/vanta-36x54.png",
+          "published": true,
+          "role": "source",
+          "sha256": "aa5bb8f85af8d5f82217ca1c517bad7351eb5f2ac0e96bb7e25ee269471e4429"
+        }
+      ],
+      "attribution": {
+        "additionalCreditSources": [],
+        "additionalNames": [],
+        "primaryName": "Isaiah Jalsevac"
+      },
+      "collection": "vanta",
+      "compatibilityProfileIds": [],
+      "firmwareProfileIds": [
+        "firmware-betaflight"
+      ],
+      "id": "vanta",
+      "legacyMetadata": {
+        "firmwareIds": [
+          "firmware-betaflight"
+        ],
+        "layout": "betaflight",
+        "metadataPath": "fonts/vanta/vanta.json"
+      },
+      "licenseRefs": [
+        {
+          "evidenceSourceUrl": "https://github.com/Isaiah-Jalsevac/FPVFonts/blob/91b19544edc698dcf0effd842a4d60619e86b45f/licenses/GPL-3.0.txt",
+          "licenseId": "license-gpl-3-0-or-later",
+          "licenseTextPath": "licenses/GPL-3.0.txt",
+          "name": "GNU General Public License v3.0 or later",
+          "part": "whole"
+        }
+      ],
+      "name": "Vanta",
+      "previews": [
+        {
+          "artifactIds": [
+            "vanta-source-1"
+          ],
+          "compatibilityProfileIds": [],
+          "displayProfileIds": [],
+          "fontId": "vanta",
+          "gallery": "hd",
+          "height": 1080,
+          "id": "cover",
+          "kind": "cover",
+          "path": "previews/vanta/vanta-36x54-hd-cover.png",
+          "title": "Cover",
+          "width": 1908
+        },
+        {
+          "artifactIds": [
+            "vanta-source-1"
+          ],
+          "compatibilityProfileIds": [],
+          "displayProfileIds": [],
+          "fontId": "vanta",
+          "gallery": "hd",
+          "height": 1080,
+          "id": "cruise",
+          "kind": "scene",
+          "path": "previews/vanta/vanta-36x54-hd-cruise.png",
+          "title": "Cruise",
+          "width": 1908
+        },
+        {
+          "artifactIds": [
+            "vanta-source-1"
+          ],
+          "compatibilityProfileIds": [],
+          "displayProfileIds": [],
+          "fontId": "vanta",
+          "gallery": "hd",
+          "height": 1080,
+          "id": "long-range",
+          "kind": "scene",
+          "path": "previews/vanta/vanta-36x54-hd-long-range.png",
+          "title": "Long range",
+          "width": 1908
+        },
+        {
+          "artifactIds": [
+            "vanta-source-1"
+          ],
+          "compatibilityProfileIds": [],
+          "displayProfileIds": [],
+          "fontId": "vanta",
+          "gallery": "hd",
+          "height": 1080,
+          "id": "race",
+          "kind": "scene",
+          "path": "previews/vanta/vanta-36x54-hd-race.png",
+          "title": "Race",
+          "width": 1908
+        }
+      ],
+      "publicationReview": {
+        "notes": [],
+        "status": "cleared"
+      },
+      "source": {
+        "commit": "91b19544edc698dcf0effd842a4d60619e86b45f",
+        "label": "Isaiah-Jalsevac/FPVFonts",
+        "url": "https://github.com/Isaiah-Jalsevac/FPVFonts/tree/91b19544edc698dcf0effd842a4d60619e86b45f/fonts/vanta"
+      },
+      "variants": []
+    }
+  ],
+  "profiles": {
+    "compatibilityProfiles": [
+      {
+        "displayProfileId": "display-max7456-analog",
+        "enabled": true,
+        "evidence": [
+          "The source MCM bytes have the MAX7456 header.",
+          "Migrated legacy metadata explicitly identifies Betaflight firmware and layout.",
+          "This record verifies file format and indexing, not hardware installation."
+        ],
+        "firmwareProfileId": "firmware-betaflight",
+        "formatProfileIds": [
+          "format-max7456-mcm"
+        ],
+        "glyphMapId": "glyphmap-betaflight-byte-index",
+        "id": "compat-betaflight-max7456",
+        "name": "Betaflight with analog MAX7456 MCM",
+        "receiverProfileIds": [
+          "receiver-betaflight-font-manager"
+        ],
+        "status": "active",
+        "verificationLevel": "format-verified"
+      }
+    ],
+    "conversionRules": [
+      {
+        "enabled": false,
+        "evidence": [
+          "Existing v1 codec code is not reviewed or approved as a v2 conversion rule.",
+          "No conversion is enabled in the schema foundation stage."
+        ],
+        "id": "convert-mcm-to-png-24x36",
+        "implementationState": "present-unreviewed",
+        "lossiness": [
+          "The target display glyph mapping is not verified.",
+          "Resampling and target ordering need dedicated review."
+        ],
+        "name": "MAX7456 MCM to 24x36 PNG sheet",
+        "requiredVerificationLevel": "format-verified",
+        "sourceFormatProfileIds": [
+          "format-max7456-mcm"
+        ],
+        "targetFormatProfileId": "format-pngsheet-24x36",
+        "verificationLevel": "unverified"
+      },
+      {
+        "enabled": false,
+        "evidence": [
+          "Existing v1 codec code is not reviewed or approved as a v2 conversion rule.",
+          "No conversion is enabled in the schema foundation stage."
+        ],
+        "id": "convert-mcm-to-png-36x54",
+        "implementationState": "present-unreviewed",
+        "lossiness": [
+          "The target display glyph mapping is not verified.",
+          "Resampling and target ordering need dedicated review."
+        ],
+        "name": "MAX7456 MCM to 36x54 PNG sheet",
+        "requiredVerificationLevel": "format-verified",
+        "sourceFormatProfileIds": [
+          "format-max7456-mcm"
+        ],
+        "targetFormatProfileId": "format-pngsheet-36x54",
+        "verificationLevel": "unverified"
+      },
+      {
+        "enabled": false,
+        "evidence": [
+          "Existing v1 codec code is not reviewed or approved as a v2 conversion rule.",
+          "No conversion is enabled in the schema foundation stage."
+        ],
+        "id": "convert-png-24x36-to-mcm",
+        "implementationState": "present-unreviewed",
+        "lossiness": [
+          "Colour and alpha must be quantized to MCM states.",
+          "Target glyph mapping must be verified."
+        ],
+        "name": "24x36 PNG sheet to MAX7456 MCM",
+        "requiredVerificationLevel": "format-verified",
+        "sourceFormatProfileIds": [
+          "format-pngsheet-24x36"
+        ],
+        "targetFormatProfileId": "format-max7456-mcm",
+        "verificationLevel": "unverified"
+      },
+      {
+        "enabled": false,
+        "evidence": [
+          "Existing v1 codec code is not reviewed or approved as a v2 conversion rule.",
+          "No conversion is enabled in the schema foundation stage."
+        ],
+        "id": "convert-png-36x54-to-mcm",
+        "implementationState": "present-unreviewed",
+        "lossiness": [
+          "Colour and alpha must be quantized to MCM states.",
+          "Target glyph mapping must be verified."
+        ],
+        "name": "36x54 PNG sheet to MAX7456 MCM",
+        "requiredVerificationLevel": "format-verified",
+        "sourceFormatProfileIds": [
+          "format-pngsheet-36x54"
+        ],
+        "targetFormatProfileId": "format-max7456-mcm",
+        "verificationLevel": "unverified"
+      },
+      {
+        "enabled": false,
+        "evidence": [
+          "Existing v1 codec code is not reviewed or approved as a v2 conversion rule.",
+          "No conversion is enabled in the schema foundation stage."
+        ],
+        "id": "convert-png-24x36-to-36x54",
+        "implementationState": "present-unreviewed",
+        "lossiness": [
+          "Resampling may alter visual detail.",
+          "Target glyph mapping must be verified."
+        ],
+        "name": "24x36 PNG sheet to 36x54 PNG sheet",
+        "requiredVerificationLevel": "format-verified",
+        "sourceFormatProfileIds": [
+          "format-pngsheet-24x36"
+        ],
+        "targetFormatProfileId": "format-pngsheet-36x54",
+        "verificationLevel": "unverified"
+      },
+      {
+        "enabled": false,
+        "evidence": [
+          "Existing v1 codec code is not reviewed or approved as a v2 conversion rule.",
+          "No conversion is enabled in the schema foundation stage."
+        ],
+        "id": "convert-png-36x54-to-24x36",
+        "implementationState": "present-unreviewed",
+        "lossiness": [
+          "Resampling may alter visual detail.",
+          "Target glyph mapping must be verified."
+        ],
+        "name": "36x54 PNG sheet to 24x36 PNG sheet",
+        "requiredVerificationLevel": "format-verified",
+        "sourceFormatProfileIds": [
+          "format-pngsheet-36x54"
+        ],
+        "targetFormatProfileId": "format-pngsheet-24x36",
+        "verificationLevel": "unverified"
+      }
+    ],
+    "displayProfiles": [
+      {
+        "evidence": [
+          "MCM source header is MAX7456.",
+          "Legacy records explicitly declare Betaflight firmware and Betaflight layout."
+        ],
+        "firmwareProfileIds": [
+          "firmware-betaflight"
+        ],
+        "formatProfileIds": [
+          "format-max7456-mcm"
+        ],
+        "geometry": {
+          "canvasSize": null,
+          "cellSizes": [
+            [
+              12,
+              18
+            ]
+          ],
+          "details": "One 256-glyph page; each glyph is 12 by 18 pixels. This describes file format and glyph indexing, not hardware installation testing.",
+          "orderingState": "verified"
+        },
+        "glyphMapIds": [
+          "glyphmap-betaflight-byte-index"
+        ],
+        "id": "display-max7456-analog",
+        "name": "Analog MAX7456",
+        "status": "active",
+        "system": "analog-max7456",
+        "verificationLevel": "format-verified"
+      },
+      {
+        "evidence": [
+          "HDZero is listed by the existing installation page as using BMP fonts, but no BMP artifact or verified layout is present."
+        ],
+        "firmwareProfileIds": [],
+        "formatProfileIds": [
+          "format-hdzero-bmp-compact"
+        ],
+        "geometry": {
+          "canvasSize": null,
+          "cellSizes": [],
+          "details": "Cell geometry, canvas geometry and glyph ordering are intentionally unknown. This profile is separate from the spaced layout.",
+          "orderingState": "unknown"
+        },
+        "glyphMapIds": [
+          "glyphmap-hdzero-compact-provisional"
+        ],
+        "id": "display-hdzero-compact",
+        "name": "HDZero compact layout (provisional)",
+        "status": "provisional",
+        "system": "hdzero",
+        "verificationLevel": "unverified"
+      },
+      {
+        "evidence": [
+          "HDZero is listed by the existing installation page as using BMP fonts, but no BMP artifact or verified layout is present."
+        ],
+        "firmwareProfileIds": [],
+        "formatProfileIds": [
+          "format-hdzero-bmp-spaced"
+        ],
+        "geometry": {
+          "canvasSize": null,
+          "cellSizes": [],
+          "details": "Cell geometry, canvas geometry and glyph ordering are intentionally unknown. This profile is separate from the compact layout.",
+          "orderingState": "unknown"
+        },
+        "glyphMapIds": [
+          "glyphmap-hdzero-spaced-provisional"
+        ],
+        "id": "display-hdzero-spaced",
+        "name": "HDZero spaced layout (provisional)",
+        "status": "provisional",
+        "system": "hdzero",
+        "verificationLevel": "unverified"
+      },
+      {
+        "evidence": [
+          "sources/material-osd/README.md documents the two msp-osd/Walksnail PNG sheet cell sizes.",
+          "install.html documents the Walksnail userfont workflow, marked not yet tested."
+        ],
+        "firmwareProfileIds": [],
+        "formatProfileIds": [
+          "format-pngsheet-24x36",
+          "format-pngsheet-36x54"
+        ],
+        "geometry": {
+          "canvasSize": null,
+          "cellSizes": [
+            [
+              24,
+              36
+            ],
+            [
+              36,
+              54
+            ]
+          ],
+          "details": "Sheet dimensions are known for the file format; glyph semantics and Walksnail display compatibility are not verified.",
+          "orderingState": "unknown"
+        },
+        "glyphMapIds": [
+          "glyphmap-walksnail-avatar-unverified"
+        ],
+        "id": "display-walksnail-avatar",
+        "name": "Walksnail / Avatar",
+        "status": "provisional",
+        "system": "walksnail-avatar",
+        "verificationLevel": "documented"
+      },
+      {
+        "evidence": [
+          "install.html documents distinct 36x54 and 24x36 msp-osd filenames.",
+          "No repository font has a verified WTFOS glyph-map assignment."
+        ],
+        "firmwareProfileIds": [],
+        "formatProfileIds": [
+          "format-pngsheet-24x36",
+          "format-pngsheet-36x54"
+        ],
+        "geometry": {
+          "canvasSize": null,
+          "cellSizes": [
+            [
+              24,
+              36
+            ],
+            [
+              36,
+              54
+            ]
+          ],
+          "details": "The install naming convention is documented; a matching cell size does not establish glyph mapping.",
+          "orderingState": "unknown"
+        },
+        "glyphMapIds": [
+          "glyphmap-dji-wtfos-unverified"
+        ],
+        "id": "display-dji-wtfos",
+        "name": "DJI goggles / WTFOS msp-osd",
+        "status": "provisional",
+        "system": "dji-wtfos",
+        "verificationLevel": "documented"
+      },
+      {
+        "evidence": [
+          "install.html documents uploading PNG or MCM files through the TinkerGlass font list.",
+          "No format-specific geometry or glyph mapping is verified by the current repository."
+        ],
+        "firmwareProfileIds": [],
+        "formatProfileIds": [
+          "format-max7456-mcm",
+          "format-pngsheet-24x36",
+          "format-pngsheet-36x54"
+        ],
+        "geometry": {
+          "canvasSize": null,
+          "cellSizes": [],
+          "details": "Upload support is documented; display geometry and glyph-order behavior remain unverified.",
+          "orderingState": "unknown"
+        },
+        "glyphMapIds": [
+          "glyphmap-dji-tinkerglass-unverified"
+        ],
+        "id": "display-dji-tinkerglass",
+        "name": "DJI goggles / TinkerGlass",
+        "status": "provisional",
+        "system": "dji-tinkerglass",
+        "verificationLevel": "documented"
+      }
+    ],
+    "firmwareProfiles": [
+      {
+        "displayProfileIds": [
+          "display-max7456-analog"
+        ],
+        "evidence": [
+          "Legacy font metadata records firmware betaflight.",
+          "PLAN.md documents the MAX7456 MCM layout and Betaflight byte-code layout."
+        ],
+        "id": "firmware-betaflight",
+        "name": "Betaflight",
+        "receiverProfileIds": [
+          "receiver-betaflight-font-manager"
+        ],
+        "status": "active",
+        "verificationLevel": "format-verified",
+        "versionSupport": {
+          "details": "Legacy records explicitly target Betaflight; no version-specific support claim is made by this registry.",
+          "state": "not-version-qualified",
+          "testedVersions": []
+        }
+      },
+      {
+        "displayProfileIds": [],
+        "evidence": [
+          "Requested v2 firmware family; no compatible artifact or receiver workflow is verified in this repository."
+        ],
+        "id": "firmware-inav",
+        "name": "INAV",
+        "receiverProfileIds": [],
+        "status": "provisional",
+        "verificationLevel": "unverified",
+        "versionSupport": {
+          "details": "The family is registered for future records; this repository has no verified INAV font installation or compatibility evidence.",
+          "state": "unknown",
+          "testedVersions": []
+        }
+      },
+      {
+        "displayProfileIds": [],
+        "evidence": [
+          "Requested v2 firmware family; no compatible artifact or receiver workflow is verified in this repository."
+        ],
+        "id": "firmware-ardupilot",
+        "name": "ArduPilot",
+        "receiverProfileIds": [],
+        "status": "provisional",
+        "verificationLevel": "unverified",
+        "versionSupport": {
+          "details": "The family is registered for future records; this repository has no verified ArduPilot font installation or compatibility evidence.",
+          "state": "unknown",
+          "testedVersions": []
+        }
+      }
+    ],
+    "formatProfiles": [
+      {
+        "cellSize": [
+          12,
+          18
+        ],
+        "details": "MAX7456 header, 256 glyphs, 64 scan lines per glyph; glyph codes are serialized in ascending byte-code order.",
+        "evidence": [
+          "PLAN.md documents the MCM header, glyph dimensions and byte layout.",
+          "scripts/osdlib.py strictly parses this MCM structure."
+        ],
+        "extensions": [
+          ".mcm"
+        ],
+        "id": "format-max7456-mcm",
+        "mediaType": "text/plain",
+        "name": "MAX7456 MCM",
+        "pageAxis": "none",
+        "pageCountRule": "exactly-one",
+        "status": "active",
+        "storageOrder": "ascending-byte-code",
+        "verificationLevel": "format-verified"
+      },
+      {
+        "cellSize": [
+          24,
+          36
+        ],
+        "details": "Each page contains 256 cells top-to-bottom; additional pages are columns to the right. This format definition does not declare a glyph map.",
+        "evidence": [
+          "PLAN.md and scripts/osdlib.py document and validate the 24x36 sheet geometry."
+        ],
+        "extensions": [
+          ".png"
+        ],
+        "id": "format-pngsheet-24x36",
+        "mediaType": "image/png",
+        "name": "RGBA PNG glyph sheet, 24x36 cells",
+        "pageAxis": "horizontal",
+        "pageCountRule": "one-or-more",
+        "status": "active",
+        "storageOrder": "rows-top-to-bottom",
+        "verificationLevel": "format-verified"
+      },
+      {
+        "cellSize": [
+          36,
+          54
+        ],
+        "details": "Each page contains 256 cells top-to-bottom; additional pages are columns to the right. This format definition does not declare a glyph map.",
+        "evidence": [
+          "PLAN.md and scripts/osdlib.py document and validate the 36x54 sheet geometry."
+        ],
+        "extensions": [
+          ".png"
+        ],
+        "id": "format-pngsheet-36x54",
+        "mediaType": "image/png",
+        "name": "RGBA PNG glyph sheet, 36x54 cells",
+        "pageAxis": "horizontal",
+        "pageCountRule": "one-or-more",
+        "status": "active",
+        "storageOrder": "rows-top-to-bottom",
+        "verificationLevel": "format-verified"
+      },
+      {
+        "cellSize": null,
+        "details": "The format identity is not decoded here. Geometry, page arrangement and glyph ordering remain unknown pending an authoritative sample and parser-level verification.",
+        "evidence": [
+          "install.html identifies HDZero font assets as BMP, but gives no sample or layout specification."
+        ],
+        "extensions": [
+          ".bmp"
+        ],
+        "id": "format-hdzero-bmp-compact",
+        "mediaType": "image/bmp",
+        "name": "HDZero compact BMP layout (provisional)",
+        "pageAxis": "unknown",
+        "pageCountRule": "unknown",
+        "status": "provisional",
+        "storageOrder": "unknown",
+        "verificationLevel": "unverified"
+      },
+      {
+        "cellSize": null,
+        "details": "The format identity is not decoded here. Geometry, page arrangement and glyph ordering remain unknown pending an authoritative sample and parser-level verification.",
+        "evidence": [
+          "install.html identifies HDZero font assets as BMP, but gives no sample or layout specification."
+        ],
+        "extensions": [
+          ".bmp"
+        ],
+        "id": "format-hdzero-bmp-spaced",
+        "mediaType": "image/bmp",
+        "name": "HDZero spaced BMP layout (provisional)",
+        "pageAxis": "unknown",
+        "pageCountRule": "unknown",
+        "status": "provisional",
+        "storageOrder": "unknown",
+        "verificationLevel": "unverified"
+      }
+    ],
+    "glyphMaps": [
+      {
+        "codeRange": [
+          0,
+          255
+        ],
+        "codeToGlyphIndex": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253,
+          254,
+          255
+        ],
+        "details": "The file glyph at index n is stored at Betaflight byte code n. This records slot identity; individual semantic labels and per-font icon content are not asserted.",
+        "evidence": [
+          "Legacy records declare layout betaflight.",
+          "MCM source bytes declare the MAX7456 format.",
+          "PLAN.md documents glyph codes 0 through 255."
+        ],
+        "glyphCount": 256,
+        "id": "glyphmap-betaflight-byte-index",
+        "name": "Betaflight 256-byte glyph index",
+        "orderingState": "verified",
+        "semanticMappingState": "provisional",
+        "status": "active",
+        "verificationLevel": "format-verified"
+      },
+      {
+        "codeRange": [
+          0,
+          255
+        ],
+        "codeToGlyphIndex": null,
+        "details": "No code-to-cell ordering is declared. The separate map identity prevents a PNG cell-size match from being treated as mapping evidence.",
+        "evidence": [
+          "No repository Walksnail sample has an independently verified glyph map."
+        ],
+        "glyphCount": 256,
+        "id": "glyphmap-walksnail-avatar-unverified",
+        "name": "Walksnail / Avatar glyph index (unverified)",
+        "orderingState": "unknown",
+        "semanticMappingState": "unknown",
+        "status": "provisional",
+        "verificationLevel": "unverified"
+      },
+      {
+        "codeRange": [
+          0,
+          255
+        ],
+        "codeToGlyphIndex": null,
+        "details": "No code-to-cell ordering is declared. This is distinct from TinkerGlass and Walksnail even when cell dimensions match.",
+        "evidence": [
+          "The current repository documents a filename workflow but no independently verified WTFOS glyph map."
+        ],
+        "glyphCount": 256,
+        "id": "glyphmap-dji-wtfos-unverified",
+        "name": "DJI / WTFOS glyph index (unverified)",
+        "orderingState": "unknown",
+        "semanticMappingState": "unknown",
+        "status": "provisional",
+        "verificationLevel": "unverified"
+      },
+      {
+        "codeRange": [
+          0,
+          255
+        ],
+        "codeToGlyphIndex": null,
+        "details": "No code-to-cell ordering is declared. This is distinct from WTFOS even if an upload accepts the same container format.",
+        "evidence": [
+          "The current repository documents upload behavior but no independently verified TinkerGlass glyph map."
+        ],
+        "glyphCount": 256,
+        "id": "glyphmap-dji-tinkerglass-unverified",
+        "name": "DJI / TinkerGlass glyph index (unverified)",
+        "orderingState": "unknown",
+        "semanticMappingState": "unknown",
+        "status": "provisional",
+        "verificationLevel": "unverified"
+      },
+      {
+        "codeRange": [
+          0,
+          255
+        ],
+        "codeToGlyphIndex": null,
+        "details": "Compact layout ordering and geometry have not been verified; no code-to-cell mapping is asserted.",
+        "evidence": [
+          "No authoritative HDZero compact-layout sample or ordering specification is present in the repository."
+        ],
+        "glyphCount": 256,
+        "id": "glyphmap-hdzero-compact-provisional",
+        "name": "HDZero compact glyph index (provisional)",
+        "orderingState": "unknown",
+        "semanticMappingState": "unknown",
+        "status": "provisional",
+        "verificationLevel": "unverified"
+      },
+      {
+        "codeRange": [
+          0,
+          255
+        ],
+        "codeToGlyphIndex": null,
+        "details": "Spaced layout ordering and geometry have not been verified; no code-to-cell mapping is asserted.",
+        "evidence": [
+          "No authoritative HDZero spaced-layout sample or ordering specification is present in the repository."
+        ],
+        "glyphCount": 256,
+        "id": "glyphmap-hdzero-spaced-provisional",
+        "name": "HDZero spaced glyph index (provisional)",
+        "orderingState": "unknown",
+        "semanticMappingState": "unknown",
+        "status": "provisional",
+        "verificationLevel": "unverified"
+      }
+    ],
+    "licenses": [
+      {
+        "id": "license-gpl-3-0-or-later",
+        "licenseTextPath": "licenses/GPL-3.0.txt",
+        "name": "GNU General Public License v3.0 or later",
+        "redistribution": {
+          "conditions": [
+            "Preserve applicable copyright, source and licence notices.",
+            "Redistributed derivative works must comply with the applicable GPL terms."
+          ],
+          "permission": "allowed-with-conditions",
+          "reviewed": true
+        },
+        "sourceUrl": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "spdxId": "GPL-3.0-or-later"
+      },
+      {
+        "id": "license-cc0-1-0",
+        "licenseTextPath": "licenses/CC0-1.0.txt",
+        "name": "Creative Commons Zero v1.0 Universal",
+        "redistribution": {
+          "conditions": [],
+          "permission": "allowed",
+          "reviewed": true
+        },
+        "sourceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "spdxId": "CC0-1.0"
+      },
+      {
+        "id": "license-cc-by-sa-4-0",
+        "licenseTextPath": "licenses/CC-BY-SA-4.0.txt",
+        "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+        "redistribution": {
+          "conditions": [
+            "Provide appropriate attribution and indicate changes.",
+            "Distribute adaptations under compatible share-alike terms."
+          ],
+          "permission": "allowed-with-conditions",
+          "reviewed": true
+        },
+        "sourceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "spdxId": "CC-BY-SA-4.0"
+      }
+    ],
+    "receiverProfiles": [
+      {
+        "displayProfileIds": [
+          "display-max7456-analog"
+        ],
+        "enabled": true,
+        "evidence": [
+          "install.html documents this workflow and labels hardware installation as not yet tested."
+        ],
+        "filenameRule": {
+          "caseSensitive": false,
+          "details": "The upload flow uses an MCM file; no filename-specific hardware constraint is documented.",
+          "exactNames": [],
+          "kind": "regex",
+          "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,63}\\.mcm"
+        },
+        "firmwareProfileIds": [
+          "firmware-betaflight"
+        ],
+        "formatProfileIds": [
+          "format-max7456-mcm"
+        ],
+        "id": "receiver-betaflight-font-manager",
+        "installMethod": "Load the MCM file in the OSD tab Font Manager and upload it to the flight controller.",
+        "name": "Betaflight Configurator / App Font Manager",
+        "status": "active",
+        "verificationLevel": "documented"
+      },
+      {
+        "displayProfileIds": [
+          "display-walksnail-avatar"
+        ],
+        "enabled": true,
+        "evidence": [
+          "install.html documents the filename suffixes and userfont workflow, marked not yet tested."
+        ],
+        "filenameRule": {
+          "caseSensitive": false,
+          "details": "The documented workflow uses matching _24.png and _36.png names in userfont, plus font_update.ini.",
+          "exactNames": [],
+          "kind": "regex",
+          "pattern": "[A-Za-z0-9][A-Za-z0-9_-]{0,63}_(?:24|36)\\.png"
+        },
+        "firmwareProfileIds": [],
+        "formatProfileIds": [
+          "format-pngsheet-24x36",
+          "format-pngsheet-36x54"
+        ],
+        "id": "receiver-walksnail-userfont",
+        "installMethod": "Copy correctly named PNG sheets to the userfont folder, provide a matching font_update.ini, then select Font Update in the goggles.",
+        "name": "Walksnail Avatar userfont SD-card install",
+        "status": "provisional",
+        "verificationLevel": "documented"
+      },
+      {
+        "displayProfileIds": [
+          "display-dji-wtfos"
+        ],
+        "enabled": true,
+        "evidence": [
+          "install.html documents the two exact filenames and marks the workflow not yet tested."
+        ],
+        "filenameRule": {
+          "caseSensitive": true,
+          "details": "The install guide assigns font_btfl.png to 36x54 and font_btfl_hd.png to 24x36.",
+          "exactNames": [
+            "font_btfl.png",
+            "font_btfl_hd.png"
+          ],
+          "kind": "exact",
+          "pattern": null
+        },
+        "firmwareProfileIds": [],
+        "formatProfileIds": [
+          "format-pngsheet-24x36",
+          "format-pngsheet-36x54"
+        ],
+        "id": "receiver-dji-wtfos-msp-osd",
+        "installMethod": "Place the correctly named PNG sheet at the root of the goggles SD card and reboot.",
+        "name": "DJI goggles / WTFOS msp-osd SD-card install",
+        "status": "provisional",
+        "verificationLevel": "documented"
+      },
+      {
+        "displayProfileIds": [
+          "display-dji-tinkerglass"
+        ],
+        "enabled": true,
+        "evidence": [
+          "install.html documents upload of PNG or MCM and records author testing for Vanta, without format-specific filename constraints."
+        ],
+        "filenameRule": {
+          "caseSensitive": true,
+          "details": "The upload flow is documented, but the repository gives no receiver-specific output filename rule.",
+          "exactNames": [],
+          "kind": "unknown",
+          "pattern": null
+        },
+        "firmwareProfileIds": [],
+        "formatProfileIds": [
+          "format-max7456-mcm",
+          "format-pngsheet-24x36",
+          "format-pngsheet-36x54"
+        ],
+        "id": "receiver-dji-tinkerglass",
+        "installMethod": "Use the OSD Fonts mod in TinkerGlass and upload a selected font file.",
+        "name": "DJI goggles / TinkerGlass OSD Fonts upload",
+        "status": "provisional",
+        "verificationLevel": "documented"
+      },
+      {
+        "displayProfileIds": [
+          "display-hdzero-compact",
+          "display-hdzero-spaced"
+        ],
+        "enabled": false,
+        "evidence": [
+          "install.html states that HDZero BMP fonts are not supported by this site."
+        ],
+        "filenameRule": {
+          "caseSensitive": true,
+          "details": "Filename and install behavior are not verified; this receiver profile is disabled.",
+          "exactNames": [],
+          "kind": "unknown",
+          "pattern": null
+        },
+        "firmwareProfileIds": [],
+        "formatProfileIds": [
+          "format-hdzero-bmp-compact",
+          "format-hdzero-bmp-spaced"
+        ],
+        "id": "receiver-hdzero-bmp",
+        "installMethod": "Unverified. Do not generate or publish an HDZero file from this profile.",
+        "name": "HDZero BMP font installation",
+        "status": "provisional",
+        "verificationLevel": "unverified"
+      }
+    ],
+    "schemaVersion": 2
+  },
+  "schemaVersion": 2
+}

@@ -44,6 +44,11 @@ previews/<collection>/  Generated simulated-OSD preview PNGs (cover + scenes)
 assets/backgrounds/     Backdrops for previews (default.jpg is shared)
 assets/logos/           Logo SVG options (the header uses the reticle mark)
 data/fonts.json         Generated index (do not edit)
+data/profiles.json      v2 profile registry (source)
+data/font-records-v2.json  v2 font-record source
+data/v2-migration-proposal.json  dry-run migration output
+data/fonts-v2.json      Generated frontend v2 index (do not edit)
+schemas/fpvfonts-v2.schema.json  v2 JSON Schema Draft 2020-12
 install.html            How to install fonts on each video system
 font/                   Generated page per font (do not edit)
 licenses/               Licence texts
@@ -72,6 +77,11 @@ node --test tests/*.test.mjs
 python3 scripts/build_site.py
 python3 scripts/build_site.py --check
 
+# validate and build the separate v2 frontend index
+python3 scripts/validate_v2.py
+python3 scripts/build_v2_index.py
+python3 scripts/build_v2_index.py --check
+
 # rebuild the CC0 fonts from pinned sources (only if changing the importer)
 python3 scripts/import_cc0.py
 python3 scripts/import_cc0.py --check
@@ -90,8 +100,11 @@ The site is dark by default; the single sun/moon icon button at the top right
 switches to the light theme and remembers the choice in `localStorage`
 (`fpvfonts-theme-v2`).
 
-The same tests and `build_site.py --check` run in GitHub Actions on every push
-to `main` and every pull request (`.github/workflows/validate.yml`).
+The same tests, v1 check, and v2 index check run in GitHub Actions on pushes
+and pull requests (`.github/workflows/validate.yml`). The v2 check validates
+`data/profiles.json` and `data/font-records-v2.json`, then verifies the generated
+`data/fonts-v2.json`. The v1 `data/fonts.json` remains its own output during the
+UI transition.
 
 ## Adding a font
 

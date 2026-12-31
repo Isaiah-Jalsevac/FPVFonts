@@ -1,0 +1,1997 @@
+{
+  "schemaVersion": 1,
+  "images": {
+    "previews/betaflight/betaflight-analog-cover.png": {
+      "source": {
+        "path": "previews/betaflight/betaflight-analog-cover.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/betaflight-analog-cover-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/betaflight-analog-cover-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/betaflight-analog-cover-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/betaflight-analog-cruise.png": {
+      "source": {
+        "path": "previews/betaflight/betaflight-analog-cruise.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/betaflight-analog-cruise-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/betaflight-analog-cruise-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/betaflight-analog-cruise-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/betaflight-analog-long-range.png": {
+      "source": {
+        "path": "previews/betaflight/betaflight-analog-long-range.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/betaflight-analog-long-range-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/betaflight-analog-long-range-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/betaflight-analog-long-range-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/betaflight-analog-race.png": {
+      "source": {
+        "path": "previews/betaflight/betaflight-analog-race.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/betaflight-analog-race-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/betaflight-analog-race-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/betaflight-analog-race-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/bold-analog-cover.png": {
+      "source": {
+        "path": "previews/betaflight/bold-analog-cover.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/bold-analog-cover-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/bold-analog-cover-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/bold-analog-cover-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/bold-analog-cruise.png": {
+      "source": {
+        "path": "previews/betaflight/bold-analog-cruise.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/bold-analog-cruise-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/bold-analog-cruise-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/bold-analog-cruise-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/bold-analog-long-range.png": {
+      "source": {
+        "path": "previews/betaflight/bold-analog-long-range.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/bold-analog-long-range-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/bold-analog-long-range-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/bold-analog-long-range-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/bold-analog-race.png": {
+      "source": {
+        "path": "previews/betaflight/bold-analog-race.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/bold-analog-race-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/bold-analog-race-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/bold-analog-race-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/clarity-analog-cover.png": {
+      "source": {
+        "path": "previews/betaflight/clarity-analog-cover.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/clarity-analog-cover-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/clarity-analog-cover-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/clarity-analog-cover-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/clarity-analog-cruise.png": {
+      "source": {
+        "path": "previews/betaflight/clarity-analog-cruise.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/clarity-analog-cruise-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/clarity-analog-cruise-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/clarity-analog-cruise-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/clarity-analog-long-range.png": {
+      "source": {
+        "path": "previews/betaflight/clarity-analog-long-range.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/clarity-analog-long-range-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/clarity-analog-long-range-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/clarity-analog-long-range-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/clarity-analog-race.png": {
+      "source": {
+        "path": "previews/betaflight/clarity-analog-race.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/clarity-analog-race-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/clarity-analog-race-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/clarity-analog-race-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/default-analog-cover.png": {
+      "source": {
+        "path": "previews/betaflight/default-analog-cover.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/default-analog-cover-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/default-analog-cover-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/default-analog-cover-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/default-analog-cruise.png": {
+      "source": {
+        "path": "previews/betaflight/default-analog-cruise.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/default-analog-cruise-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/default-analog-cruise-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/default-analog-cruise-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/default-analog-long-range.png": {
+      "source": {
+        "path": "previews/betaflight/default-analog-long-range.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/default-analog-long-range-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/default-analog-long-range-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/default-analog-long-range-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/default-analog-race.png": {
+      "source": {
+        "path": "previews/betaflight/default-analog-race.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/default-analog-race-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/default-analog-race-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/default-analog-race-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/digital-analog-cover.png": {
+      "source": {
+        "path": "previews/betaflight/digital-analog-cover.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/digital-analog-cover-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/digital-analog-cover-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/digital-analog-cover-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/digital-analog-cruise.png": {
+      "source": {
+        "path": "previews/betaflight/digital-analog-cruise.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/digital-analog-cruise-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/digital-analog-cruise-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/digital-analog-cruise-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/digital-analog-long-range.png": {
+      "source": {
+        "path": "previews/betaflight/digital-analog-long-range.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/digital-analog-long-range-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/digital-analog-long-range-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/digital-analog-long-range-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/digital-analog-race.png": {
+      "source": {
+        "path": "previews/betaflight/digital-analog-race.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/digital-analog-race-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/digital-analog-race-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/digital-analog-race-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/extra_large-analog-cover.png": {
+      "source": {
+        "path": "previews/betaflight/extra_large-analog-cover.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/extra_large-analog-cover-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/extra_large-analog-cover-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/extra_large-analog-cover-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/extra_large-analog-cruise.png": {
+      "source": {
+        "path": "previews/betaflight/extra_large-analog-cruise.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/extra_large-analog-cruise-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/extra_large-analog-cruise-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/extra_large-analog-cruise-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/extra_large-analog-long-range.png": {
+      "source": {
+        "path": "previews/betaflight/extra_large-analog-long-range.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/extra_large-analog-long-range-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/extra_large-analog-long-range-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/extra_large-analog-long-range-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/extra_large-analog-race.png": {
+      "source": {
+        "path": "previews/betaflight/extra_large-analog-race.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/extra_large-analog-race-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/extra_large-analog-race-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/extra_large-analog-race-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/impact-analog-cover.png": {
+      "source": {
+        "path": "previews/betaflight/impact-analog-cover.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/impact-analog-cover-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/impact-analog-cover-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/impact-analog-cover-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/impact-analog-cruise.png": {
+      "source": {
+        "path": "previews/betaflight/impact-analog-cruise.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/impact-analog-cruise-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/impact-analog-cruise-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/impact-analog-cruise-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/impact-analog-long-range.png": {
+      "source": {
+        "path": "previews/betaflight/impact-analog-long-range.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/impact-analog-long-range-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/impact-analog-long-range-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/impact-analog-long-range-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/impact-analog-race.png": {
+      "source": {
+        "path": "previews/betaflight/impact-analog-race.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/impact-analog-race-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/impact-analog-race-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/impact-analog-race-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/impact_mini-analog-cover.png": {
+      "source": {
+        "path": "previews/betaflight/impact_mini-analog-cover.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/impact_mini-analog-cover-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/impact_mini-analog-cover-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/impact_mini-analog-cover-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/impact_mini-analog-cruise.png": {
+      "source": {
+        "path": "previews/betaflight/impact_mini-analog-cruise.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/impact_mini-analog-cruise-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/impact_mini-analog-cruise-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/impact_mini-analog-cruise-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/impact_mini-analog-long-range.png": {
+      "source": {
+        "path": "previews/betaflight/impact_mini-analog-long-range.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/impact_mini-analog-long-range-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/impact_mini-analog-long-range-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/impact_mini-analog-long-range-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/impact_mini-analog-race.png": {
+      "source": {
+        "path": "previews/betaflight/impact_mini-analog-race.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/impact_mini-analog-race-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/impact_mini-analog-race-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/impact_mini-analog-race-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/large-analog-cover.png": {
+      "source": {
+        "path": "previews/betaflight/large-analog-cover.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/large-analog-cover-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/large-analog-cover-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/large-analog-cover-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/large-analog-cruise.png": {
+      "source": {
+        "path": "previews/betaflight/large-analog-cruise.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/large-analog-cruise-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/large-analog-cruise-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/large-analog-cruise-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/large-analog-long-range.png": {
+      "source": {
+        "path": "previews/betaflight/large-analog-long-range.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/large-analog-long-range-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/large-analog-long-range-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/large-analog-long-range-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/large-analog-race.png": {
+      "source": {
+        "path": "previews/betaflight/large-analog-race.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/large-analog-race-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/large-analog-race-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/large-analog-race-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/vision-analog-cover.png": {
+      "source": {
+        "path": "previews/betaflight/vision-analog-cover.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/vision-analog-cover-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/vision-analog-cover-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/vision-analog-cover-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/vision-analog-cruise.png": {
+      "source": {
+        "path": "previews/betaflight/vision-analog-cruise.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/vision-analog-cruise-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/vision-analog-cruise-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/vision-analog-cruise-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/vision-analog-long-range.png": {
+      "source": {
+        "path": "previews/betaflight/vision-analog-long-range.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/vision-analog-long-range-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/vision-analog-long-range-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/vision-analog-long-range-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/betaflight/vision-analog-race.png": {
+      "source": {
+        "path": "previews/betaflight/vision-analog-race.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/betaflight/vision-analog-race-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/betaflight/vision-analog-race-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/betaflight/vision-analog-race-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/cc0/boxy-bold-analog-cover.png": {
+      "source": {
+        "path": "previews/cc0/boxy-bold-analog-cover.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/cc0/boxy-bold-analog-cover-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/cc0/boxy-bold-analog-cover-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/cc0/boxy-bold-analog-cover-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/cc0/boxy-bold-analog-cruise.png": {
+      "source": {
+        "path": "previews/cc0/boxy-bold-analog-cruise.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/cc0/boxy-bold-analog-cruise-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/cc0/boxy-bold-analog-cruise-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/cc0/boxy-bold-analog-cruise-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/cc0/boxy-bold-analog-long-range.png": {
+      "source": {
+        "path": "previews/cc0/boxy-bold-analog-long-range.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/cc0/boxy-bold-analog-long-range-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/cc0/boxy-bold-analog-long-range-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/cc0/boxy-bold-analog-long-range-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/cc0/boxy-bold-analog-race.png": {
+      "source": {
+        "path": "previews/cc0/boxy-bold-analog-race.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/cc0/boxy-bold-analog-race-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/cc0/boxy-bold-analog-race-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/cc0/boxy-bold-analog-race-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/cc0/hoshi-analog-cover.png": {
+      "source": {
+        "path": "previews/cc0/hoshi-analog-cover.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/cc0/hoshi-analog-cover-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/cc0/hoshi-analog-cover-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/cc0/hoshi-analog-cover-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/cc0/hoshi-analog-cruise.png": {
+      "source": {
+        "path": "previews/cc0/hoshi-analog-cruise.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/cc0/hoshi-analog-cruise-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/cc0/hoshi-analog-cruise-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/cc0/hoshi-analog-cruise-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/cc0/hoshi-analog-long-range.png": {
+      "source": {
+        "path": "previews/cc0/hoshi-analog-long-range.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/cc0/hoshi-analog-long-range-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/cc0/hoshi-analog-long-range-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/cc0/hoshi-analog-long-range-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/cc0/hoshi-analog-race.png": {
+      "source": {
+        "path": "previews/cc0/hoshi-analog-race.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/cc0/hoshi-analog-race-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/cc0/hoshi-analog-race-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/cc0/hoshi-analog-race-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/cc0/kagesans-analog-cover.png": {
+      "source": {
+        "path": "previews/cc0/kagesans-analog-cover.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/cc0/kagesans-analog-cover-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/cc0/kagesans-analog-cover-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/cc0/kagesans-analog-cover-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/cc0/kagesans-analog-cruise.png": {
+      "source": {
+        "path": "previews/cc0/kagesans-analog-cruise.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/cc0/kagesans-analog-cruise-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/cc0/kagesans-analog-cruise-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/cc0/kagesans-analog-cruise-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/cc0/kagesans-analog-long-range.png": {
+      "source": {
+        "path": "previews/cc0/kagesans-analog-long-range.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/cc0/kagesans-analog-long-range-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/cc0/kagesans-analog-long-range-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/cc0/kagesans-analog-long-range-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/cc0/kagesans-analog-race.png": {
+      "source": {
+        "path": "previews/cc0/kagesans-analog-race.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/cc0/kagesans-analog-race-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/cc0/kagesans-analog-race-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/cc0/kagesans-analog-race-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/cc0/m5x7-analog-cover.png": {
+      "source": {
+        "path": "previews/cc0/m5x7-analog-cover.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/cc0/m5x7-analog-cover-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/cc0/m5x7-analog-cover-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/cc0/m5x7-analog-cover-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/cc0/m5x7-analog-cruise.png": {
+      "source": {
+        "path": "previews/cc0/m5x7-analog-cruise.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/cc0/m5x7-analog-cruise-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/cc0/m5x7-analog-cruise-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/cc0/m5x7-analog-cruise-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/cc0/m5x7-analog-long-range.png": {
+      "source": {
+        "path": "previews/cc0/m5x7-analog-long-range.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/cc0/m5x7-analog-long-range-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/cc0/m5x7-analog-long-range-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/cc0/m5x7-analog-long-range-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/cc0/m5x7-analog-race.png": {
+      "source": {
+        "path": "previews/cc0/m5x7-analog-race.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/cc0/m5x7-analog-race-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/cc0/m5x7-analog-race-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/cc0/m5x7-analog-race-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/cc0/pixel-operator-mono-analog-cover.png": {
+      "source": {
+        "path": "previews/cc0/pixel-operator-mono-analog-cover.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/cc0/pixel-operator-mono-analog-cover-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/cc0/pixel-operator-mono-analog-cover-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/cc0/pixel-operator-mono-analog-cover-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/cc0/pixel-operator-mono-analog-cruise.png": {
+      "source": {
+        "path": "previews/cc0/pixel-operator-mono-analog-cruise.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/cc0/pixel-operator-mono-analog-cruise-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/cc0/pixel-operator-mono-analog-cruise-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/cc0/pixel-operator-mono-analog-cruise-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/cc0/pixel-operator-mono-analog-long-range.png": {
+      "source": {
+        "path": "previews/cc0/pixel-operator-mono-analog-long-range.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/cc0/pixel-operator-mono-analog-long-range-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/cc0/pixel-operator-mono-analog-long-range-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/cc0/pixel-operator-mono-analog-long-range-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/cc0/pixel-operator-mono-analog-race.png": {
+      "source": {
+        "path": "previews/cc0/pixel-operator-mono-analog-race.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/cc0/pixel-operator-mono-analog-race-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/cc0/pixel-operator-mono-analog-race-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/cc0/pixel-operator-mono-analog-race-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/cc0/public-pixel-analog-cover.png": {
+      "source": {
+        "path": "previews/cc0/public-pixel-analog-cover.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/cc0/public-pixel-analog-cover-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/cc0/public-pixel-analog-cover-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/cc0/public-pixel-analog-cover-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/cc0/public-pixel-analog-cruise.png": {
+      "source": {
+        "path": "previews/cc0/public-pixel-analog-cruise.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/cc0/public-pixel-analog-cruise-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/cc0/public-pixel-analog-cruise-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/cc0/public-pixel-analog-cruise-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/cc0/public-pixel-analog-long-range.png": {
+      "source": {
+        "path": "previews/cc0/public-pixel-analog-long-range.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/cc0/public-pixel-analog-long-range-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/cc0/public-pixel-analog-long-range-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/cc0/public-pixel-analog-long-range-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/cc0/public-pixel-analog-race.png": {
+      "source": {
+        "path": "previews/cc0/public-pixel-analog-race.png",
+        "width": 720,
+        "height": 576
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 288,
+          "path": "assets/gallery/cc0/public-pixel-analog-race-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 480,
+          "height": 384,
+          "path": "assets/gallery/cc0/public-pixel-analog-race-480w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 720,
+          "height": 576,
+          "path": "assets/gallery/cc0/public-pixel-analog-race-720w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/vanta/vanta-36x54-hd-cover.png": {
+      "source": {
+        "path": "previews/vanta/vanta-36x54-hd-cover.png",
+        "width": 1908,
+        "height": 1080
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 204,
+          "path": "assets/gallery/vanta/vanta-36x54-hd-cover-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 640,
+          "height": 362,
+          "path": "assets/gallery/vanta/vanta-36x54-hd-cover-640w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 1280,
+          "height": 725,
+          "path": "assets/gallery/vanta/vanta-36x54-hd-cover-1280w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 1908,
+          "height": 1080,
+          "path": "assets/gallery/vanta/vanta-36x54-hd-cover-1908w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/vanta/vanta-36x54-hd-cruise.png": {
+      "source": {
+        "path": "previews/vanta/vanta-36x54-hd-cruise.png",
+        "width": 1908,
+        "height": 1080
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 204,
+          "path": "assets/gallery/vanta/vanta-36x54-hd-cruise-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 640,
+          "height": 362,
+          "path": "assets/gallery/vanta/vanta-36x54-hd-cruise-640w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 1280,
+          "height": 725,
+          "path": "assets/gallery/vanta/vanta-36x54-hd-cruise-1280w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 1908,
+          "height": 1080,
+          "path": "assets/gallery/vanta/vanta-36x54-hd-cruise-1908w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/vanta/vanta-36x54-hd-long-range.png": {
+      "source": {
+        "path": "previews/vanta/vanta-36x54-hd-long-range.png",
+        "width": 1908,
+        "height": 1080
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 204,
+          "path": "assets/gallery/vanta/vanta-36x54-hd-long-range-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 640,
+          "height": 362,
+          "path": "assets/gallery/vanta/vanta-36x54-hd-long-range-640w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 1280,
+          "height": 725,
+          "path": "assets/gallery/vanta/vanta-36x54-hd-long-range-1280w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 1908,
+          "height": 1080,
+          "path": "assets/gallery/vanta/vanta-36x54-hd-long-range-1908w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/vanta/vanta-36x54-hd-race.png": {
+      "source": {
+        "path": "previews/vanta/vanta-36x54-hd-race.png",
+        "width": 1908,
+        "height": 1080
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 204,
+          "path": "assets/gallery/vanta/vanta-36x54-hd-race-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 640,
+          "height": 362,
+          "path": "assets/gallery/vanta/vanta-36x54-hd-race-640w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 1280,
+          "height": 725,
+          "path": "assets/gallery/vanta/vanta-36x54-hd-race-1280w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 1908,
+          "height": 1080,
+          "path": "assets/gallery/vanta/vanta-36x54-hd-race-1908w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/vanta/vanta-cyan-36x54-hd-cover.png": {
+      "source": {
+        "path": "previews/vanta/vanta-cyan-36x54-hd-cover.png",
+        "width": 1908,
+        "height": 1080
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 204,
+          "path": "assets/gallery/vanta/vanta-cyan-36x54-hd-cover-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 640,
+          "height": 362,
+          "path": "assets/gallery/vanta/vanta-cyan-36x54-hd-cover-640w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 1280,
+          "height": 725,
+          "path": "assets/gallery/vanta/vanta-cyan-36x54-hd-cover-1280w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 1908,
+          "height": 1080,
+          "path": "assets/gallery/vanta/vanta-cyan-36x54-hd-cover-1908w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/vanta/vanta-cyan-36x54-hd-cruise.png": {
+      "source": {
+        "path": "previews/vanta/vanta-cyan-36x54-hd-cruise.png",
+        "width": 1908,
+        "height": 1080
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 204,
+          "path": "assets/gallery/vanta/vanta-cyan-36x54-hd-cruise-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 640,
+          "height": 362,
+          "path": "assets/gallery/vanta/vanta-cyan-36x54-hd-cruise-640w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 1280,
+          "height": 725,
+          "path": "assets/gallery/vanta/vanta-cyan-36x54-hd-cruise-1280w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 1908,
+          "height": 1080,
+          "path": "assets/gallery/vanta/vanta-cyan-36x54-hd-cruise-1908w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/vanta/vanta-cyan-36x54-hd-long-range.png": {
+      "source": {
+        "path": "previews/vanta/vanta-cyan-36x54-hd-long-range.png",
+        "width": 1908,
+        "height": 1080
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 204,
+          "path": "assets/gallery/vanta/vanta-cyan-36x54-hd-long-range-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 640,
+          "height": 362,
+          "path": "assets/gallery/vanta/vanta-cyan-36x54-hd-long-range-640w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 1280,
+          "height": 725,
+          "path": "assets/gallery/vanta/vanta-cyan-36x54-hd-long-range-1280w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 1908,
+          "height": 1080,
+          "path": "assets/gallery/vanta/vanta-cyan-36x54-hd-long-range-1908w.webp",
+          "type": "image/webp"
+        }
+      ]
+    },
+    "previews/vanta/vanta-cyan-36x54-hd-race.png": {
+      "source": {
+        "path": "previews/vanta/vanta-cyan-36x54-hd-race.png",
+        "width": 1908,
+        "height": 1080
+      },
+      "variants": [
+        {
+          "width": 360,
+          "height": 204,
+          "path": "assets/gallery/vanta/vanta-cyan-36x54-hd-race-360w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 640,
+          "height": 362,
+          "path": "assets/gallery/vanta/vanta-cyan-36x54-hd-race-640w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 1280,
+          "height": 725,
+          "path": "assets/gallery/vanta/vanta-cyan-36x54-hd-race-1280w.webp",
+          "type": "image/webp"
+        },
+        {
+          "width": 1908,
+          "height": 1080,
+          "path": "assets/gallery/vanta/vanta-cyan-36x54-hd-race-1908w.webp",
+          "type": "image/webp"
+        }
+      ]
+    }
+  }
+}

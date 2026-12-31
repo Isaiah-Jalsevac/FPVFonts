@@ -1,0 +1,471 @@
+{
+  "schemaVersion": 1,
+  "mode": "dry-run",
+  "summary": {
+    "sourceFontRecords": 19,
+    "proposedFontRecords": 19,
+    "successfullyMigratedRecords": 19,
+    "ambiguousRecords": 3,
+    "preservedSourceArtifacts": 20,
+    "preservedPreviews": 76,
+    "proposedGeneratedVariants": 0,
+    "publicationBlockedFonts": 1
+  },
+  "successfullyMigrated": [
+    {
+      "fontId": "betaflight-betaflight",
+      "metadataPath": "fonts/betaflight/betaflight-betaflight.json",
+      "sourceArtifactCount": 1,
+      "previewCount": 4,
+      "sourcePathsPreserved": [
+        "fonts/betaflight/betaflight.mcm"
+      ]
+    },
+    {
+      "fontId": "betaflight-bold",
+      "metadataPath": "fonts/betaflight/betaflight-bold.json",
+      "sourceArtifactCount": 1,
+      "previewCount": 4,
+      "sourcePathsPreserved": [
+        "fonts/betaflight/bold.mcm"
+      ]
+    },
+    {
+      "fontId": "betaflight-clarity",
+      "metadataPath": "fonts/betaflight/betaflight-clarity.json",
+      "sourceArtifactCount": 1,
+      "previewCount": 4,
+      "sourcePathsPreserved": [
+        "fonts/betaflight/clarity.mcm"
+      ]
+    },
+    {
+      "fontId": "betaflight-default",
+      "metadataPath": "fonts/betaflight/betaflight-default.json",
+      "sourceArtifactCount": 1,
+      "previewCount": 4,
+      "sourcePathsPreserved": [
+        "fonts/betaflight/default.mcm"
+      ]
+    },
+    {
+      "fontId": "betaflight-digital",
+      "metadataPath": "fonts/betaflight/betaflight-digital.json",
+      "sourceArtifactCount": 1,
+      "previewCount": 4,
+      "sourcePathsPreserved": [
+        "fonts/betaflight/digital.mcm"
+      ]
+    },
+    {
+      "fontId": "betaflight-extra-large",
+      "metadataPath": "fonts/betaflight/betaflight-extra-large.json",
+      "sourceArtifactCount": 1,
+      "previewCount": 4,
+      "sourcePathsPreserved": [
+        "fonts/betaflight/extra_large.mcm"
+      ]
+    },
+    {
+      "fontId": "betaflight-impact-mini",
+      "metadataPath": "fonts/betaflight/betaflight-impact-mini.json",
+      "sourceArtifactCount": 1,
+      "previewCount": 4,
+      "sourcePathsPreserved": [
+        "fonts/betaflight/impact_mini.mcm"
+      ]
+    },
+    {
+      "fontId": "betaflight-impact",
+      "metadataPath": "fonts/betaflight/betaflight-impact.json",
+      "sourceArtifactCount": 1,
+      "previewCount": 4,
+      "sourcePathsPreserved": [
+        "fonts/betaflight/impact.mcm"
+      ]
+    },
+    {
+      "fontId": "betaflight-large",
+      "metadataPath": "fonts/betaflight/betaflight-large.json",
+      "sourceArtifactCount": 1,
+      "previewCount": 4,
+      "sourcePathsPreserved": [
+        "fonts/betaflight/large.mcm"
+      ]
+    },
+    {
+      "fontId": "betaflight-vision",
+      "metadataPath": "fonts/betaflight/betaflight-vision.json",
+      "sourceArtifactCount": 1,
+      "previewCount": 4,
+      "sourcePathsPreserved": [
+        "fonts/betaflight/vision.mcm"
+      ]
+    },
+    {
+      "fontId": "cc0-boxy-bold",
+      "metadataPath": "fonts/cc0/cc0-boxy-bold.json",
+      "sourceArtifactCount": 1,
+      "previewCount": 4,
+      "sourcePathsPreserved": [
+        "fonts/cc0/boxy-bold.mcm"
+      ]
+    },
+    {
+      "fontId": "cc0-hoshi",
+      "metadataPath": "fonts/cc0/cc0-hoshi.json",
+      "sourceArtifactCount": 1,
+      "previewCount": 4,
+      "sourcePathsPreserved": [
+        "fonts/cc0/hoshi.mcm"
+      ]
+    },
+    {
+      "fontId": "cc0-kagesans",
+      "metadataPath": "fonts/cc0/cc0-kagesans.json",
+      "sourceArtifactCount": 1,
+      "previewCount": 4,
+      "sourcePathsPreserved": [
+        "fonts/cc0/kagesans.mcm"
+      ]
+    },
+    {
+      "fontId": "cc0-m5x7",
+      "metadataPath": "fonts/cc0/cc0-m5x7.json",
+      "sourceArtifactCount": 1,
+      "previewCount": 4,
+      "sourcePathsPreserved": [
+        "fonts/cc0/m5x7.mcm"
+      ]
+    },
+    {
+      "fontId": "cc0-pixel-operator-mono",
+      "metadataPath": "fonts/cc0/cc0-pixel-operator-mono.json",
+      "sourceArtifactCount": 1,
+      "previewCount": 4,
+      "sourcePathsPreserved": [
+        "fonts/cc0/pixel-operator-mono.mcm"
+      ]
+    },
+    {
+      "fontId": "cc0-public-pixel",
+      "metadataPath": "fonts/cc0/cc0-public-pixel.json",
+      "sourceArtifactCount": 1,
+      "previewCount": 4,
+      "sourcePathsPreserved": [
+        "fonts/cc0/public-pixel.mcm"
+      ]
+    },
+    {
+      "fontId": "material-osd",
+      "metadataPath": "fonts/material/material-osd.json",
+      "sourceArtifactCount": 2,
+      "previewCount": 4,
+      "sourcePathsPreserved": [
+        "fonts/material/material-osd-36x54.png",
+        "fonts/material/material-osd-24x36.png"
+      ]
+    },
+    {
+      "fontId": "vanta-cyan",
+      "metadataPath": "fonts/vanta/vanta-cyan.json",
+      "sourceArtifactCount": 1,
+      "previewCount": 4,
+      "sourcePathsPreserved": [
+        "fonts/vanta/vanta-cyan-36x54.png"
+      ]
+    },
+    {
+      "fontId": "vanta",
+      "metadataPath": "fonts/vanta/vanta.json",
+      "sourceArtifactCount": 1,
+      "previewCount": 4,
+      "sourcePathsPreserved": [
+        "fonts/vanta/vanta-36x54.png"
+      ]
+    }
+  ],
+  "ambiguousRecords": [
+    {
+      "fontId": "material-osd",
+      "metadataPath": "fonts/material/material-osd.json",
+      "reason": "PNG dimensions establish the sheet format, not its display glyph mapping.",
+      "sourcePaths": [
+        "fonts/material/material-osd-36x54.png",
+        "fonts/material/material-osd-24x36.png"
+      ],
+      "assignedDisplayProfiles": [],
+      "manualReviewRequired": true
+    },
+    {
+      "fontId": "vanta-cyan",
+      "metadataPath": "fonts/vanta/vanta-cyan.json",
+      "reason": "PNG dimensions establish the sheet format, not its display glyph mapping.",
+      "sourcePaths": [
+        "fonts/vanta/vanta-cyan-36x54.png"
+      ],
+      "assignedDisplayProfiles": [],
+      "manualReviewRequired": true
+    },
+    {
+      "fontId": "vanta",
+      "metadataPath": "fonts/vanta/vanta.json",
+      "reason": "PNG dimensions establish the sheet format, not its display glyph mapping.",
+      "sourcePaths": [
+        "fonts/vanta/vanta-36x54.png"
+      ],
+      "assignedDisplayProfiles": [],
+      "manualReviewRequired": true
+    }
+  ],
+  "missingInformation": [
+    {
+      "fontId": "material-osd",
+      "field": "displayCompatibilityAndGlyphMap",
+      "detail": "Verify the source glyph order and target display system before assigning compatibility."
+    },
+    {
+      "fontId": "vanta-cyan",
+      "field": "displayCompatibilityAndGlyphMap",
+      "detail": "Verify the source glyph order and target display system before assigning compatibility."
+    },
+    {
+      "fontId": "vanta",
+      "field": "displayCompatibilityAndGlyphMap",
+      "detail": "Verify the source glyph order and target display system before assigning compatibility."
+    }
+  ],
+  "licenceConcerns": [
+    {
+      "fontId": "material-osd",
+      "concern": "The provenance README names Material Design Icons by Pictogrammers, while the legacy font metadata assigns CC-BY-SA to the whole font. The additional credit is carried into the proposal, but the exact icon license scope and attribution requirements remain unresolved. Source artifacts are marked unpublished and generated variants are prohibited until reviewed.",
+      "source": "sources/material-osd/README.md",
+      "additionalCreditSource": "https://pictogrammers.com/license/",
+      "publicationStatus": "review-required"
+    }
+  ],
+  "proposedCompatibilityAssignments": [
+    {
+      "fontId": "betaflight-betaflight",
+      "assignedProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "basis": [
+        "The source bytes contain the MAX7456 header.",
+        "Legacy metadata explicitly records Betaflight firmware and Betaflight layout.",
+        "The schema records the 256 glyph slots in ascending byte-code order."
+      ],
+      "verificationLevel": "format-verified"
+    },
+    {
+      "fontId": "betaflight-bold",
+      "assignedProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "basis": [
+        "The source bytes contain the MAX7456 header.",
+        "Legacy metadata explicitly records Betaflight firmware and Betaflight layout.",
+        "The schema records the 256 glyph slots in ascending byte-code order."
+      ],
+      "verificationLevel": "format-verified"
+    },
+    {
+      "fontId": "betaflight-clarity",
+      "assignedProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "basis": [
+        "The source bytes contain the MAX7456 header.",
+        "Legacy metadata explicitly records Betaflight firmware and Betaflight layout.",
+        "The schema records the 256 glyph slots in ascending byte-code order."
+      ],
+      "verificationLevel": "format-verified"
+    },
+    {
+      "fontId": "betaflight-default",
+      "assignedProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "basis": [
+        "The source bytes contain the MAX7456 header.",
+        "Legacy metadata explicitly records Betaflight firmware and Betaflight layout.",
+        "The schema records the 256 glyph slots in ascending byte-code order."
+      ],
+      "verificationLevel": "format-verified"
+    },
+    {
+      "fontId": "betaflight-digital",
+      "assignedProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "basis": [
+        "The source bytes contain the MAX7456 header.",
+        "Legacy metadata explicitly records Betaflight firmware and Betaflight layout.",
+        "The schema records the 256 glyph slots in ascending byte-code order."
+      ],
+      "verificationLevel": "format-verified"
+    },
+    {
+      "fontId": "betaflight-extra-large",
+      "assignedProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "basis": [
+        "The source bytes contain the MAX7456 header.",
+        "Legacy metadata explicitly records Betaflight firmware and Betaflight layout.",
+        "The schema records the 256 glyph slots in ascending byte-code order."
+      ],
+      "verificationLevel": "format-verified"
+    },
+    {
+      "fontId": "betaflight-impact-mini",
+      "assignedProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "basis": [
+        "The source bytes contain the MAX7456 header.",
+        "Legacy metadata explicitly records Betaflight firmware and Betaflight layout.",
+        "The schema records the 256 glyph slots in ascending byte-code order."
+      ],
+      "verificationLevel": "format-verified"
+    },
+    {
+      "fontId": "betaflight-impact",
+      "assignedProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "basis": [
+        "The source bytes contain the MAX7456 header.",
+        "Legacy metadata explicitly records Betaflight firmware and Betaflight layout.",
+        "The schema records the 256 glyph slots in ascending byte-code order."
+      ],
+      "verificationLevel": "format-verified"
+    },
+    {
+      "fontId": "betaflight-large",
+      "assignedProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "basis": [
+        "The source bytes contain the MAX7456 header.",
+        "Legacy metadata explicitly records Betaflight firmware and Betaflight layout.",
+        "The schema records the 256 glyph slots in ascending byte-code order."
+      ],
+      "verificationLevel": "format-verified"
+    },
+    {
+      "fontId": "betaflight-vision",
+      "assignedProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "basis": [
+        "The source bytes contain the MAX7456 header.",
+        "Legacy metadata explicitly records Betaflight firmware and Betaflight layout.",
+        "The schema records the 256 glyph slots in ascending byte-code order."
+      ],
+      "verificationLevel": "format-verified"
+    },
+    {
+      "fontId": "cc0-boxy-bold",
+      "assignedProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "basis": [
+        "The source bytes contain the MAX7456 header.",
+        "Legacy metadata explicitly records Betaflight firmware and Betaflight layout.",
+        "The schema records the 256 glyph slots in ascending byte-code order."
+      ],
+      "verificationLevel": "format-verified"
+    },
+    {
+      "fontId": "cc0-hoshi",
+      "assignedProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "basis": [
+        "The source bytes contain the MAX7456 header.",
+        "Legacy metadata explicitly records Betaflight firmware and Betaflight layout.",
+        "The schema records the 256 glyph slots in ascending byte-code order."
+      ],
+      "verificationLevel": "format-verified"
+    },
+    {
+      "fontId": "cc0-kagesans",
+      "assignedProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "basis": [
+        "The source bytes contain the MAX7456 header.",
+        "Legacy metadata explicitly records Betaflight firmware and Betaflight layout.",
+        "The schema records the 256 glyph slots in ascending byte-code order."
+      ],
+      "verificationLevel": "format-verified"
+    },
+    {
+      "fontId": "cc0-m5x7",
+      "assignedProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "basis": [
+        "The source bytes contain the MAX7456 header.",
+        "Legacy metadata explicitly records Betaflight firmware and Betaflight layout.",
+        "The schema records the 256 glyph slots in ascending byte-code order."
+      ],
+      "verificationLevel": "format-verified"
+    },
+    {
+      "fontId": "cc0-pixel-operator-mono",
+      "assignedProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "basis": [
+        "The source bytes contain the MAX7456 header.",
+        "Legacy metadata explicitly records Betaflight firmware and Betaflight layout.",
+        "The schema records the 256 glyph slots in ascending byte-code order."
+      ],
+      "verificationLevel": "format-verified"
+    },
+    {
+      "fontId": "cc0-public-pixel",
+      "assignedProfileIds": [
+        "compat-betaflight-max7456"
+      ],
+      "basis": [
+        "The source bytes contain the MAX7456 header.",
+        "Legacy metadata explicitly records Betaflight firmware and Betaflight layout.",
+        "The schema records the 256 glyph slots in ascending byte-code order."
+      ],
+      "verificationLevel": "format-verified"
+    },
+    {
+      "fontId": "material-osd",
+      "assignedProfileIds": [],
+      "basis": [
+        "No display assignment is made from PNG extension, dimensions, or legacy gallery tags."
+      ],
+      "verificationLevel": "unverified"
+    },
+    {
+      "fontId": "vanta-cyan",
+      "assignedProfileIds": [],
+      "basis": [
+        "No display assignment is made from PNG extension, dimensions, or legacy gallery tags."
+      ],
+      "verificationLevel": "unverified"
+    },
+    {
+      "fontId": "vanta",
+      "assignedProfileIds": [],
+      "basis": [
+        "No display assignment is made from PNG extension, dimensions, or legacy gallery tags."
+      ],
+      "verificationLevel": "unverified"
+    }
+  ],
+  "safety": {
+    "sourceFilesModified": [],
+    "sourceMetadataModified": [],
+    "originalPreviewFilesModified": [],
+    "generatedVariantsPublished": []
+  }
+}

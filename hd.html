@@ -3,137 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Open Source HD FPV OSD Fonts — FPVFonts</title>
-  <meta name="description" content="Free, open source HD FPV fonts. Preview and download Betaflight OSD PNG font sheets.">
-  <link rel="canonical" href="https://isaiah-jalsevac.github.io/FPVFonts/hd.html">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Open Source HD FPV OSD Fonts — FPVFonts">
-  <meta property="og:description" content="Free, open source HD FPV fonts. Preview and download Betaflight OSD PNG font sheets.">
-  <meta property="og:url" content="https://isaiah-jalsevac.github.io/FPVFonts/hd.html">
-  <meta property="og:image" content="https://isaiah-jalsevac.github.io/FPVFonts/previews/vanta/vanta-36x54-hd-cover.png">
-  <meta name="twitter:card" content="summary_large_image">
+  <title>FPV OSD Font Gallery — FPVFonts</title>
+  <meta name="description" content="The analog and HD font galleries have been merged into one unified font gallery.">
+  <link rel="canonical" href="https://isaiah-jalsevac.github.io/FPVFonts/">
+  <meta http-equiv="refresh" content="0; url=index.html">
+  <meta name="robots" content="noindex">
   <meta name="theme-color" content="#191713">
-  <link rel="stylesheet" href="css/site.css?v=7">
-  <script>
-    // Apply a stored light-theme choice before first paint; dark is the default.
-    try {
-      var savedTheme = localStorage.getItem("fpvfonts-theme-v2");
-      if (savedTheme === "light" || savedTheme === "dark") {
-        document.documentElement.dataset.theme = savedTheme;
-      }
-    } catch (error) {
-      // Storage disabled: keep the default dark theme.
-    }
-  </script>
+  <link rel="stylesheet" href="css/site.css?v=10">
 </head>
-<body data-gallery="hd">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="wordmark" href="index.html">
-        <svg class="wordmark-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
-          <g fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 11V4h7"/>
-            <path d="M21 4h7v7"/>
-            <path d="M28 21v7h-7"/>
-            <path d="M11 28H4v-7"/>
-            <path d="M10 16h3"/>
-            <path d="M19 16h3"/>
-            <path d="M16 10v3"/>
-            <path d="M16 19v3"/>
-          </g>
-          <rect class="logo-accent" x="14" y="14" width="4" height="4"/>
-        </svg>
-        <span>FPVFonts</span>
-      </a>
-      <nav aria-label="Main">
-        <ul class="nav">
-          <li><a href="index.html">Analog</a></li>
-          <li><a href="hd.html" aria-current="page">HD</a></li>
-          <li><a href="convert.html">Convert</a></li>
-          <li><a href="install.html">Install</a></li>
-          <li><a href="https://github.com/Isaiah-Jalsevac/FPVFonts/blob/main/CONTRIBUTING.md">Contribute</a></li>
-          <li><a href="https://github.com/Isaiah-Jalsevac/FPVFonts">GitHub</a></li>
-        </ul>
-      </nav>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
-        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="4.2" fill="currentColor"/>
-          <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-            <path d="M12 2.2v2.4"/>
-            <path d="M12 19.4v2.4"/>
-            <path d="M2.2 12h2.4"/>
-            <path d="M19.4 12h2.4"/>
-            <path d="M5.1 5.1l1.7 1.7"/>
-            <path d="M17.2 17.2l1.7 1.7"/>
-            <path d="M18.9 5.1l-1.7 1.7"/>
-            <path d="M6.8 17.2l-1.7 1.7"/>
-          </g>
-        </svg>
-        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-          <path d="M15.6 2.8a8.9 8.9 0 1 0 5.6 15.6A9.8 9.8 0 0 1 15.6 2.8Z" fill="currentColor"/>
-        </svg>
-      </button>
-    </div>
-  </header>
-
+<body>
   <main id="main" class="wrap">
     <section class="intro" aria-labelledby="page-title">
-      <h1 id="page-title">Open source HD FPV OSD fonts</h1>
-      <p>Open source FPV fonts for HD digital video, as PNG sheets. Each font has a cover specimen and three sample OSD layouts drawn with its own glyphs and colours. Click a preview to open it larger.</p>
-    </section>
-
-    <section class="controls" aria-label="Search">
-      <label for="search">Search fonts</label>
-      <input id="search" type="search" placeholder="Name, author, licence, firmware…" autocomplete="off" spellcheck="false">
-      <p id="result-count" class="count" role="status" aria-live="polite">Loading…</p>
-    </section>
-
-    <p id="gallery-error" class="alert" role="alert" hidden></p>
-    <noscript>
-      <p class="alert">Previews and search need JavaScript. The download links below work without it.</p>
-<!-- fonts:start -->
-<ul class="static-fonts">
-<li><a href="font/material-osd.html">Material OSD</a> by Dan (Knifa): <a href="fonts/material/material-osd-36x54.png" download>36×54 PNG</a>, <a href="fonts/material/material-osd-24x36.png" download>24×36 PNG</a></li>
-<li><a href="font/vanta.html">Vanta</a> by Isaiah Jalsevac: <a href="fonts/vanta/vanta-36x54.png" download>36×54 PNG</a></li>
-<li><a href="font/vanta-cyan.html">Vanta Cyan</a> by Isaiah Jalsevac: <a href="fonts/vanta/vanta-cyan-36x54.png" download>36×54 PNG</a></li>
-</ul>
-<!-- fonts:end -->
-    </noscript>
-
-    <section aria-label="Fonts">
-      <div id="font-grid" class="grid"></div>
-      <p id="empty-state" class="empty" hidden>No fonts match your search.</p>
+      <h1 id="page-title">The font gallery has moved</h1>
+      <p>Analog and HD fonts now live in one unified gallery. <a href="index.html">Continue to the gallery</a>.</p>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>Site code is MIT licensed; fonts keep their own licences. <a href="https://github.com/Isaiah-Jalsevac/FPVFonts">Source on GitHub</a>.</p>
-    </div>
-  </footer>
-
-
-  <div id="preview-dialog" class="preview-dialog" role="dialog" aria-modal="true" aria-labelledby="preview-title" hidden>
-    <div class="preview-dialog-panel">
-      <div class="preview-dialog-header">
-        <h2 id="preview-title" class="preview-dialog-title"></h2>
-        <button id="preview-close" class="preview-control" type="button">Close</button>
-      </div>
-      <figure class="preview-figure">
-        <img id="preview-image" class="preview-dialog-image" alt="">
-        <figcaption class="preview-dialog-footer">
-          <span id="preview-count" class="preview-count" aria-live="polite"></span>
-          <span class="preview-nav">
-            <button id="preview-prev" class="preview-control" type="button">Previous</button>
-            <button id="preview-next" class="preview-control" type="button">Next</button>
-          </span>
-        </figcaption>
-      </figure>
-    </div>
-  </div>
-
-  <script type="module" src="js/theme.js?v=3"></script>
-  <script type="module" src="js/gallery.js?v=5"></script>
+  <script>
+    location.replace("index.html");
+  </script>
 </body>
 </html>

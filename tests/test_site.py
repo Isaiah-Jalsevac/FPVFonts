@@ -5,6 +5,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from PIL import Image
@@ -169,6 +170,43 @@ class RepoSiteTests(unittest.TestCase):
 
     def test_cli_check_passes(self):
         self.assertEqual(build_site.main(["--check"]), 0)
+
+    def test_static_v1_fallback_respects_v2_publication_flags(self):
+        index, _ = build_index(ROOT)
+        publication_data = build_site.load_v2_publication_data(ROOT)
+        self.assertIsNotNone(publication_data)
+        static_list = build_site.render_static_list(index, "all", publication_data)
+        self.assertIn("Downloads withheld pending publication review.", static_list)
+        self.assertNotIn('href="fonts/material/material-osd-36x54.png"', static_list)
+        self.assertNotIn('href="fonts/material/material-osd-24x36.png"', static_list)
+
+        pages = build_site.build_pages(ROOT, index)
+        material_page = pages["font/material-osd.html"]
+        self.assertNotIn("og:image", material_page)
+        self.assertIn("Details, recorded compatibility information and licensing for Material OSD.", material_page)
+
+    def test_github_pages_excludes_unpublished_material_assets(self):
+        config = json.loads((ROOT / "_config.yml").read_text(encoding="utf-8"))
+        self.assertEqual(set(config["exclude"]), {"fonts/material", "previews/material"})
+        document = json.loads((ROOT / "data" / "fonts-v2.json").read_text(encoding="utf-8"))
+        material = next(font for font in document["fonts"] if font["id"] == "material-osd")
+        self.assertTrue(all(artifact["published"] is False for artifact in material["artifacts"]))
+
+    def test_sitemap_omits_legacy_redirect_and_lists_all_detail_pages(self):
+        index, _ = build_index(ROOT)
+        sitemap = ET.fromstring(build_site.build_pages(ROOT, index)["sitemap.xml"])
+        locations = {
+            node.text
+            for node in sitemap.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
+        }
+        expected = {
+            build_site.SITE_URL,
+            build_site.SITE_URL + "convert.html",
+            build_site.SITE_URL + "install.html",
+            *(build_site.SITE_URL + f"font/{font['id']}.html" for font in index["fonts"]),
+        }
+        self.assertEqual(locations, expected)
+        self.assertNotIn(build_site.SITE_URL + "hd.html", locations)
 
     def test_cc0_import_matches_committed_fonts(self):
         self.assertEqual(import_cc0.main(["--check"]), 0)
