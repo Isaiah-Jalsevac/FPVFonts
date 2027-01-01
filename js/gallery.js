@@ -176,7 +176,10 @@ async function main() {
     });
     bindControls();
     if (grid) grid.textContent = "";
-    entries = snapshot.fonts.map((font) => {
+    const ordered = [...snapshot.fonts].sort(
+      (a, b) => a.collection.localeCompare(b.collection) || a.name.localeCompare(b.name),
+    );
+    entries = ordered.map((font) => {
       const card = renderFontCard(font, {
         onOpenPreview: (targetFont, index, trigger) =>
           lightbox.open(targetFont, index, trigger),

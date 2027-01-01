@@ -52,18 +52,6 @@ export function renderCompatibility(font) {
         el("p", "compat-more", `+${activeClaims.length - shown.length} more recorded compatibility claim(s)`),
       );
     }
-    if (activeClaims.some((claim) => claim.verification.level === "format-verified")) {
-      section.append(
-        el(
-          "p",
-          "compat-note",
-          "Format-verified means file format and glyph indexing were checked; it is not hardware-tested.",
-        ),
-      );
-    }
-    if (activeClaims.some((claim) => claim.verification.level === "unverified")) {
-      section.append(el("p", "compat-note", "Unverified means no verification evidence is recorded."));
-    }
   } else {
     const disabledClaims = font.claims.filter((claim) => !claim.enabled);
     if (disabledClaims.length > 0) {
@@ -77,7 +65,6 @@ export function renderCompatibility(font) {
     } else {
       section.append(el("p", "compat-empty", "No compatibility claim recorded."));
     }
-    section.append(el("p", "compat-note", "A missing claim is not evidence of incompatibility."));
   }
 
   return section;
@@ -204,7 +191,6 @@ export function renderCompatibilityDetails(font) {
       const item = el("li", "claim-detail");
       const head = el("div", "claim-detail-head");
       head.append(el("span", "claim-firmware", target.name));
-      head.append(verificationBadge(target.verification));
       if (target.status !== "active") {
         const badge = el("span", "badge badge-status", target.statusInfo?.label ?? target.status);
         if (target.statusInfo?.description) badge.title = target.statusInfo.description;

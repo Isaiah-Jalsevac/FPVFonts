@@ -18,6 +18,12 @@ export function renderFilterOptions(container, options, { group, selectedIds }) 
     input.value = option.id;
     input.checked = selected.has(option.id);
     input.dataset.filterGroup = group;
+    // A filter with no claims can only empty the gallery. A filter that is
+    // already selected (from a shared URL) stays enabled so it can be cleared.
+    if (option.claimCount === 0 && !input.checked) {
+      input.disabled = true;
+      label.classList?.add("filter-option-empty");
+    }
     const name = el("span", "filter-name", option.name);
     label.append(input, name);
 

@@ -105,7 +105,10 @@ export async function decodePngRgba(input) {
 
   let bitmap;
   try {
-    bitmap = await createImageBitmap(new Blob([bytes], { type: "image/png" }));
+    bitmap = await createImageBitmap(new Blob([bytes], { type: "image/png" }), {
+      premultiplyAlpha: "none",
+      colorSpaceConversion: "none",
+    });
   } catch {
     throw new FontFormatError("File is not a valid PNG image.");
   }

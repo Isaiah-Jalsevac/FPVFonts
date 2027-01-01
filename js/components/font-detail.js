@@ -35,9 +35,13 @@ function renderMeta(font) {
   dl.append(el("dt", "", "Creator"));
   const creator = el("dd");
   creator.append(document.createTextNode(font.attribution.primaryName));
-  if (font.attribution.additionalNames.length) {
+  const creditedBelow = new Set(
+    (font.attribution.additionalCreditSources ?? []).map((credit) => credit.name),
+  );
+  const extraNames = font.attribution.additionalNames.filter((name) => !creditedBelow.has(name));
+  if (extraNames.length) {
     const extras = el("ul", "attribution-list");
-    for (const name of font.attribution.additionalNames) {
+    for (const name of extraNames) {
       extras.append(el("li", "", name));
     }
     creator.append(extras);

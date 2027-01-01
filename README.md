@@ -6,8 +6,8 @@ no framework, no build step, no server, no tracking.
 
 Live site: <https://isaiah-jalsevac.github.io/FPVFonts/>
 
-The analog gallery (`index.html`), HD gallery (`hd.html`) and in-browser
-converter (`convert.html`) are live. See [CONTRIBUTING.md](CONTRIBUTING.md) to
+The font gallery (`index.html`), install guide (`install.html`) and
+in-browser converter (`convert.html`) are live. See [CONTRIBUTING.md](CONTRIBUTING.md) to
 add a font or improve the site.
 
 ## Fonts and licences
@@ -30,11 +30,11 @@ Fonts keep their own licences; the site code is [MIT licensed](LICENSE).
 ## Repository layout
 
 ```
-index.html              Analog gallery
-hd.html                 HD gallery
+index.html              Font gallery
+hd.html                 Redirect to the gallery (old HD gallery URL)
 convert.html            In-browser .mcm / PNG sheet converter
 css/site.css            Site styles
-js/gallery.js           Gallery: loads data/fonts.json, renders cards, search, preview popup
+js/gallery.js           Gallery: loads data/fonts-v2.json, renders cards, search, preview popup
 js/theme.js             Dark/light theme toggle (stored in localStorage)
 js/convert.js           Converter page: file input, warnings, download
 js/png.js               PNG encode/decode helpers (CompressionStream / canvas)

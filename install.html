@@ -13,7 +13,8 @@
   <meta property="og:image" content="https://isaiah-jalsevac.github.io/FPVFonts/previews/vanta/vanta-36x54-hd-cover.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#191713">
-  <link rel="stylesheet" href="css/site.css?v=10">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css?v=11">
   <script>
     // Apply a stored light-theme choice before first paint; dark is the default.
     try {
@@ -86,7 +87,7 @@
       <h2 id="verification-key">How to read the status</h2>
       <ul>
         <li><strong>Upstream documented:</strong> the firmware or display project describes the workflow.</li>
-        <li><strong>FPVFonts mapping:</strong> the v2 registry explicitly associates a published artifact with that firmware and display.</li>
+        <li><strong>FPVFonts mapping:</strong> the font registry explicitly associates a published artifact with that firmware and display.</li>
         <li><strong>Hardware tested:</strong> evidence says the actual FPVFonts artifact was installed on hardware. No FPVFonts artifact currently has that evidence.</li>
       </ul>
       <p>Where the registry has no mapping, use only an artifact made for the exact firmware and display glyph map. Matching a file extension or image size is not enough.</p>
@@ -133,7 +134,7 @@
         <span id="analog" class="anchor-alias" aria-hidden="true"></span>
         <h3 id="betaflight-max7456">Analog display — MAX7456 MCM</h3>
         <p><strong>Artifact:</strong> the gallery’s <code>.mcm</code> files with the explicit Betaflight / MAX7456 profile.</p>
-        <p class="install-status"><strong>Upstream documented:</strong> yes, in Betaflight’s OSD Font Manager docs. <strong>FPVFonts mapping:</strong> active and format-verified in v2. <strong>Hardware tested:</strong> no evidence for these site files.</p>
+        <p class="install-status"><strong>Upstream documented:</strong> yes, in Betaflight’s OSD Font Manager docs. <strong>FPVFonts mapping:</strong> active and format-verified. <strong>Hardware tested:</strong> no evidence for these site files.</p>
         <ol>
           <li>Connect the flight controller in Betaflight Configurator or the Betaflight App.</li>
           <li>Open <strong>OSD</strong>, then <strong>Font Manager</strong>.</li>
@@ -151,7 +152,7 @@
           <li>Copy the package files into <code>userfont/</code> at the root of the goggles or VRX SD card.</li>
           <li>Insert the SD card, open the display menu, choose <strong>Font Update</strong>, then select the installed custom font.</li>
         </ol>
-        <p>The published v2 gallery has no Walksnail compatibility claim for its PNG downloads. Walksnail’s <a href="https://store.walksnail.com/pages/download-center">download centre</a> publishes its font package. The mirrored <a href="https://walksnail.app/firmware/avatar/34.40.15">Avatar 34.40.15 release entry</a> records the <code>userfont/</code> folder; the <a href="https://github.com/MrD-RC/hdosd-font-tool#resources">font tool’s upstream instructions</a> describe the update menu procedure.</p>
+        <p>The gallery has no Walksnail compatibility claim for its PNG downloads. Walksnail’s <a href="https://store.walksnail.com/pages/download-center">download centre</a> publishes its font package. The mirrored <a href="https://walksnail.app/firmware/avatar/34.40.15">Avatar 34.40.15 release entry</a> records the <code>userfont/</code> folder; the <a href="https://github.com/MrD-RC/hdosd-font-tool#resources">font tool’s upstream instructions</a> describe the update menu procedure.</p>
       </article>
 
       <article class="install-procedure">
@@ -169,7 +170,7 @@
       <article class="install-procedure">
         <h3 id="betaflight-hdzero">HDZero goggles</h3>
         <p><strong>Artifact:</strong> an HDZero BMP v3 font with its documented layout. FPVFonts does not publish an HDZero BMP artifact.</p>
-        <p class="install-status"><strong>Upstream documented:</strong> yes, for HDZero goggles firmware 7.66.120 and later. <strong>FPVFonts mapping:</strong> none; the v2 receiver profile is disabled and unverified. <strong>Hardware tested:</strong> no FPVFonts artifact to test.</p>
+        <p class="install-status"><strong>Upstream documented:</strong> yes, for HDZero goggles firmware 7.66.120 and later. <strong>FPVFonts mapping:</strong> none; the HDZero receiver profile is disabled and unverified. <strong>Hardware tested:</strong> no FPVFonts artifact to test.</p>
         <ol>
           <li>Use a BMP from the HDZero library that matches Betaflight’s FC variant.</li>
           <li>On the goggles’ SD card, place it at <code>resource/OSD/FC/BTFL_000.bmp</code>. Create the documented folders if needed.</li>
@@ -181,7 +182,7 @@
         <span id="tinkerglass" class="anchor-alias" aria-hidden="true"></span>
         <h3 id="betaflight-tinkerglass">DJI goggles — TinkerGlass overlay</h3>
         <p><strong>Artifact:</strong> the mod documents uploading an MCM or PNG font sheet in its Betaflight list. A TinkerGlass-specific <code>.dpf</code> is made by the app.</p>
-        <p class="install-status"><strong>Upstream documented:</strong> yes. <strong>FPVFonts mapping:</strong> none; the v2 registry has no TinkerGlass compatibility claim. <strong>Hardware tested:</strong> no evidence for FPVFonts files. The mod README reports that its current upload path is host-tested, not yet validated on goggles.</p>
+        <p class="install-status"><strong>Upstream documented:</strong> yes. <strong>FPVFonts mapping:</strong> none; the font registry has no TinkerGlass compatibility claim. <strong>Hardware tested:</strong> no evidence for FPVFonts files. The mod README reports that its current upload path is host-tested, not yet validated on goggles.</p>
         <ol>
           <li>Install the OSD Fonts mod using the <a href="https://github.com/tinkerglass-org/tinkerglass-mod-osd-fonts">TinkerGlass project instructions</a>.</li>
           <li>In the TinkerGlass app, open the Betaflight font list and use its upload control for a font sheet matching the Betaflight glyph map.</li>
@@ -198,7 +199,7 @@
         <h3 id="inav-max7456">Analog display — MAX7456</h3>
         <p><strong>Artifact:</strong> INAV-specific font data and glyph map.</p>
         <p class="install-status"><strong>Upstream documented:</strong> INAV publishes analogue font resources and compiler references. <strong>FPVFonts mapping:</strong> none for INAV. <strong>Hardware tested:</strong> no evidence for FPVFonts files.</p>
-        <p>The v2 registry does not associate the gallery’s Betaflight MCM files with INAV. INAV’s own Configurator repository describes its <a href="https://github.com/iNavFlight/inav-configurator/tree/master/resources/osd/analogue">analogue OSD font resources</a>; this guide does not provide an INAV upload procedure for FPVFonts downloads.</p>
+        <p>The font registry does not associate the gallery’s Betaflight MCM files with INAV. INAV’s own Configurator repository describes its <a href="https://github.com/iNavFlight/inav-configurator/tree/master/resources/osd/analogue">analogue OSD font resources</a>; this guide does not provide an INAV upload procedure for FPVFonts downloads.</p>
       </article>
 
       <article class="install-procedure">
@@ -271,13 +272,13 @@
       <h2 id="walksnail-notes">Walksnail / Avatar notes</h2>
       <span id="walksnail" class="anchor-alias" aria-hidden="true"></span>
       <p>Walksnail’s native <code>userfont/</code> route and DJI/WTFOS msp-osd’s SD-card route are separate workflows. A PNG file prepared for one route is not automatically suitable for the other.</p>
-      <p>The existing v2 records include PNG artifacts with no Walksnail, INAV, ArduPilot, or msp-osd compatibility claim. Material OSD artifacts are unavailable pending publication review and are not listed as downloadable here.</p>
+      <p>The current font records include PNG artifacts with no Walksnail, INAV, ArduPilot, or msp-osd compatibility claim. Material OSD artifacts are unavailable pending publication review and are not listed as downloadable here.</p>
     </section>
 
     <section aria-labelledby="hdzero-notes">
       <h2 id="hdzero-notes">HDZero notes</h2>
       <span id="hdzero" class="anchor-alias" aria-hidden="true"></span>
-      <p>The Betaflight path above requires a BMP from HDZero’s upstream font library; FPVFonts does not publish an HDZero BMP. The v2 registry’s HDZero receiver profile is disabled and unverified, so no site download should be presented as an HDZero font until a matching format and glyph map are verified.</p>
+      <p>The Betaflight path above requires a BMP from HDZero’s upstream font library; FPVFonts does not publish an HDZero BMP. The font registry’s HDZero receiver profile is disabled and unverified, so no site download should be presented as an HDZero font until a matching format and glyph map are verified.</p>
       <p>There is no INAV or ArduPilot HDZero installation procedure established in this guide.</p>
     </section>
   </main>

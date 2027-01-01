@@ -30,6 +30,9 @@ jobs:
       - name: Check generated v2 index
         run: python scripts/build_v2_index.py --check
 
+      - name: Check responsive preview images
+        run: python scripts/build_gallery_images.py --check
+
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
