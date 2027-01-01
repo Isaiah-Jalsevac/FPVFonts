@@ -409,6 +409,11 @@ h1 {
   accent-color: var(--accent);
 }
 
+.filter-option-empty {
+  color: var(--muted);
+  cursor: default;
+}
+
 .filter-name {
   min-width: 0;
 }
@@ -845,6 +850,9 @@ body.preview-open {
 }
 
 .preview-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
   padding: 6px 10px;
   border: 1px solid var(--line);
@@ -1169,7 +1177,17 @@ body.preview-open {
   }
 
   main {
-    padding-top: 48px;
+    padding-top: 32px;
+  }
+
+  .header-inner > nav {
+    justify-self: stretch;
+  }
+
+  .nav {
+    justify-content: space-between;
+    gap: 8px 10px;
+    font-size: 0.82rem;
   }
 
   .preview-dialog {
@@ -1494,6 +1512,12 @@ body.preview-open {
 .compat-empty-detail {
   margin: 0 0 8px;
   font-size: 0.9rem;
+}
+
+.detail-compatibility .detail-subsection {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
 }
 
 .detail-compatibility .compat-note {

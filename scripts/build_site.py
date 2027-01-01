@@ -469,7 +469,8 @@ def render_font_page(
   <meta property="og:url" content="{esc(url)}">
 {og_image}  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#191713">
-  <link rel="stylesheet" href="../css/site.css?v=10">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/site.css?v=11">
 {script}</head>
 <body data-page="font" data-font-id="{esc(font_id)}">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -504,7 +505,7 @@ def render_font_page(
   </div>
 
   <script type="module" src="../js/theme.js?v=3"></script>
-  <script type="module" src="../js/font-page.js?v=3"></script>
+  <script type="module" src="../js/font-page.js?v=4"></script>
 </body>
 </html>
 """
